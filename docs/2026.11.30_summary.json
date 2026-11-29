@@ -1,0 +1,124 @@
+{
+  "date": "2026.11.30",
+  "total_cards": 12,
+  "section_counts": {
+    "sec-practice": 2,
+    "sec-bigtech": 2,
+    "sec-cases": 1,
+    "sec-career": 2,
+    "sec-basic": 2,
+    "sec-tools": 3
+  },
+  "editorial": "周一：隔了周末，把周五上午截稿后到今天早上的新稿一起看。优设整理淘宝设计总监奇维访谈（把方案做完整、把 AI 省下的时间用来想清楚）；站酷西城人写 80 分不再构成优势，稀缺的是判断什么值得做。实战是 Agent 记忆五类模块；小红书一条讨论 AI 出原型再还原到 Figma。大厂是天猫详情页下滑即问的 AI 入口，以及周五豆包工作接入剪映。案例是苹果 2026 年度 App 入围趋势。基础是莲生灵光体和支付宝自动续费读秒。工具是站酷六款工具按交付物分组、混元 Hy3D 3.6、蚂蚁 Ming-Image-0.2-Design（只写设计交付能力，未按跑分来写）。站酷默认发现页无窗内稿，改用最新排序后收录两篇；极客公园首页 403，专栏可读；优设情报今日无独立文章 URL，同题改用极客公园/量子位正文。",
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "Agent 记了什么，要能看见、改掉，也能一键忘掉",
+      "url": "https://www.uisdc.com/agent-memory-design",
+      "source": "优设网 · 昨天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "用 AI 出了原型，再让它 1:1 回到 Figma——还要不要学这款工具？",
+      "url": "https://www.xiaohongshu.com/explore/6b0be41c0000000023011345?xsec_token=ABU6CnUVtvozNqfmqKqT7qdoronqTk4HLVsaCN-tnN8MQ=&xsec_source=pc_search",
+      "source": "小红书 · 昨天"
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "天猫详情页把 AI 放在下滑就能问的位置，而不是藏在角落",
+      "url": "https://www.uisdc.com/hunter/0221691092.html",
+      "source": "优设情报 · 昨晚"
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "豆包工作接入剪映：一句话做完粗剪，不满意再回多轨",
+      "url": "https://www.geekpark.net/news/374564",
+      "source": "极客公园 · 周五"
+    },
+    {
+      "section": "sec-cases",
+      "title": "苹果年度 App 入围：工具越到位，人越能把视线从屏幕还给现场",
+      "url": "https://www.uisdc.com/app-store-2026-apps",
+      "source": "优设网 · 前天"
+    },
+    {
+      "section": "sec-career",
+      "title": "机会变少了怎么办：淘宝设计总监把答案落到把方案做完整",
+      "url": "https://www.uisdc.com/taobao-design-lessons",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-career",
+      "title": "当 80 分的图谁都能出，设计师更稀缺的是判断什么值得做",
+      "url": "https://www.zcool.com.cn/article/ZMTg0MjI2MA==.html",
+      "source": "站酷 · 昨天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "莲生灵光体：免费可商用的手写可变字体，字重大约从 400 调到 650",
+      "url": "https://www.uisdc.com/liansheng-font",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "别人在减少支付步骤，支付宝给自动续费加了读秒和账单",
+      "url": "https://www.uisdc.com/hunter/0221691028.html",
+      "source": "优设情报 · 前天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "先问要交付设计稿、网页还是代码，再去比 Paico、Figma AI 和 v0",
+      "url": "https://www.zcool.com.cn/article/ZMTg0MTcwOA==.html",
+      "source": "站酷 · 周五"
+    },
+    {
+      "section": "sec-tools",
+      "title": "混元 Hy3D 3.6：高模要能进重拓扑和切片，而不只是看起来像 3D",
+      "url": "https://www.qbitai.com/2026/11/513155.html",
+      "source": "量子位 · 周五"
+    },
+    {
+      "section": "sec-tools",
+      "title": "蚂蚁开源了一个偏设计交付的生图模型：构图、文字，以及可拆的图层",
+      "url": "https://www.ithome.com/1/034/198.htm",
+      "source": "IT之家 · 昨天"
+    }
+  ],
+  "sources_attempted": [
+    "优设网",
+    "优设情报",
+    "站酷",
+    "量子位",
+    "极客公园",
+    "IT之家智能时代",
+    "小红书"
+  ],
+  "sources_notes": {
+    "优设网": "成功，收录 taobao-design-lessons、agent-memory-design、app-store-2026-apps、liansheng-font；chinese-typography-tips-2 因正文几乎全在图中、不宜转述未整收；ditch-paid-software、remove-ai-slop 等早于 72h 窗口未入选",
+    "优设情报": "hunter 成功收录 0221691092 天猫详情页 AI 入口、0221691028 支付宝自动续费关卡；今日 news JSON 有条目但 url 均为空，禁止用 /news 做卡片，豆包×剪映、Hy3D 3.6 改用极客公园与量子位正文；MAGI-2 切镜时间轴与上期同题未再收",
+    "站酷": "默认 discover 827-829 按推荐排序，页内 publishTime 均早于窗口，未把 recommendTime 当发表时间；改用最新排序后收录工具横评与设计师的价值；渠道软文、招聘资讯、接单宣传未入选",
+    "量子位": "成功收录 513155 Hy3D 3.6；IT之家同题未再收；业绩/编程/芯片等未入选；512981 已在上期",
+    "极客公园": "首页仍 403，专栏可读；收录 /news/374564 豆包工作接入剪映；剪映黑客松与 11-23 日报同题未再收；综合科技简报和车讯未入选",
+    "IT之家智能时代": "首次失败后重试成功；收录 034/198 Ming-Image-0.2-Design（按构图/文字/图层拆写，未按跑分来写）；豆包×剪映、Hy3D 同题未再收；即梦安利稿未整收",
+    "小红书": "浏览器检索成功，收录一条 72h 内公开笔记（AI 出原型再还原到 Figma）；过短笔记与个人职场日记未整收；仅有编辑时间无首次发布时间的按规则未整收"
+  },
+  "sources_failed": [],
+  "notes": "72h 窗口起始 2026-11-27 07:28 CST。五源均已尝试，未因失败挡发刊。小红书经浏览器检索成功。极客公园首页 403、IT之家频道首次失败均已用专栏/重试补上。",
+  "output_paths": {
+    "daily_html": "/workspace/AI日报/2026.11.30日报.html",
+    "ascii_html": "/workspace/AI日报/2026.11.30.html",
+    "summary_json": "/workspace/AI日报/2026.11.30_summary.json",
+    "index": "/workspace/AI日报/index.html"
+  },
+  "scripts": {
+    "batch_convert_to_sf.py": "SKIP minimal SF for 2026.11.30日报.html (expected); index Shanghai redirector OK",
+    "dedupe_sections.py": "SKIP no sec-top (expected)",
+    "check_cross_day_dupes.py": "PASS no cross-day dupes"
+  },
+  "retention_deleted": [
+    "2026.11.23.html",
+    "2026.11.23_summary.json",
+    "2026.11.23日报.html"
+  ],
+  "html_ready_for_chat_attach": true
+}
