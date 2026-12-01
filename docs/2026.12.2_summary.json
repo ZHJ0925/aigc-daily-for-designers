@@ -1,0 +1,99 @@
+{
+  "date": "2026.12.2",
+  "total_cards": 8,
+  "section_counts": {
+    "sec-practice": 3,
+    "sec-bigtech": 1,
+    "sec-career": 1,
+    "sec-basic": 2,
+    "sec-tools": 1
+  },
+  "editorial": "周三：接着昨天早上截稿往后看。实战三篇：优设写 YC 设计负责人 Eve 关掉 Figma、让 AI 写用完即弃的网页小工具批量出海报和 4 秒循环电子票；站酷冷山风把 Pixso 复古扫描线做成可调图层着色器；小红书 Zee 用 Codex 连接 Figma，先盘点旧稿重复密码框再由人决定统一范围。优设情报：chatcn 上传像显影一样变清晰；Tendedero 用晾衣绳挂截图和复制。IT之家：鸿蒙 AI 快捷栏在折叠屏/平板放到桌面底部右侧；纽约时报要求摄影师先不用 PS 2027，因自动选区也被标成 AI；百度开源文心 Unlimited SVG，照片和截图可变成可编辑矢量。站酷最新排序成功收录扫描线一文；量子位同题 SVG 改用 IT之家；极客公园首页仍 403。优设情报 Framer Agent 等快讯无独立 URL，未用 /news 做卡片。小红书检索成功，收录一条。",
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "关掉 Figma，让 AI 先写一个用完就扔的网页小工具",
+      "url": "https://www.uisdc.com/ai-over-figma",
+      "source": "优设网 · 昨天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "扫描线叠在图层上调，评审说再淡一点，就不用回去重做图",
+      "url": "https://www.zcool.com.cn/article/ZMTg0MjQ4NA==.html",
+      "source": "站酷 · 前天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "旧稿里的重复元件，先让 AI 盘点，再由人决定哪些该统一",
+      "url": "https://www.xiaohongshu.com/explore/6b0e9cbe000000002f02db65?xsec_token=ABc0iwgUYSIJi5drJI7ZxU0HU77wAzDvEsi0GaFPE1kvY=&xsec_source=pc_feed",
+      "source": "小红书 · 昨天"
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "折叠屏和平板上，鸿蒙把 AI 快捷栏放到了桌面底部的右侧",
+      "url": "https://www.ithome.com/1/035/336.htm",
+      "source": "IT之家 · 昨天"
+    },
+    {
+      "section": "sec-career",
+      "title": "自动选区也被算成 AI 工具，《纽约时报》要求摄影师先别用 PS 2027",
+      "url": "https://www.ithome.com/1/035/345.htm",
+      "source": "IT之家 · 昨天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "上传进度不必是一条进度条，也可以像显影一样慢慢清晰",
+      "url": "https://www.uisdc.com/hunter/0221691171.html",
+      "source": "优设情报 · 昨天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "截图和复制像衣服一样挂在晾衣绳上，用完再收走",
+      "url": "https://www.uisdc.com/hunter/0221691265.html",
+      "source": "优设情报 · 今天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "照片和截图可以变成可编辑的 SVG，线条、色块和文字都能改",
+      "url": "https://www.ithome.com/1/035/053.htm",
+      "source": "IT之家 · 昨天"
+    }
+  ],
+  "sources_attempted": [
+    "优设网",
+    "优设情报",
+    "站酷",
+    "量子位",
+    "极客公园",
+    "IT之家智能时代",
+    "小红书"
+  ],
+  "sources_notes": {
+    "优设网": "成功，收录 ai-over-figma；街头采访 ai-street-interviews 偏社会观察未整收；browser-ai-games 为游戏试玩合集未整收；chinese-typography-tips-2 上期已因正文几乎全在图中未再收；已见报稿未再收",
+    "优设情报": "成功收录 hunter/0221691171 chatcn 上传显影动效、hunter/0221691265 Tendedero 晾衣绳；0221691020 MAGI-2 发布于 11-27 已出窗口且上期同题未再收；今日 Framer Agent 设计控件、Niji 8、豆包即梦等快讯无独立文章 URL，禁止用 /news 做卡片",
+    "站酷": "默认 discover 827-829 按推荐排序，页内合适新稿不足，未把 recommendTime 当发表时间；改用最新排序（sort=5）成功，收录 ZMTg0MjQ4NA 冷山风 Pixso 扫描线着色器；广告焦虑评论、公司推荐、接单宣传未入选；与上期已收的设计师价值稿未再收",
+    "量子位": "首页已抓；窗内可见稿多为自动驾驶、机器人、数学和模型发布（如 514193 Step 5 / 饥饿游戏演示，偏跑分未整收）；文心 Unlimited SVG 与 IT之家同题，改用 IT之家正文",
+    "极客公园": "首页仍 403，改走专栏与近 ID（374721–374755 等）；窗内稿为车讯、财报、存储峰会和翻译耳机等，无合适设计向新文",
+    "IT之家智能时代": "成功收录 1/035/053 文心 Unlimited SVG（按可编辑矢量/图层来写，未按跑分来写）、1/035/345 纽约时报与 PS 2027、1/035/336 鸿蒙 AI 快捷栏宽屏布局；融资、跑分、安全对齐和无关消费快讯未入选",
+    "小红书": "浏览器检索成功（首页搜索框进入 search_result_ai；直接打开 /search_result 曾返回 500）；收录 Zee 旧稿整理组件库一条；9 个审美 Skill 盘点、纪念日礼物教程（领取需关注/入群）、AIGC 工作日流水未整收；仅有「编辑于」无首次发布时间的作品集对话笔记按规则未整收"
+  },
+  "sources_failed": [],
+  "notes": "72h 窗口起始 2026-11-29 07:37 CST。五源均已尝试，未因失败挡发刊。小红书经浏览器检索成功。站酷最新排序本次未被拦截。极客公园首页 403 已用专栏/近 ID 补上。",
+  "output_paths": {
+    "daily_html": "/workspace/AI日报/2026.12.2日报.html",
+    "ascii_html": "/workspace/AI日报/2026.12.2.html",
+    "summary_json": "/workspace/AI日报/2026.12.2_summary.json",
+    "index": "/workspace/AI日报/index.html"
+  },
+  "scripts": {
+    "batch_convert_to_sf.py": "SKIP minimal SF for 2026.12.2日报.html (expected); index Shanghai redirector OK",
+    "dedupe_sections.py": "SKIP no sec-top (expected)",
+    "check_cross_day_dupes.py": "PASS no cross-day dupes"
+  },
+  "retention_deleted": [
+    "2026.11.25.html",
+    "2026.11.25日报.html",
+    "2026.11.25_summary.json"
+  ],
+  "html_ready_for_chat_attach": true
+}
