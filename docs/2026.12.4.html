@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.4 的 AIGC 设计日报</title>
+<style>
+:root {
+  --bg:           #070707;
+  --bg-panel:     #14121f;
+  --bg-card:      #1D1F2C;
+  --bg-elev:      #252736;
+  --text:         #DEDFEE;
+  --text-2:       #9AA6B8;
+  --text-3:       #64748B;
+  --brand:        #6E29F5;
+  --brand-2:      #8A35FF;
+  --brand-3:      #C966F5;
+  --cyan:         #02F6F7;
+  --green:        #3DE887;
+  --border:       rgba(255,255,255,.07);
+  --border-2:     rgba(255,255,255,.14);
+  --border-brand: rgba(110,41,246,.32);
+  --gradient-brand: linear-gradient(110deg,#6e29f5 0%,#8a35ff 48%,#c966f5 100%);
+  --gradient-glow: radial-gradient(80% 60% at 50% 0%,rgba(110,41,246,.25) 0%,transparent 60%);
+  --shadow-glow:  0 12px 32px rgba(110,41,246,.18);
+  --radius:       16px;
+  --radius-lg:    24px;
+  --radius-pill:  120px;
+  --max-w:        1080px;
+  --sans:         -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  --mono:         ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+body.light {
+  --bg:           #f5f5f8;
+  --bg-panel:     #ffffff;
+  --bg-card:      #ffffff;
+  --bg-elev:      #ffffff;
+  --text:         #1a1a1a;
+  --text-2:       #4a4a5e;
+  --text-3:       #6b6b7b;
+  --border:       rgba(0,0,0,.06);
+  --border-2:     rgba(0,0,0,.12);
+  --border-brand: rgba(110,41,246,.24);
+  --gradient-glow: radial-gradient(80% 60% at 50% 0%,rgba(110,41,246,.10) 0%,transparent 60%);
+  --shadow-glow:  0 12px 32px rgba(110,41,246,.12);
+}
+body.light::before {
+  background:
+    radial-gradient(60% 40% at 20% 0%, rgba(110,41,246,.08) 0%, transparent 50%),
+    radial-gradient(40% 30% at 90% 10%, rgba(2,246,247,.05) 0%, transparent 50%),
+    radial-gradient(50% 35% at 50% 100%, rgba(110,41,246,.05) 0%, transparent 50%);
+}
+body.light::after {
+  background-image: linear-gradient(rgba(0,0,0,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.04) 1px, transparent 1px);
+  mask-image: radial-gradient(80% 60% at 50% 30%, black 0%, transparent 80%);
+}
+body.light .hero-badge { background: rgba(110,41,246,.10); color: #6E29F5; border-color: rgba(110,41,246,.24); }
+body.light .toc { background: rgba(245,245,248,.85); }
+body.light .editorial-inner { background: linear-gradient(135deg, rgba(110,41,246,.08) 0%, rgba(2,246,247,.03) 100%); }
+body.light .editorial-text strong { color: #6E29F5; }
+body.light .filter-inner { background: rgba(255,255,255,.8); }
+body.light .card-title { color: var(--text); }
+body.light .card-summary { color: var(--text-2); }
+body.light .card-insight { color: #6E29F5; background: rgba(110,41,246,.06); }
+body.light .card { background: linear-gradient(180deg, #ffffff 0%, #fafafe 100%); }
+body.light .hero-btn { color: #fff; }
+body.light .date-pill { background: rgba(255,255,255,.7); }
+body.light .date-pill.active { background: #ffffff; color: #6E29F5; border-color: #6E29F5; box-shadow: 0 4px 14px rgba(110,41,246,.18); }
+body.light .date-nav-arrow:hover { background: rgba(0,0,0,.04); }
+body.light .toc-link:hover { background: rgba(110,41,246,.08); }
+body.light .theme-toggle { background: rgba(0,0,0,.04); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: clip;
+  position: relative;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 20% 0%, rgba(110,41,246,.18) 0%, transparent 50%),
+    radial-gradient(40% 30% at 90% 10%, rgba(2,246,247,.08) 0%, transparent 50%),
+    radial-gradient(50% 35% at 50% 100%, rgba(110,41,246,.10) 0%, transparent 50%);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(80% 60% at 50% 30%, black 0%, transparent 80%);
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--brand-3); }
+.hero { position: relative; z-index: 2; padding: 80px 32px 40px; text-align: center; }
+.hero-inner { max-width: var(--max-w); margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px;
+  background: rgba(110,41,246,.12);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius-pill);
+  font-size: 12px; color: #C7A8FF; font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: 0.04em;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .5; transform: scale(.9); } }
+.hero-title {
+  font-size: 56px; font-weight: 700; line-height: 1.1;
+  margin-bottom: 20px;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+.hero-lead { font-size: 16px; color: var(--text-2); line-height: 1.7; max-width: 640px; margin: 0 auto 32px; }
+.hero-meta {
+  font-size: 12px; color: var(--text-3);
+  display: flex; gap: 24px; justify-content: center;
+  font-family: var(--mono); letter-spacing: 0.04em;
+}
+.hero-actions { display: flex; justify-content: center; margin-top: 24px; }
+.hero-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 22px;
+  background: var(--gradient-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-glow);
+  transition: transform .15s ease, opacity .15s ease, color .15s ease;
+}
+.hero-btn:hover { color: #fff; opacity: .92; transform: translateY(-1px); }
+
+.editorial { position: relative; z-index: 2; max-width: var(--max-w); margin: 32px auto 0; padding: 0 32px; }
+.editorial-inner {
+  background: linear-gradient(135deg, rgba(110,41,246,.10) 0%, rgba(2,246,247,.04) 100%);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.editorial-badge {
+  display: inline-block; padding: 4px 12px;
+  background: var(--gradient-brand); border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; color: white;
+  letter-spacing: 0.04em; flex-shrink: 0; margin-top: 2px;
+}
+.editorial-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+.editorial-text strong { color: #C7A8FF; font-weight: 600; }
+.date-switcher { position: relative; z-index: 3; max-width: var(--max-w); margin: 32px auto 0; padding: 0 32px; }
+.date-switcher-inner {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 0; overflow-x: auto; scrollbar-width: none;
+}
+.date-switcher-inner::-webkit-scrollbar { display: none; }
+.date-nav-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--text-2); cursor: pointer; user-select: none;
+  transition: all .2s ease;
+}
+.date-nav-arrow:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.date-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 36px; padding: 0 16px;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-2);
+  background: rgba(29,31,44,.4);
+  color: var(--text-2);
+  cursor: pointer; transition: all .25s ease;
+  white-space: nowrap; flex-shrink: 0;
+  text-decoration: none;
+}
+.date-pill:hover { color: var(--text); border-color: var(--border-brand); background: rgba(110,41,246,.08); }
+.date-pill.active {
+  background: var(--gradient-brand); color: white; border-color: transparent;
+  box-shadow: 0 4px 16px rgba(110,41,246,.4);
+}
+.date-pill.future { opacity: .35; pointer-events: none; }
+.toc {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(7,7,7,.85);
+  border-bottom: 1px solid var(--border);
+}
+.toc-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 14px 32px;
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.toc-inner::-webkit-scrollbar { display: none; }
+.toc-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-3); margin-right: 12px;
+  flex-shrink: 0; font-family: var(--mono);
+}
+.toc-link {
+  font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  color: var(--text-2); white-space: nowrap;
+  transition: all .2s ease; flex-shrink: 0;
+}
+.toc-link:hover { color: var(--text); background: rgba(110,41,246,.12); }
+.theme-toggle {
+  margin-left: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border-2);
+  color: var(--text-2); cursor: pointer;
+  transition: all .2s ease; flex-shrink: 0;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--border-brand); }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+.filter-bar { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; padding: 16px 32px; }
+.filter-inner {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(29,31,44,.5);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-pill);
+  padding: 0 20px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.filter-search {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 14px 0; font-size: 14px; color: var(--text);
+  font-family: var(--sans);
+}
+.filter-search::placeholder { color: var(--text-3); }
+.filter-count { font-size: 12px; color: var(--text-3); font-family: var(--mono); white-space: nowrap; }
+.main { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; padding: 24px 32px 64px; }
+.filter-noresult { display: none; text-align: center; padding: 60px 20px; color: var(--text-3); font-size: 14px; }
+.section { margin-bottom: 56px; }
+.section-header { text-align: left; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-2); }
+.section-title-cn {
+  font-size: 22px; font-weight: 600; color: var(--text);
+  margin-bottom: 6px; letter-spacing: -0.01em;
+}
+.section-title-cn::before {
+  content: ""; display: inline-block;
+  width: 4px; height: 18px;
+  background: var(--gradient-brand); border-radius: 2px;
+  margin-right: 10px; vertical-align: middle;
+  transform: translateY(-2px);
+}
+.section-desc { font-size: 12px; color: var(--text-3); font-family: var(--mono); letter-spacing: 0.04em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(29,31,44,.7) 0%, rgba(20,18,31,.7) 100%);
+  border: 1px solid var(--border-2); border-radius: var(--radius);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all .3s cubic-bezier(.2,.8,.2,1);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--gradient-glow); opacity: 0;
+  transition: opacity .3s; pointer-events: none;
+  border-radius: var(--radius);
+}
+.card:hover { border-color: var(--border-brand); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+.card:hover::before { opacity: 1; }
+.card-title { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.4; margin-top: 0; }
+.card-summary { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+.card-insight {
+  font-size: 12px; color: #C7A8FF;
+  padding: 10px 14px;
+  background: rgba(110,41,246,.08);
+  border-left: 2px solid var(--brand);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.6; margin-top: auto;
+}
+.card-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-family: var(--mono); color: var(--cyan);
+  margin-top: 4px; transition: gap .2s;
+}
+.card-link:hover { gap: 8px; color: var(--brand-3); }
+.card-link::after { content: "→"; }
+.footer {
+  position: relative; z-index: 2;
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 32px; border-top: 1px solid var(--border);
+}
+.footer-text {
+  text-align: center;
+  font-size: 12px; color: var(--text-3);
+  font-family: var(--mono); letter-spacing: 0.02em; line-height: 1.8;
+}
+@media (max-width: 768px) {
+  .hero { padding: 48px 20px 24px; }
+  .hero-title { font-size: 36px; }
+  .hero-lead { font-size: 14px; }
+  .editorial, .date-switcher, .filter-bar, .main, .footer { padding-left: 20px; padding-right: 20px; }
+  .editorial-inner { flex-direction: column; gap: 10px; padding: 16px 20px; }
+  .cards { grid-template-columns: 1fr; }
+  .section-title-cn { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 硅基流动风格</span></div>
+    <h1 class="hero-title">2026.12.4 的 AIGC 设计日报</h1>
+    <p class="hero-lead">周五。接着昨天早上那期往后看。优设昨天一下子放出好几篇还能用的：阿真把 Midjourney Niji V8 放进 8 个插画场景里测，结论很克制——这一代主要是更好看、人体和手指更稳，并不是全能生图模型；卡兹克接着上次多模型协同往下写，觉得 Prompt 和 Skill 之后，更要紧的是怎么管理越来越多的 Agent；浪味仙女盘了自己每天真正打开的 6 款软件；AI星踪岛把马斯克转发的那款独立游戏背后的人请来对照采访，发现他连命令行都看不懂，真正难的部分发生在 AI 写完代码之后。优设情报今天有一条很典型的界面判断：折叠屏侧边栏很难跟 App 主界面融在一起，华为小艺干脆把它做成可放大、可收起的伴随式 AI 区域。实战里还有优设前天对「豆包工作接入即梦」的实测，以及站酷昨天 OLDX 讲的场景参考图三招，专门对付 AI 视频里空间和出入口穿帮。工具上，量子位写了百度开源的文心 Unlimited SVG，能把一张普通图重画成可拆开改的矢量稿，本地小模型就能跑；极客公园则写了腾讯吐司上了网页版，做出的 App 还能进应用宝的专区被人看到。</p>
+    <div class="hero-meta">
+      <span>BEIJING · 12.4</span>
+    <span>优设 · 站酷 · 量子位 · 极客公园 · IT之家智能时代 · 小红书</span>
+    </div>
+    <div class="hero-actions">
+      <a class="hero-btn" href="https://www.uisdc.com/hunter" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+    </div>
+  </div>
+</div>
+
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <span class="editorial-badge">主编按语</span>
+    <p class="editorial-text">周五：截稿从昨天早上那期接着往下看。<strong>实战三篇，分别来自优设、优设行业新闻和站酷。</strong>阿真（昨天）测了 Midjourney 新上的 Niji V8。她先把预期摁住：别把它当成全能图片模型，这一代主要是插画和动漫审美又往上走了一截。官方说法是目前最快的 Niji，网页端可开 HD，并专门平衡了 Niji 7 的审美和 Niji 6 的画面多样性——短提示词更会发散，长提示词更稳。她自己选模型的分工也很清楚：要美感用 Midjourney V8.2 或 Niji V8，要高分辨率用 Kling Image 4.0，做设计和 PPT 用 GPT Image 2.6、Nano Banana 2.1 或 Seedream 5.5，修图优先 Seedream 5.5 或 Nano Banana 2.1，又快又便宜以及开源路线则提到 MiniMax H3-Image。人像实测里，人体比例、眼神光影和手指都比前代稳，强透视和大动态也不容易垮。优设前天还有一篇工作流实测：豆包工作独家接入即梦和即梦短剧创作两个官方插件，作者用同一个对话窗口跑完三件真事——产品种草视频、多平台直播海报，以及一条从故事设定长出来的短剧。对话框输入「/ 即梦」授权后即可调用；前面聊过的受众、卖点和账号定位会被整理成 brief 和提示词，不必再复制粘贴。种草视频在即梦画布里建好节点，出门后还能用手机继续做封面，插件会直接提取视频里的人物，不用再截帧上传。海报任务里它可以读取云文档和本地文件，按各平台尺寸和命名一次出多稿，资料改期只需说「时间改了，文档已更新，所有物料麻烦同步一下」。短剧则从一句设定出发，调用 DreamScript 展开剧情，人物提示词写成「大头肖像 + 无头全身正/反」来维持一致性；某一镜人物消失、站位不对，也是在原对话里指出问题，带着已有服装和场景重做，而不用把整场戏再讲一遍。站酷昨天，南京 UI 设计师 OLDX 把 AI 视频场景参考图的做法写成教程。他先给结论：核心不是赌单次抽卡，而是先把空间、光影和出入口信息完整喂给视频模型。反例是把远景、街景、内景分开文生图，提示词里的风格写得再像，拼进同一条片子也一眼不是同一个空间；密闭房间里更常见的坑，是把九宫格多视图或切掉前墙和天花板的 45° 轴测图直接丢给视频模型，平视正反打时门口、桌子和杯子就会自己变。正例是先做一张俯拍全景母图，锁死光源、色温和建筑尺度，再交给编辑模型按机位裂变子空间，并向内深化到 180° 正反打。拍对手戏时，用「黄金视角词」站在墙角沿对角线收进三面墙和顶棚地面，再补反打；机位图负责锁空间，提示词负责锁拍摄角度和景别，扩图要留出 20–24mm 广角，镜头背后的物体全篇零提及。角色要推门从室内跟到室外，就再补一张能同时看清室内外的剖面关联图，钉死那扇门。他的 30 秒案例一共只喂了 6 张参考图，视频提示词分成两段：先用锚点锁死风格、人物、场景和起始画面，再按镜头显式点名「机位视角参考 图片 X」。配套的长提示词和开源 Skill 放在飞书文档里。<strong>大厂场景来自优设情报今天一条。</strong>龙爪槐守望者写 iPhone Duo 的侧边栏很难跟 App 主界面自然融合，容易看起来像一块硬贴上去的异物。华为小艺的伴随式 AI 给了一个相反的思路：既然难以融合，就给这块区域独立的功能定位——左侧仍是 App，右侧给 AI 用，区域可以扩大，也可以收掉；用来理解信息、辅助决策和推荐服务。两个区域视觉上分开，功能上协同，视觉割裂被转化成合理的功能分区。他也写到，更大的折叠屏除了多展示内容，还可以变成一块新的人机协作空间。<strong>案例来自优设昨天。</strong>AI星踪岛对照韩国媒体和 40 分钟深访，写了被马斯克转发的独立游戏《转运军团》（Slotbound）。28 岁的 Min Kim 没做过游戏，也看不懂命令行，只用桌面和网页端的 AI 工具，加上 LÖVE2D 和 Lua，做出了人生第一款游戏：Steam 六天卖出 20 万份，首周流水 133 万美元，好评率 91%。美术是 Gemini Nano Banana 出图，再丢进 Pixel Snapper 收成真正的像素画；代码主要靠两个便宜的 Codex 账号轮着切，发售前一个月才加了 200 美元的 Claude。真正难的部分发生在 AI 写完代码之后：原型难玩，他硬着头皮推倒重来；上线后前 10 天连发 10 多个补丁给 AI 擦屁股；正式版还没上架，免费 Demo 就被人用 AI 逆向出两个山寨，其中一个打磨得比他自己的 Demo 还精致。他在商店页如实标注用了 AI，玩家并不为此减分。他自己留下的方法也很素：一次只让 AI 干一件事，改完立刻进游戏验货；把反复踩过的坑写成防犯错文档喂回去；所有设计都锁在「拉一下老虎机，刷出自己的军队」这一个爽点上。他的原话是：AI 只是工具，好不好玩、打磨到什么程度，责任全在创作者自己。<strong>职业与观点是优设昨天卡兹克的「AI 管理学」。</strong>他接着前一篇多模型协同往下问：现在指挥三五个 Agent 没问题，可如果突然有 3000 个，以现在的能力根本不知道该怎么驾驭。每个 Agent 的活都要人花一分钟验收，一轮就要 50 个小时；能力的供给在指数增长，人驾驭能力的水平却涨得很慢。他写下几项接下来可能更稀缺的能力：定义问题——执行成本这个旧过滤器正在消失，3000 个 Agent 也能源源不断生产没有意义的垃圾，出题的水平将决定买来的智能有没有价值；拆开复杂世界——哪些事能并行，哪些必须等前面的结果，哪些该共享上下文，哪些反而要隔离（他自己做方案时，会让 Claude 和 Gemini 先各自独立写一版，不让后者看见前者的框架）；建立真值——AI 做完要一分钟、人验证要一小时，规模就永远卡在人身上，而且意见一致不等于正确；配置智能——不是所有任务都值得把 Token 花光，他给代码审查加过规则，按风险限制轮次，只有严重问题才阻止上线。再往后，是把判断编译成制度，而不是所有问题都找人拍板。<strong>工具三篇。</strong>量子位 12 月 1 日写了百度开源的文心 Unlimited SVG：大约 0.5B 激活参数，本地可跑，能把梗图、论文架构图、建筑图和机械 CAD 按图层重画成可编辑的 SVG，而不是再出一张位图。作者拿视觉错位梗图、雪山风景、Transformer 架构图和密密麻麻的工程图做了演示——放大 32 倍，位图发糊，矢量线条还在；太阳、天空、人物可以单独拆开改颜色或背景，不必整图重绘。它和沿像素描点的传统矢量化不同，会先理解前后遮挡和图层顺序，再一笔笔画出来，被挡住的草地也会先画完整再叠人。优设昨天浪味仙女盘了自己 2026 年每天真正在用的 6 款软件：接上 Figma MCP 的 Codex，用图片、PRD 或已上线网页先出可编辑设计稿，再回 Figma 细调；Grok Bot 用云端电脑跑日报和竞品跟踪，电脑不用一直开着，手机也能接着同一段对话，但设计稿转代码她仍更信任 Codex；AI 原生的 Pen 可以按组件 Skill 生成页面，只是旧稿还在 Figma，迁移资产要花时间；Obsidian 被她当成本地 Markdown 设计知识库，方便给 AI 当上下文；飞书用来整理会议、日程和汇报，她习惯自己写第一版再让 AI 批注和润色；找竞品时若网站不开放接口，就用 EgoLite 的 computer use，人和 AI 的鼠标彻底分开，不必互相抢。极客公园昨天写腾讯吐司上了网页版（tusi.qq.com），不用装客户端就能在浏览器里创建和改 App，左右分屏看功能拆解和界面预览。同期应用宝开了「吐司创意应用」专区，卡片上有分类和创作者署名，可以点体验或下载；吐司还把软著、备案、隐私协议和提审收进同一条链路，非联网应用最快一周可上架。首批例子包括英语老师做的单词练习、班主任做的班级工作台、养鸟爱好者做的日记，共同点是先有真实需求，再用零代码做成 App，缺的往往不是生成，而是上架之后有没有第一批真实用户。IT之家·智能时代 12 月 3 日的列表已经抓到，其中 12 月 2 日三篇即梦画布、短剧工作室和营销视频指南，与上面「豆包工作接入即梦」同题，未再重复收录；其余多为设备、政策、岗位预测等，未整收。站酷最新排序已抓，72 小时内可引用、且方向合适的新文以这篇场景参考图为主；更早的 Vibe Coding 去 AI 味、11 月 24 日的场景 LORA 等未进入本窗。量子位窗内 Seed Audio 1.5 已在昨日报过，Step 5 等偏跑分或行业综述的未整收。极客公园首页仍是 403，改走「行业资讯」专栏；灵珠 AI 独立游戏节 20 强与优设《转运军团》一文主题接近，未整收；文心 SVG 同题采用量子位正文。优设情报今日快讯里的 Gemini 4 Live、Dots、Codex Cloud、Qoder QBot、Apple Watch 版 Claude 没有可引用的独立文章链接，按规则不用 /news 做卡片；其中 Codex Cloud 昨天已经见报。小红书本次检索成功，用站内搜索看了「AI 设计」「设计师 AIGC」「UI UX AI」，并按最新和一周内筛选。72 小时内能看到不少相关笔记，比如用 AI 把平面稿转成 3D 美妆包装样机、讨论 AI 做网页为什么容易变丑、以及各种提升 AI 审美的 Skill 和网站推荐，也有设计师失业后开始研究 AI、裸辞赶上 AI 冲击这类处境分享。这些笔记大多只看到标题和发布时间，没有逐条打开正文，为避免空泛转述，本期未再单独做小红书卡片。</p>
+  </div>
+</section>
+
+<nav class="date-switcher" aria-label="日期切换">
+  <div class="date-switcher-inner" id="dateSwitcher"></div>
+</nav>
+
+<nav class="toc">
+    <div class="toc-inner">
+        <span class="toc-label">目录</span><a class="toc-link" href="#sec-practice">AI 实战与教程</a><a class="toc-link" href="#sec-bigtech">大厂 AI 场景</a><a class="toc-link" href="#sec-cases">案例灵感</a><a class="toc-link" href="#sec-career">职业与观点</a><a class="toc-link" href="#sec-tools">AI 工具与产品</a><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+</div>
+
+<main class="main">
+  <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
+
+  <section class="section" id="sec-practice">
+    <div class="section-header">
+      <div class="section-title-cn">AI 实战与教程</div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 class="card-title">Niji V8 还是插画审美那条路，人体和手指稳了，但别指望它包办所有出图</h3>
+        <p class="card-summary">优设（昨天）阿真实测了 Midjourney 新上的 Niji V8。她先提醒读者：不要对这一代抱有「美感提升」以外的过多期待，它仍然是偏动漫和插画的模型，这篇也不讨论写实摄影。官方说法是迄今生成速度最快的 Niji，网页端可直接开 HD（Discord 则加 --hd），同时专门平衡了 Niji 7 的审美和 Niji 6 的画面多样性，短提示词更会发散，长提示词更稳。调用方式很直接：在 Midjourney Alpha 官网的 Settings 里选 niji 8 即可。她也分享了自己目前的选模型习惯，仅供参考：要美感用 Midjourney V8.2 或 Niji V8；要高分辨率用 Kling Image 4.0；做设计和 PPT 用 GPT Image 2.6、Nano Banana 2.1 或 Seedream 5.5；人像用 Wan 2.7 Image、Qwen-Image-3.0 或 Nano Banana 2.1；修图优先 Seedream 5.5 或 Nano Banana 2.1；又快又便宜以及开源，则提到 MiniMax H3-Image。如果只想订阅一个工具，她更建议选聚合了多款主流模型的平台，用得不多就买基础档，免得平台太多、自动续订忘了关。人像结构是这次写得最清楚的进步：人体比例、眼神光影和手指都比前代稳，强透视、双人互动和不同画风的角色肖像也不容易垮。提示词仍沿用主体与动作、场景、构图、媒介质感、配色光影，再加 --ar、--sref、--p、--raw、--c 这些常用参数。</p>
+        <p class="card-insight">先分清这次要的是插画美感，还是设计稿、修图或高分辨率，再决定要不要把额度押在 Niji 上。</p>
+        <a class="card-link" href="https://www.uisdc.com/niji-v8-review" target="_blank" rel="noopener noreferrer">查看原文 · 优设网 · 昨天</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">豆包工作接上即梦之后，种草视频、多平台海报和短剧可以在同一段对话里做完</h3>
+        <p class="card-summary">优设（前天）实测了豆包工作独家接入的即梦、即梦短剧创作两个官方插件。作者用同一个窗口跑了三件真事：一套产品种草物料、临时改期的多平台直播海报，以及一条从零长出来的原创短剧。对话框输入「/ 即梦」完成授权就能调用。以前视频、封面和发布文案经常分开准备，这次先把产品图、受众、卖点和账号定位聊清楚，再让它调用即梦的带货视频 Skill——前面的讨论会被整理成 brief，再写分镜和台词，在即梦画布里建好视频节点，确认模型和积分后即可生成，不用自己写提示词。视频做完，同一段对话还能继续：出门不在电脑旁时，用手机上传参考，插件会提取视频里的人物形象做封面海报，不必再手动截帧；接着写标题和文案，前面聊过的定位也不用重讲。第二件更接近日常：直播资料分在 3 个文档里，要适配多个平台，尺寸、文案和命名各有要求。豆包工作可以读取有权限的云文档、多维表格和指定本地文件，先调用海报设计 Skill 出主视觉，再用大白话让 Seedream 5.5 改，再按文档里的尺寸和版本要求延展其他平台。资料改期时只需说「时间改了，文档已更新，所有物料麻烦同步一下」，它会查看文档和已有图片，定位受影响的版本继续生成。短剧则可以只给一个故事设定，由它调用 DreamScript 展开剧情、补动作和对白，并在画布里批量建人物、场景、道具卡片。作者注意到人物提示词写成了「大头肖像 + 无头全身正/反」，这是目前比较稳的一致性做法。某一镜出现人物消失、站位不对，也是在原对话里指出问题，结合已有服装、道具和场景调整提示词后新建节点，而不用把整场戏再讲一遍。片段齐了再进多轨编辑器调顺序、时长、声音和字幕。</p>
+        <p class="card-insight">真正省事的不是少写一句提示词，而是需求、人物和改稿记录都还留在同一段对话里，出门用手机也能接着改。</p>
+        <a class="card-link" href="https://www.uisdc.com/hangye/doubao-jimeng" target="_blank" rel="noopener noreferrer">查看原文 · 优设网 · 前天</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">AI 视频的场景参考图，别分开抽卡，先画一张锁死光影和出入口的母图</h3>
+        <p class="card-summary">站酷（昨天）南京 UI 设计师 OLDX 写了做 AI 视频场景参考图的三招，并配了提示词结构图卡和开源 Skill。先说结论：核心不是赌单次抽卡运气，而是先把空间、光影和出入口信息完整喂给视频模型，从源头把废片和算力成本打下来。工具不绑死，参考图可以用 GPT、Nano Banana、即梦、Seedream、Qwen 等图像模型来做，成片再用 Seedance 这类支持多图参考的视频模型。最常见的反例，是把远景、街景、内景分开文生图——提示词里的风格和光影写得再一致，每次抽卡各自为政，拼进同一条短片也一眼不是同一个空间。正确做法是先定全局母图，再裂变子空间：以太空月面重工业基地为例，第一步先生成最大的俯拍全景，一次锁死全局光源、色温和建筑尺度；第二步把母图交给编辑模型，分别衍生基地外、高空指挥室临窗、地下机库和宿舍走廊；第三步再向内深化，比如指挥室做出 180° 正反打，走廊推门进舱。密闭房间拍对手戏时，另两个坑是直接丢九宫格多视图，或丢一张切掉前墙和天花板的 45° 剖切轴测图——视频是平视拍人的，正前方那堵没画出来的墙长什么样，模型只能瞎猜，门、桌子和杯子就容易自己变。他的做法是用「黄金视角词」，站在墙角沿对角线一镜收进左、前、右三面墙和顶棚地面，先把四面墙和桌面物件钉死，再补 180° 反打；高频切镜还可以再补中轴平视、正对主屏和平视、贴顶约 40° 俯拍。分工很明确：机位图负责锁定空间，提示词负责拍摄角度和景别，扩图用 20–24mm 广角并留宽，镜头背后的物体全篇不要提及。若角色要推门从室内跟到室外，再补一张能同时看清室内外的剖面关联图，钉死那扇门和门边的屏幕。他的 30 秒对手戏一共只喂了 6 张参考图，视频提示词分成两段：第一段用锚点锁死胶片风格、人物、室内外基准场景和起始画面；第二段按镜头顺序拆解，并在每镜开头显式点名「机位视角参考 图片 X」。完整提示词原稿和可自动看图写词的 Skill（oldx-edit）放在配套飞书文档里。</p>
+        <p class="card-insight">能给到的空间信息尽量给全，别让视频模型去猜门后面和镜头背后长什么样。</p>
+        <a class="card-link" href="https://www.zcool.com.cn/article/ZMTg0MzQxMg==.html" target="_blank" rel="noopener noreferrer">查看原文 · 站酷 · 昨天</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-bigtech">
+    <div class="section-header">
+      <div class="section-title-cn">大厂 AI 场景</div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 class="card-title">折叠屏侧边栏融不进 App，华为小艺把它做成可收可放的 AI 区域</h3>
+        <p class="card-summary">优设情报（今天）龙爪槐守望者观察到，iPhone Duo 的侧边栏很难与 App 主界面自然融合，看上去容易产生视觉割裂。华为小艺的伴随式 AI 给了一个相反的解题思路：既然难以融合，索性赋予这块区域独立的功能定位。屏幕左侧仍然是 App 的区域，右侧给 AI 用，这块区域可以扩大，也可以缩小到没有，用来做信息理解、辅助决策和服务推荐。两个区域在视觉上相互独立，在功能上紧密协同，于是原来的「割裂感」被转化成合理的功能分区。他也由此写到折叠屏的一个新思路：更大的屏幕除了拓展内容展示空间，还可以创造一块新的人机协作空间。</p>
+        <p class="card-insight">融不进去就不要硬融。给 AI 一块职责清楚、可放大也可收起的区域，有时比把助手塞进原界面更干净。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221691458.html" target="_blank" rel="noopener noreferrer">查看原文 · 优设情报 · 今天</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-cases">
+    <div class="section-header">
+      <div class="section-title-cn">案例灵感</div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 class="card-title">他连命令行都看不懂，却做出被马斯克转发的游戏，真正难的部分在代码写完之后</h3>
+        <p class="card-summary">优设（昨天）AI星踪岛对照韩国媒体 Inven Global、Gamemeca 和编程博主 JoCoding 对作者 Min Kim 的 40 分钟深访，写了被马斯克转发后全网热搜的独立游戏《转运军团》（Slotbound）。账面数字很吓人：一个没做过游戏的 28 岁韩国小伙，Steam 六天卖出 20 万份，首周流水 133 万美元，好评率 91%。可采访当天是发售第 3 天，后台流水已经到约 400 万人民币时，他自己说 Steam 要下个月才结算，银行卡里连下个月房租都交不起。网上猜他搭了本地大模型、练了 LoRA、配了复杂 Agent 工作流，他在专访里直接摊牌：全都没有，也看不懂命令行，一看到那种界面就关掉。他试过 Unity 和虚幻，满屏按钮直接宕机，最后选了《小丑牌》同款的 LÖVE2D 加 Lua，整款游戏只用点开就能用的桌面 App 和网页端。写代码最早用 GitHub Copilot，后来没钱，只开了两个每月约 150 元人民币的 Codex 账号轮着切，额度用光了就改去做音效和文案，发售前一个月才氪了 200 美元的 Claude。美术是在浏览器里用 Gemini 的 Nano Banana 生图，再丢进 Pixel Snapper 收成边缘整齐的真像素画。玩法来自他对 100 多款冷门小游戏的观察：画面里是一台 3×3 老虎机，每回合摇出兵种上场，叠上肉鸽塔防的组合。2025 年 10 月他对 AI 下的第一条指令只是「帮我做一个能用 WASD 移动的小方块游戏」，小方块真动了才正式开干。第 3 个月的原型难玩到极点，哥哥劝他别推倒，他还是全盘推翻，把稀有度、合成转职和 6 个机制完全不同的关卡硬塞进去。上线后的糟心事也不少：前 10 天连发 10 多个补丁给 AI 擦屁股；正式版还没上架，免费 Demo 就被人用 AI 逆向出两个山寨，其中一个打磨得比他自己的 Demo 还精致。他在 Steam 的 AI 披露栏如实写了代码和部分美术用了 AI，理由是「讨厌撒谎」，玩家并没有因此减分。他自己留下三条很素的方法：一次只让 AI 干一件事，改完立刻进游戏验货；把反复犯的蠢错写成防犯错文档喂回去；所有设计都锁在「拉一下老虎机，刷出自己的军队」这一个爽点上，会冲淡它的点子一律往后放。专访最后他说：AI 只是工具，最终好不好玩、打磨到什么程度，责任全在创作者自己。</p>
+        <p class="card-insight">AI 可以把启动门槛削平，但验货、打补丁、决定什么该留什么该扔，还是得创作者自己扛。</p>
+        <a class="card-link" href="https://www.uisdc.com/solo-ai-game" target="_blank" rel="noopener noreferrer">查看原文 · 优设网 · 昨天</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-career">
+    <div class="section-header">
+      <div class="section-title-cn">职业与观点</div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 class="card-title">Prompt 和 Skill 之后，更难的是怎么管理越来越多的 Agent</h3>
+        <p class="card-summary">优设（昨天）数字生命卡兹克接着前一篇「怎么让 Claude、GPT 和 Gemini 协同」往下写。他发现很多人真正感兴趣的，不是又一个提示词模板，而是他随口提过的「AI 管理学」。现在指挥 1 个、3 个、甚至十几个 Agent 帮自己干活，已经不太成问题；可他做了一个思想实验——如果突然有 3000 个 Agent 可以同时用，以现在的能力，他根本不知道该怎么驾驭。每个 Agent 干完都要花一分钟验收，一轮就是 50 个小时；即便每个只有 1% 的概率需要拍板，一轮仍要做 30 个决策，更别提依赖、重复劳动和一起犯同一个错。能力的供给开始指数增长，人驾驭能力的水平却涨得很慢，像刚学会开车的人，很快被要求去开飞机、再去指挥一支航空舰队。他因此把接下来可能更稀缺的能力写下来。第一是定义问题：过去高昂的执行成本会先帮人把不值得做的想法过滤掉，这个过滤器正在消失，3000 个 Agent 也能源源不断生产没有意义的垃圾；一个人说「想让销售额增长 30%」，背后真正的问题也许只是现金流不够稳，出题的水平将决定买来的智能有没有价值。第二是拆开复杂世界：哪些事能并行，哪些必须等前面的结果，哪些该共享上下文，哪些反而要隔离。他自己做大方案时，会让 Claude 和 Gemini 先各自独立写一版，故意不让后者看见前者的框架，以免独立性被破坏。第三是建立真值：如果 AI 做完要一分钟、人验证要一小时，这件事的规模就永远卡在人身上；代码和数学之所以走得快，是因为能不能编译、测试过不过，相对明确。而且 3000 个 Agent 依据同一份错误数据得出高度一致的结论，仍然可能全错，一致性从不等于正确性。第四是配置智能：不是所有任务都值得把 Token 花光。他在做财法助手时，一个合并请求被 GPT 连续退回三轮，后两轮很多是第一轮的延伸和罕见边角，后来他给审查加了规则——按风险决定深度、限定轮次，只有真正严重的问题才阻止上线。再往后，是把已经想清楚的判断编译成制度，而不是 3000 个问题都找人拍板。</p>
+        <p class="card-insight">Agent 越容易叫来，越要先问这件事值不值得做、做完后怎么知道它对，以及 Token 该不该花在这里。</p>
+        <a class="card-link" href="https://www.uisdc.com/ai-management-skills" target="_blank" rel="noopener noreferrer">查看原文 · 优设网 · 昨天</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-tools">
+    <div class="section-header">
+      <div class="section-title-cn">AI 工具与产品</div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3 class="card-title">把一张普通图重画成可拆开改的矢量稿，0.5B 的本地模型也能做</h3>
+        <p class="card-summary">量子位（3天前）介绍了百度文心多模态团队开源的文心 Unlimited SVG。作者的第一反应是：那种让人眼花的视觉错位梗图，AI 也能一笔一画用代码临摹，而且画出来的不是另一张位图，是可以拆开编辑的 SVG——人和那个迷惑性的头盔都没认错。它大约只有 0.5B 激活参数，却能做过去主要出现在 GPT-6.2 Astra、Claude Fable 5.2 这类大模型上的精细重绘，并且强调本地就能跑。玩法很具体。低清图放大 32 倍，普通 JPG 已经糊成马赛克，重绘后的山脊和太阳边缘还清晰，因为 SVG 记下的是画法而不是像素。图层可以单独改：天空、太阳、雪山都能拎出来换颜色或改成日落、赛博朋克，而不用像局部重绘那样牵一发而动全身，适合改爱豆小卡、立牌和二创周边。科研和设计更头疼的是「只有一张图、原始文件找不回」：作者拿《Attention Is All You Need》里的 Transformer 架构图做实验，挤在一起的模块、箭头和文本框被拆成可移动的元素；密密麻麻的机械 CAD 工程图里，线条、尺寸标注和剖面线也能按结构重画。和沿像素描点的传统矢量化不同，它会先理解物体、轮廓、前后遮挡和图层顺序，再按合理顺序逐层画——视频里可见，被挡住的草地会先画完整，再把人叠上去。传统描点遇到复杂图，路径会挤成一团，后期几乎改不动；扩散模型路线效果好，但模型大、迭代贵。这次是把 SVG 当作连接语言和视觉的中间结构，输入端能把 2048×2048 的图压到约 1024 个视觉 Token 仍保留细线和小字，解码端用 MoE，每个 Token 只激活约 0.5B 参数。模型和演示已放到 HuggingFace、GitHub 和项目页面。</p>
+        <p class="card-insight">若目的是「还能改」，要的就不是另一张更清晰的位图，而是一份按图层拆好的矢量稿。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/514133.html" target="_blank" rel="noopener noreferrer">查看原文 · 量子位 · 3天前</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">她每年真正舍不得换的，不是更多 AI 模型，而是这 6 款嵌进日常的软件</h3>
+        <p class="card-summary">优设（昨天）字节产品体验设计师浪味仙女盘点了自己 2026 年做设计稿、搭知识库、找参考和看资讯时，真正每天会打开的 6 款工具。AI 工具是 Codex：接上 Figma MCP 后，她会用图片、产品需求文档或已上线网页先生成可编辑设计稿，再回到 Figma 里细调；ChatGPT 官方的 Product Design 插件把体验走查、快速原型和设计测试做成了技能，但最后怎么改、改到什么程度，还是要靠设计师判断。个人助理是 Grok Bot：她早上会在微信里看它按指定信源整理的设计和 AI 资讯，完整日报写进飞书，重点再发给自己。它在云端电脑上跑任务，电脑不用一直开着，手机和电脑能接着同一段对话，特别适合写日报、周报和定期跟踪竞品；不过设计稿转代码这类复杂活，她目前仍觉得 Codex 更合适。设计工具是 Pen：用了之后打开 Figma 的次数少了，会先在 Pen 里把想法讲清楚，再让 AI 按组件 Skill 生成页面。Pen 是 AI 原生的，订阅 Codex 之类 Agent 后就能在里面调用对应模型和技能，但过去的设计稿大多还在 Figma，迁移资产仍要花不少时间。笔记工具是 Obsidian：她参考 Karpathy 的思路，用本地 Markdown 搭设计知识库，方便让 AI 读进去当上下文，也会配 Copilot、TaskNotes 这类插件。办公是飞书：接上 AI 后用来整理会议记录、跟进需求、管理日程和写汇报，她更习惯自己写第一版，再让 AI 在有问题的地方加批注，逐条确认后再润色和调格式，避免从 0 到 1 写出来的稿读着生硬、不像自己说话。浏览器是 EgoLite：找竞品时如果平台不开放 AI 权限，就用 computer use 模拟人操作；和会占着鼠标的方案不同，EgoLite 把人和 AI 的操作完全分开，她可以在另一个窗口继续做事，常用书签也能直接打开。文末她还放了一段提示词，方便别人按自己的使用记录做一张「2026 年我的常用软件」图卡。</p>
+        <p class="card-insight">盘点工具时，优先看它能不能嵌进每天已经在跑的工作流，而不是功能列表有多长。</p>
+        <a class="card-link" href="https://www.uisdc.com/my-six-tools" target="_blank" rel="noopener noreferrer">查看原文 · 优设网 · 昨天</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">吐司上了网页版，做完的 App 还能进应用宝专区，被人看见</h3>
+        <p class="card-summary">极客公园（昨天）报道，腾讯旗下 AI 应用生成平台「吐司」正式上线网页版（tusi.qq.com），不用下载客户端，在浏览器里就能创建和调整应用。同期，应用宝上线「吐司创意应用」专区，集中展示个人创作者通过吐司创作并上架的 App，提供体验和下载入口。对非专业开发者来说，做出一款 App 往往只是前半程，软著、备案、隐私合规和商店审核每一步都有门槛。吐司把这些收进同一条链路：自动抓取截图等素材、辅助填写申请材料、生成合规协议模板，再由平台统一提交审核，非联网类应用最快一周可完成上架。网页版进一步降低了试用门槛，左右分屏的操作界面可以在大屏上同时看功能拆解、界面预览和细节修改。上架之后的关键是被看见。应用宝在首页开设专区，卡片标注应用分类与创作者署名，用户可点「体验」直接打开，也可下载到手机；符合规范的优质应用还可获得专项流量扶持。首批应用大多出自非技术背景的创作者：高中英语老师做的「声文归集」把单词、例句、朗读和练习串成学习路径；班主任做的「班管易」把考勤、待办、课表和学生档案收进移动端工作台；养鹦鹉爱好者做的「养鸟日记」覆盖孵化、问诊、寻鸟和日常记录。它们的共同点是先有真实需求，再用吐司把灵感做成定制化 App。对没有推广预算的人，这意味着刚做完的小工具不必先投广告，就能拿到第一批真实用户，下载量、评分和评论就是最直接的市场反馈。文中还提到，通过吐司创作并上架应用宝的 App 已获得百万级曝光，后续专区会按主题轮换，并计划开放应用内支付等商业化能力。</p>
+        <p class="card-insight">零代码生成只解决「做得出」，上架路径和能不能被第一批人看见，往往才是冷启动真正卡住的地方。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/374839" target="_blank" rel="noopener noreferrer">查看原文 · 极客公园 · 昨天</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <p class="footer-text">设计师 AIGC 日报 · 2026.12.4 · 北京时间<br>信源：优设网 / 优设情报 / 站酷 / 量子位 / 极客公园 / IT之家·智能时代 / 小红书（尽力） · 共 9 条精选资讯</p>
+</footer>
+
+
+<script>
+
+function getReportDate() {
+  var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  return new Date();
+}
+function shanghaiTodayParts() {
+  var parts = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return { y: +parts.year, m: +parts.month, d: +parts.day };
+}
+var reportDate = getReportDate();
+var reportKey = reportDate.getFullYear() + '.' + (reportDate.getMonth() + 1) + '.' + reportDate.getDate();
+var cal = shanghaiTodayParts();
+var calendarKey = cal.y + '.' + cal.m + '.' + cal.d;
+var calendarToday = new Date(cal.y, cal.m - 1, cal.d);
+var container = document.getElementById('dateSwitcher');
+if (container) {
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(calendarToday);
+    dt.setDate(calendarToday.getDate() - i);
+    var key = dt.getFullYear() + '.' + (dt.getMonth()+1) + '.' + dt.getDate();
+    days.push({
+      label: (dt.getMonth()+1) + '.' + dt.getDate(),
+      key: key,
+      href: key + '日报.html',
+      isReport: key === reportKey,
+      isCalendarToday: key === calendarKey,
+      isFuture: dt > calendarToday
+    });
+  }
+  var leftArrow = document.createElement('span');
+  leftArrow.className = 'date-nav-arrow';
+  leftArrow.textContent = '◀';
+  container.appendChild(leftArrow);
+  days.forEach(function(day) {
+    var pill = document.createElement('a');
+    pill.className = 'date-pill';
+    pill.textContent = day.label;
+    if (day.isReport) pill.classList.add('active');
+    if (day.isFuture) pill.classList.add('future');
+    pill.href = day.isCalendarToday ? 'index.html' : day.href;
+    container.appendChild(pill);
+  });
+}
+function applyFilter() {
+  var q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    if (!q) { c.style.display = ''; visible++; return; }
+    var text = c.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  var sections = document.querySelectorAll('.section');
+  var nr = document.getElementById('filterNoResult');
+  var anyVisible = 0;
+  sections.forEach(function(sec) {
+    var secCards = sec.querySelectorAll('.card');
+    var hasVisible = false;
+    secCards.forEach(function(c) { if (c.style.display !== 'none') hasVisible = true; });
+    sec.style.display = (hasVisible || !q) ? '' : 'none';
+    if (hasVisible) anyVisible++;
+  });
+  nr.style.display = (!q || anyVisible > 0) ? 'none' : 'block';
+  var fc = document.getElementById('filterCount');
+  fc.textContent = q ? (visible + ' / ' + cards.length) : '';
+}
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light');
+  try { localStorage.setItem('aigc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  syncToggleIcon(isLight);
+}
+function syncToggleIcon(isLight) {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.querySelector('.icon-moon').style.display = isLight ? 'none' : 'block';
+  btn.querySelector('.icon-sun').style.display = isLight ? 'block' : 'none';
+  btn.setAttribute('aria-label', isLight ? '切换深色模式' : '切换浅色模式');
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('aigc-theme'); } catch (e) {}
+  var isLight = saved === 'light' || (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  if (isLight) document.body.classList.add('light');
+  syncToggleIcon(isLight);
+})();
+applyFilter();
+</script>
+</body>
+
+</html>
+
+
