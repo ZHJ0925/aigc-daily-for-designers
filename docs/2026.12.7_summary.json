@@ -1,0 +1,110 @@
+{
+  "date": "2026.12.7",
+  "total_cards": 9,
+  "section_counts": {
+    "sec-practice": 3,
+    "sec-bigtech": 1,
+    "sec-cases": 1,
+    "sec-agent": 1,
+    "sec-career": 1,
+    "sec-basic": 1,
+    "sec-tools": 1
+  },
+  "editorial": "周一：周末没有出刊，接着周五早上截稿往后看。实战三篇：优设昨天的 UI UX Pro Max，用本地知识库先锁设计系统再出页面，专治 AI 做后台风格不统一；今天拆《Cloud Pass》的三个网页视觉魔术，技能开源了，骨架能跑通但油画质感还要另补；站酷昨天是宴会厅 AI 效果图交甲方前要查的 8 处。优设情报昨天：Figma 画布进了 ChatGPT，改稿到代码可在同一段对话里做完。案例是优设今天拆的 Emberwick，560 词做游戏，最值钱的是先不许 AI 写代码。Agent 是量子位周五下午实测豆包工作 AI同事，能进飞书通讯录，一张花瓶照片交出活动页、主图和短视频。观点是极客公园前天刘靖康与 Tim 的对谈，「人感」被说成好内容的灵魂。基础是优设情报今天的 AltoPaint，靠变慢出圈、连撤销键都砍了。工具是优设今天美丫姐整理的 M4 二十四则视觉案例，价格大约是 Opus 的五分之一，更适合偏视觉的活。IT之家窗内没有单独合适的卡片。小红书检索部分成功，仅见标题未整收。极客公园首页仍 403，已走专栏。",
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "先别急着让 AI 出下一张页面，这个 Skill 要的是一套能反复用的界面规则",
+      "url": "https://www.uisdc.com/ui-ux-pro-max",
+      "source": "优设网 · 昨天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "电影级的无限骑行网页，靠的不是一张巨大的 3D 地图，而是三个视觉魔术",
+      "url": "https://www.uisdc.com/3d-riding-illusion",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "AI 布置的宴会厅效果图，交给甲方之前，这 8 处得逐张对",
+      "url": "https://www.zcool.com.cn/article/ZMTg0NDUwMA==.html",
+      "source": "站酷 · 昨天"
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "Figma 画布搬进 ChatGPT 之后，改稿和出代码可以在同一段对话里做完",
+      "url": "https://www.uisdc.com/hunter/0221691566.html",
+      "source": "优设情报 · 昨天"
+    },
+    {
+      "section": "sec-cases",
+      "title": "560 个单词做出能打 Boss 的游戏，最值钱的不是提示词本身，是先不许 AI 写代码",
+      "url": "https://www.uisdc.com/ai-game-playbook",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-agent",
+      "title": "它进了飞书通讯录，只凭一张花瓶照片，就交了活动页、主图和 15 秒短视频",
+      "url": "https://www.qbitai.com/2026/12/514978.html",
+      "source": "量子位 · 3天前"
+    },
+    {
+      "section": "sec-career",
+      "title": "画质不再稀缺、工具不再昂贵之后，他们把「人感」说成好内容的灵魂",
+      "url": "https://www.geekpark.net/news/374938",
+      "source": "极客公园 · 前天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "别人都在把交互变快，AltoPaint 偏偏靠变慢出圈，连撤销键都砍了",
+      "url": "https://www.uisdc.com/hunter/0221691666.html",
+      "source": "优设情报 · 今天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "价格大约是 Opus 的五分之一，M4 的 24 个视觉案例更适合用来看它能不能干设计活",
+      "url": "https://www.uisdc.com/m4-visual-showcase",
+      "source": "优设网 · 今天"
+    }
+  ],
+  "sources_attempted": [
+    "优设网",
+    "优设情报",
+    "站酷",
+    "量子位",
+    "极客公园",
+    "IT之家智能时代",
+    "小红书"
+  ],
+  "sources_notes": {
+    "优设网": "成功，收录 ui-ux-pro-max、3d-riding-illusion、ai-game-playbook、m4-visual-showcase；minimax-m4-review 与视觉案例同题未整收；12 月 4 日凌晨的 heitanghuamei-font、why-packaging-stalls、goal-gradient-effect、ai-video-skills 早于 72h 窗口未整收；douyin-cli 为 12 月 2 日窗外",
+    "优设情报": "成功收录 hunter/0221691566（Figma×ChatGPT）与 hunter/0221691666（AltoPaint）；今日快讯微软 MAI Transcribe 2.5、抖音 CLI、阿里 Qwen4、群核 Aholo3D、魅族 Flyme 工作模式无独立 URL，未用 /news 做卡片",
+    "站酷": "discover 默认排序偏推荐，已补最新排序 sort5；收录 ZMTg0NDUwMA== 宴会厅效果图验收；「克苏鲁榨菜」偏玩梗未整收；其余 72h 内多为推广或主题不合适",
+    "量子位": "成功收录 514978 豆包工作 AI同事（2026-12-04 14:30）；515034 M4 深度实测与优设视觉案例同题未整收；514731 SeedAudio 1.5 为 12 月 3 日 19:41 且周五已报；515458 偏数学开源未整收；514133 已在周五见报",
+    "极客公园": "首页仍 403，已走专栏 /column/2、/column/74 并检索补文；收录 374938 刘靖康×Tim 对谈；374948 好物稿正文过短未整收；374942 华为影像偏硬件盛典未整收；374930 等早知道为资讯汇编未整收",
+    "IT之家智能时代": "已抓 next.ithome.com 与 /ai，窗内 12 月 5 日至 7 日列表已读；多为政策、设备、安全研究、跑分和商业快讯，未整收；037/719 视频模型视觉表达层、037/434 Antigravity 插件等与设计工作流关系不直接，宁缺毋滥",
+    "小红书": "检索部分成功（无登录墙/验证码）。「AI 设计」「设计师 AIGC」+ 最新/一周内，明确窗内约 119 条去重标题；「UI UX AI」未采完。未逐条打开正文，未整收为卡片。"
+  },
+  "sources_failed": [],
+  "sources_partial": [
+    "小红书"
+  ],
+  "notes": "72h 窗口起始 2026-12-04 07:33 CST。五源均已尝试。小红书尽力部分成功，仅见标题未整收。",
+  "output_paths": {
+    "daily_html": "/workspace/AI日报/2026.12.7日报.html",
+    "ascii_html": "/workspace/AI日报/2026.12.7.html",
+    "summary_json": "/workspace/AI日报/2026.12.7_summary.json",
+    "index": "/workspace/AI日报/index.html"
+  },
+  "scripts": {
+    "batch_convert_to_sf.py": "SKIP minimal SF for 2026.12.7日报.html (expected); index Shanghai redirector OK",
+    "dedupe_sections.py": "SKIP no sec-top (expected)",
+    "check_cross_day_dupes.py": "PASS no cross-day dupes"
+  },
+  "retention_deleted": [
+    "2026.11.30.html",
+    "2026.11.30_summary.json",
+    "2026.11.30日报.html"
+  ],
+  "html_ready_for_chat_attach": true
+}
