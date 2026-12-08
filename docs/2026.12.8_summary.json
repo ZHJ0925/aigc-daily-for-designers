@@ -1,0 +1,98 @@
+{
+  "date": "2026.12.8",
+  "total_cards": 7,
+  "section_counts": {
+    "sec-practice": 2,
+    "sec-bigtech": 1,
+    "sec-cases": 1,
+    "sec-agent": 1,
+    "sec-career": 0,
+    "sec-basic": 1,
+    "sec-tools": 1
+  },
+  "editorial": "周二。实战两篇，一篇来自优设、一篇来自站酷。优设今天早上陈子木整理了 7 款开源视频工具，从逐镜头拉片一直讲到后期导出。想先弄清一条参考片是怎么拍的，用 rea-video：它逐镜头切分，分开人声、音乐和音效轨，还能判断每一镜是实拍、AI 生成、数字人还是录屏，每次拆解输出一份给人看的报告和一份给 AI 读的 VIDEO.md。想照着爆款批量出变体，用 hypit：它把画面、口播、字幕和插入镜头都锚在「词」上，改一句台词，整条节奏自动重排。OpenMontage 管的是从调研、脚本、分镜到交付的整条生产线，在脚本、分镜和素材节点会停下来等人工验收；HyperFrames 用 HTML、CSS 排时间线再逐帧渲染成 MP4；claude-remotion-skill 针对的是 AI 用 Remotion 做动效时「缺乏动效设计功底」的问题，SKILL.md 里写了 10 条铁律；OpenChatCut 让创作者和 Agent 在同一条多轨时间线上来回改；ffmpeg-skill 负责出片后的字幕、响度、裁切和多平台导出。站酷昨天那篇来自一位桌面宠物应用的开发者。这款应用可以上传 1 到 3 张自家宠物的照片，生成一整套动作动画。作者总结了一条很值得记的判断：软边、阴影、半透明这类「内容层」的问题，运行时救不回来，只能在生成侧约束住，所以他们让模型直接画出纯色背景、方便抠掉的画面。踩过的坑里，「呼吸」被演成镜头推拉、正面坐姿对称构图长出两条尾巴、小幽灵被画成半透明、内容安全拦截重试照样扣费，每一条都真实花过生成费用。大厂场景来自优设情报前天一条。龙爪槐守望者写到华为折叠屏展开拍照时的「AI 姿势推荐」：同一套参考姿势轮廓同时投到主屏和外屏，拍照的人在主屏选构图模板，被拍的人盯着外屏上的白线轮廓自己摆动作。直板机只有一面屏幕，没法让被拍的人实时看到自己和模板差在哪，折叠屏两块屏幕独立显示，正好补上了这一块。案例是优设今天凌晨陈子木写的苹果 2026 年度 App 大奖复盘。12 月 3 日苹果揭晓名单，共 17 款获奖。年度 iPhone App (Not Boring) Camera 的开发者 Andy Allen 带着小团队，用 Blender 像做 3D 游戏一样给界面建模，花了三年、磨了 100 多个原型；年度 iPad App Mockup 是在 iPad 上手画界面草图的工具，苹果编辑在评语里示范了先用它把草图调顺、再交给 Chatbot 写代码的做法；发布了九年的 Things 3 拿下年度 Mac App，它会暂时隐藏当天无需处理的任务。作者的看法是：把获奖者和落选者拉开差距的，往往不是多接了几个大模型，而是在具体场景里怎么处理人的手感、注意力和情绪。Agent 一篇来自优设今天早上弘毅的 5 步工作流。他的判断是，把 AI 接进开发流程，最难的不在 AI 那边，而在那些平时靠记忆和口头约定撑着的环节。五步分别是建场（Git 仓库加一份写死规矩的 AGENTS.md）、说清（PRD 列清 MVP 范围和这版不做什么，再做一版能点的 Demo）、定案（技术方案先讨论定掉，落成文档）、干活（给 AI 一个能跑起来的环境，让它自己写用例、自己跑）、验收（用 computer use 和 Chrome 插件像用户一样点一遍）。三条省不掉的底线是版本管理、自测能力和人工测试。设计基础来自优设情报今天的 SF Symbols。新版加了图像搜索面板，随手画几笔草图、框选屏幕上的任意元素，或者拖一张参考图进去，就能在几千个符号里匹配出对应的矢量图标。作者特别提到，背后明显跑了图像识别和相似度匹配，但界面上连一个魔法棒图标或对话框都没放。工具一篇是 IT之家今天早上报道的阿里 HappyWan。阿里今天凌晨推出新一代 AI 视频生成模型 HappyWan，单次原生生成最长 45 秒，一次最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频），API 价格最低每秒 0.3 元。简笔构图、预演站位图、白模视频都能用来控制构图、走位和运镜；官方也承认，空间一致性和镜头切换间的人物站位仍有进步空间。优设情报今日快讯里的 Comfy Agent 登陆 ComfyUI Desktop、Figma 智能体支持上传 MP4 视频，都没有可引用的独立文章链接，按规则不用 /news 做卡片；「淘宝设计总监奇维谈 AI 冲击」的全文链接指向一篇 11 月 30 日发布的旧文，落在 72 小时窗外，未整收。优设今天凌晨还有一篇讲 AI 与现代密码学的长文，偏安全议题，未整收。站酷按最新排序补抓，除桌面宠物管线外，昨天一篇 AI UI 设计工具盘点偏 Pixso 推广、没有实测，未整收。量子位窗内多为模型、数学、算力和行业稿，没有合适的设计相关文章；极客公园首页仍 403，走了专栏 /column/2、/column/74、/column/179、/column/304，窗内多为机器人、硬件和资讯汇编，MiniMax M4 相关稿与昨天已收的 M4 视觉案例同题，未整收。小红书这次 curl 直接请求搜索页返回 500，经 r.jina.ai 抓取时一个入口提示「登录后查看搜索结果」，另一个入口返回的是与关键词无关的发现页推荐，没有拿到可用的搜索结果，未收录。",
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "一张照片变成住在桌面上的宠物，最难的不是让它动，而是让背景能被干净地抠掉",
+      "url": "https://www.zcool.com.cn/article/ZMTg0NDYwMA==.html",
+      "source": "站酷 · 昨天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "想复刻一条爆款视频，先让 AI 逐镜头看懂它是怎么拍的",
+      "url": "https://www.uisdc.com/editing-ai-skills",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "帮另一半拍照总拍歪？华为折叠屏把同一套姿势轮廓，同时投到了主屏和外屏",
+      "url": "https://www.uisdc.com/hunter/0221691632.html",
+      "source": "优设情报 · 前天"
+    },
+    {
+      "section": "sec-cases",
+      "title": "谁都能用 AI 几分钟搓出一个 App 的年份，苹果年度 iPhone App 却给了一台复古相机",
+      "url": "https://www.uisdc.com/apple-app-awards",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-agent",
+      "title": "用 AI 做开发总返工？先把规矩写进 AGENTS.md，交付前再亲手点一遍",
+      "url": "https://www.uisdc.com/ai-dev-workflow",
+      "source": "优设网 · 今天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "记得图标长什么样，却叫不出它的英文名？新版 SF Symbols 画几笔草图就能找到",
+      "url": "https://www.uisdc.com/hunter/0221691742.html",
+      "source": "优设情报 · 今天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "一次直出 45 秒、最多接 70 个参考素材，阿里 HappyWan 想让 AI 视频从「生成一个镜头」变成「一次成片」",
+      "url": "https://www.ithome.com/1/038/316.htm",
+      "source": "IT之家 · 今天"
+    }
+  ],
+  "sources_attempted": [
+    "优设网",
+    "优设情报",
+    "站酷",
+    "量子位",
+    "极客公园",
+    "IT之家智能时代",
+    "小红书"
+  ],
+  "sources_notes": {
+    "优设网": "成功。收录 editing-ai-skills（07:43）、ai-dev-workflow（07:29）、apple-app-awards（02:44），均为 12 月 8 日发布；ai-vs-cryptography（01:12）偏 AI 与密码学安全议题，属禁止类，未整收",
+    "优设情报": "成功收录 hunter/0221691742（SF Symbols 图像搜索，12-08 01:14）与 hunter/0221691632（华为折叠屏 AI 姿势推荐，12-06 10:22）；hunter/0221691739 高德地铁换乘信息前置（12-08 00:44）与 AI 无关且偏导航，未整收；hunter/0221691572 X 撤销刷新为 12-04 22:07，早于窗口；优设AI情报今日快讯（淘宝设计总监奇维、Comfy Agent、Antigravity、FastFrames、咪咕国风音乐、谢娜盗图争议、Figma 智能体 MP4、Balun LOGO）均无独立优设文章 URL，其中奇维全文链接 uisdc.com/taobao-design-lessons 发布于 2026-11-30 02:31，早于窗口；未用 /news 做卡片",
+    "站酷": "discover 默认排序偏推荐，已补最新排序 sort5；收录 ZMTg0NDYwMA== 桌面宠物图生视频管线（12-07 09:05）；ZMTg0NDgzMg== AI UI 设计工具盘点（12-07 16:08，设计师皮卡）偏 Pixso 推广、无实测，未整收；ZMTg0NDg4MA== 广告公司稿与设计 AI 无关；宴会厅效果图与克苏鲁榨菜 12.7 已处理",
+    "量子位": "已抓首页、资讯第 2、3 页；窗内多为模型、数学、算力、行业与融资稿，无合适设计相关文章，未整收；514978 豆包 AI 同事 12.7 已收",
+    "极客公园": "首页仍 403，已走专栏 /column/2、/column/74、/column/179、/column/304；窗内多为机器人、硬件、汽车与早知道资讯汇编，375030 MiniMax M4 与 12.7 已收 M4 视觉案例同题，375019 扣子更名为 TRAE 轻量版偏品牌/产品更名快讯，未整收",
+    "IT之家智能时代": "已抓 next.ithome.com、/ai 与翻页；收录 038/316 阿里 HappyWan 视频模型（2026/12/8 7:08）；其余多为政策、算力、融资、安全、跑分与高管观点，与设计工作流关系不直接，未整收",
+    "小红书": "失败。curl 请求 search_result 返回 HTTP 500；r.jina.ai 抓 search_result 提示「登录后查看搜索结果」；r.jina.ai 抓 search_result_ai 返回与关键词无关的发现页推荐；无浏览器可用，未取得可用搜索结果，未收录"
+  },
+  "sources_failed": [
+    "小红书"
+  ],
+  "sources_partial": [],
+  "notes": "72h 窗口起始 2026-12-05 07:35 CST。五个必抓源均已尝试。小红书尽力尝试失败（登录墙/500），不挡发刊。职业与观点板块今日无合格内容，整段省略。",
+  "output_paths": {
+    "daily_html": "/workspace/AI日报/2026.12.8日报.html",
+    "ascii_html": "/workspace/AI日报/2026.12.8.html",
+    "summary_json": "/workspace/AI日报/2026.12.8_summary.json",
+    "index": "/workspace/AI日报/index.html"
+  },
+  "scripts": {
+    "batch_convert_to_sf.py": "SKIP (minimal SF) for 2026.12.8日报.html and 12.2/12.3/12.4/12.7 (expected); 12.5/12.6 not found; index rewritten by script but byte-identical (still points to 2026.12.8.html)",
+    "dedupe_sections.py": "SKIP (no sec-top) for 2026.12.8日报.html (expected)",
+    "check_cross_day_dupes.py": "PASS 最近 7 天无跨天重复（扫描 2026.12.1..2026.12.8 共 6 期，运行于保留清理之前）"
+  },
+  "retention_deleted": [
+    "2026.12.1.html",
+    "2026.12.1日报.html",
+    "2026.12.1_summary.json"
+  ],
+  "html_ready_for_chat_attach": true
+}
