@@ -1,0 +1,82 @@
+{
+  "date": "2026.12.10",
+  "total_cards": 6,
+  "section_counts": {
+    "sec-practice": 2,
+    "sec-bigtech": 0,
+    "sec-cases": 0,
+    "sec-agent": 0,
+    "sec-career": 1,
+    "sec-basic": 1,
+    "sec-tools": 2
+  },
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "AI 做的界面动画总是齐刷刷淡入？这 7 个开源 Skill，帮你把时长、缓动和出场顺序管起来",
+      "url": "https://www.uisdc.com/ai-motion-toolkit",
+      "source": "优设网 · 昨天"
+    },
+    {
+      "section": "sec-practice",
+      "title": "Nano Banana 3 能拆图层了，谷歌又开源一个 Parallax Skill，把平面图做成滚动视差的 2.5D 网页",
+      "url": "https://www.uisdc.com/hunter/0221691895.html",
+      "source": "优设情报 · 昨天"
+    },
+    {
+      "section": "sec-career",
+      "title": "镜头不再稀缺之后，创作者还剩什么？即梦的回答是：讲故事的能力、审美和取舍",
+      "url": "https://www.geekpark.net/news/375098",
+      "source": "极客公园 · 昨天"
+    },
+    {
+      "section": "sec-basic",
+      "title": "快捷指令里那个小二维码图标，用手机一扫，扫出了苹果的「Think Different」",
+      "url": "https://www.uisdc.com/hunter/0221691887.html",
+      "source": "优设情报 · 昨天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "一张图或一个高模，腾讯混元 PolyGen 3.0 直接出美术级低模，还能自动拆件、按面数分档",
+      "url": "https://www.ithome.com/1/039/165.htm",
+      "source": "IT之家 · 昨天"
+    },
+    {
+      "section": "sec-tools",
+      "title": "别先看工具名：选 AI 生成 UI 工具，先分清它交给你的是一张图、一个原型，还是能改的设计稿",
+      "url": "https://www.zcool.com.cn/article/ZMTg0NTUxMg==.html",
+      "source": "站酷 · 昨天"
+    }
+  ],
+  "sources_attempted": [
+    "优设网",
+    "优设情报",
+    "站酷",
+    "量子位",
+    "极客公园",
+    "IT之家智能时代",
+    "小红书"
+  ],
+  "sources_failed": [
+    "小红书"
+  ],
+  "sources_notes": {
+    "优设网": "成功。收录 ai-motion-toolkit（7 款开源动效/3D/信息图 Skill，2026-12-09 01:27）。ambitious-prompt-trick、run-and-claim 为 12.9 已收；antigravity-access-guide 仍偏改地区开会员，未整收",
+    "优设情报": "成功。收录 hunter/0221691895（Nano Banana Parallax 2.5D 网页，2026-12-09 22:32）与 hunter/0221691887（快捷指令二维码彩蛋 Think Different，2026-12-09 21:16）。12 月 10 日情报头条 Nano Banana 3、Kimi Code 内置浏览器等指向 /news，无独立文章链接，未整收",
+    "站酷": "discover 与最新排序 sort5 均已抓。收录 ZMTg0NTUxMg==（怎么选 AI 生成 UI 工具，2026-12-09 16:47，有 Pixso/Paico 推广成分但筛法可用）。POLA 官网案例为设计公司作品展示，米兰奖为征集公告，参与 AI 共建偏招募宣传，未整收",
+    "量子位": "已抓首页及第 2 页。窗内多为算力、榜单、会议预告；秘塔视频降价、HappyWan 实测偏价格与模型宣传，未整收",
+    "极客公园": "首页 403，已走专栏 /column/2、/column/74、/column/179、/column/304。收录 news/375098 即梦对谈（2026-12-09）。其余多为大会回顾、字节组织调整、健康穿戴，未整收",
+    "IT之家智能时代": "已抓 next.ithome.com 与 /ai。收录 039/165 腾讯混元 Hy3D PolyGen 3.0（2026/12/9 15:17）。Manus PPT 盲测属跑分，其余多为安全、能耗、机器人，未整收",
+    "小红书": "失败。curl 搜索页 HTTP 500 空响应；r.jina.ai 一次无笔记列表，另一次提示「登录后查看搜索结果」。未收录"
+  },
+  "retention_deleted_local": [
+    "2026.12.3.html",
+    "2026.12.3日报.html",
+    "2026.12.3_summary.json"
+  ],
+  "scripts": {
+    "batch_convert_to_sf.py": "SKIP (minimal SF) for 2026.12.10日报.html; index.html OK Shanghai today redirector",
+    "dedupe_sections.py": "SKIP (no sec-top)",
+    "check_cross_day_dupes.py": "PASS 最近 7 天无跨天重复"
+  }
+}
