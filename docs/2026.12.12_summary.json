@@ -1,0 +1,91 @@
+{
+ "date": "2026.12.12",
+ "total_cards": 12,
+ "section_counts": {
+  "sec-practice": 3,
+  "sec-bigtech": 2,
+  "sec-cases": 2,
+  "sec-agent": 1,
+  "sec-career": 1,
+  "sec-basic": 1,
+  "sec-tools": 2
+ },
+ "cards": [
+  {
+   "section": "sec-practice",
+   "title": "设计师必收的 6 个 AI 设计 Skill，外加一套开源图标库",
+   "url": "https://www.uisdc.com/7-website-ui-brand-skills",
+   "source": "优设网 · 今天"
+  },
+  {
+   "section": "sec-practice",
+   "title": "Nano Banana 3 实测：图层分解是对设计师最有价值的更新",
+   "url": "https://www.uisdc.com/nano-banana-review",
+   "source": "优设网 · 2天前"
+  },
+  {
+   "section": "sec-practice",
+   "title": "HappyWan LibTV 首发实测：45 秒直出，背景人物全是活的",
+   "url": "https://www.uisdc.com/happywan",
+   "source": "优设网 · 2天前"
+  },
+  {
+   "section": "sec-bigtech",
+   "title": "麦肯锡如何用 AI 重建设计系统：完整方法论",
+   "url": "https://www.uisdc.com/mckinsey-design-system",
+   "source": "优设网 · 昨天"
+  },
+  {
+   "section": "sec-bigtech",
+   "title": "Kimi Work 接入超 30 款办公插件：飞书钉钉 WPS 都在列",
+   "url": "https://www.ithome.com/1/040/417.htm",
+   "source": "IT之家 · 昨天"
+  },
+  {
+   "section": "sec-cases",
+   "title": "滴滴等车页加了 360 全景：找上车点不再靠猜",
+   "url": "https://www.uisdc.com/hunter/0221692010.html",
+   "source": "优设情报 · 昨天"
+  },
+  {
+   "section": "sec-cases",
+   "title": "千问大小姐获官方认领：网友共创 IP 入驻千问 App",
+   "url": "https://www.ithome.com/1/040/335.htm",
+   "source": "IT之家 · 昨天"
+  },
+  {
+   "section": "sec-agent",
+   "title": "让 Claude、GPT、Gemini 互相派活：这个开源 Skill 太实用了",
+   "url": "https://www.uisdc.com/agent-cast-skill",
+   "source": "优设网 · 昨天"
+  },
+  {
+   "section": "sec-career",
+   "title": "AI 公司招设计师看重什么？5 步拆解真实面试测试题",
+   "url": "https://www.uisdc.com/ai-design-test",
+   "source": "优设网 · 昨天"
+  },
+  {
+   "section": "sec-basic",
+   "title": "按钮到底该放哪？一篇讲透 UI 按钮布局原则",
+   "url": "https://www.uisdc.com/button-placement-rules",
+   "source": "优设网 · 2天前"
+  },
+  {
+   "section": "sec-tools",
+   "title": "商汤开源实时交互数字人：24 小时直播，边播边改",
+   "url": "https://www.qbitai.com/2026/12/516571.html",
+   "source": "量子位 · 昨天"
+  },
+  {
+   "section": "sec-tools",
+   "title": "GPT-6.3 Astra 发布：首次原生音视频理解，能连续干一天活",
+   "url": "https://www.ithome.com/1/040/785.htm",
+   "source": "IT之家 · 今天"
+  }
+ ],
+ "sources_failed": [
+  "站酷：文章页触发滑块验证，无法核实发布日期",
+  "小红书：搜索页要求登录，未获取笔记"
+ ]
+}
