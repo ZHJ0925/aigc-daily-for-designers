@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.15 的 AIGC 设计日报</title>
+<style>
+:root {
+  --bg:           #070707;
+  --bg-panel:     #14121f;
+  --bg-card:      #1D1F2C;
+  --bg-elev:      #252736;
+  --text:         #DEDFEE;
+  --text-2:       #9AA6B8;
+  --text-3:       #64748B;
+  --brand:        #6E29F5;
+  --brand-2:      #8A35FF;
+  --brand-3:      #C966F5;
+  --cyan:         #02F6F7;
+  --green:        #3DE887;
+  --border:       rgba(255,255,255,.07);
+  --border-2:     rgba(255,255,255,.14);
+  --border-brand: rgba(110,41,246,.32);
+  --gradient-brand: linear-gradient(110deg,#6e29f5 0%,#8a35ff 48%,#c966f5 100%);
+  --gradient-glow: radial-gradient(80% 60% at 50% 0%,rgba(110,41,246,.25) 0%,transparent 60%);
+  --shadow-glow:  0 12px 32px rgba(110,41,246,.18);
+  --radius:       16px;
+  --radius-lg:    24px;
+  --radius-pill:  120px;
+  --max-w:        1080px;
+  --sans:         -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  --mono:         ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+body.light {
+  --bg:           #f5f5f8;
+  --bg-panel:     #ffffff;
+  --bg-card:      #ffffff;
+  --bg-elev:      #ffffff;
+  --text:         #1a1a1a;
+  --text-2:       #4a4a5e;
+  --text-3:       #6b6b7b;
+  --border:       rgba(0,0,0,.06);
+  --border-2:     rgba(0,0,0,.12);
+  --border-brand: rgba(110,41,246,.24);
+  --gradient-glow: radial-gradient(80% 60% at 50% 0%,rgba(110,41,246,.10) 0%,transparent 60%);
+  --shadow-glow:  0 12px 32px rgba(110,41,246,.12);
+}
+body.light::before {
+  background:
+    radial-gradient(60% 40% at 20% 0%, rgba(110,41,246,.08) 0%, transparent 50%),
+    radial-gradient(40% 30% at 90% 10%, rgba(2,246,247,.05) 0%, transparent 50%),
+    radial-gradient(50% 35% at 50% 100%, rgba(110,41,246,.05) 0%, transparent 50%);
+}
+body.light::after {
+  background-image: linear-gradient(rgba(0,0,0,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.04) 1px, transparent 1px);
+  mask-image: radial-gradient(80% 60% at 50% 30%, black 0%, transparent 80%);
+}
+body.light .hero-badge { background: rgba(110,41,246,.10); color: #6E29F5; border-color: rgba(110,41,246,.24); }
+body.light .toc { background: rgba(245,245,248,.85); }
+body.light .editorial-inner { background: linear-gradient(135deg, rgba(110,41,246,.08) 0%, rgba(2,246,247,.03) 100%); }
+body.light .editorial-text strong { color: #6E29F5; }
+body.light .filter-inner { background: rgba(255,255,255,.8); }
+body.light .card-title { color: var(--text); }
+body.light .card-summary { color: var(--text-2); }
+body.light .card-insight { color: #6E29F5; background: rgba(110,41,246,.06); }
+body.light .card { background: linear-gradient(180deg, #ffffff 0%, #fafafe 100%); }
+body.light .hero-btn { color: #fff; }
+body.light .date-pill { background: rgba(255,255,255,.7); }
+body.light .date-pill.active { background: #ffffff; color: #6E29F5; border-color: #6E29F5; box-shadow: 0 4px 14px rgba(110,41,246,.18); }
+body.light .date-nav-arrow:hover { background: rgba(0,0,0,.04); }
+body.light .toc-link:hover { background: rgba(110,41,246,.08); }
+body.light .theme-toggle { background: rgba(0,0,0,.04); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: clip;
+  position: relative;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 20% 0%, rgba(110,41,246,.18) 0%, transparent 50%),
+    radial-gradient(40% 30% at 90% 10%, rgba(2,246,247,.08) 0%, transparent 50%),
+    radial-gradient(50% 35% at 50% 100%, rgba(110,41,246,.10) 0%, transparent 50%);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(80% 60% at 50% 30%, black 0%, transparent 80%);
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--brand-3); }
+.hero { position: relative; z-index: 2; padding: 80px 32px 40px; text-align: center; }
+.hero-inner { max-width: var(--max-w); margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px;
+  background: rgba(110,41,246,.12);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius-pill);
+  font-size: 12px; color: #C7A8FF; font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: 0.04em;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .5; transform: scale(.9); } }
+.hero-title {
+  font-size: 56px; font-weight: 700; line-height: 1.1;
+  margin-bottom: 20px;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+.hero-lead { font-size: 16px; color: var(--text-2); line-height: 1.7; max-width: 640px; margin: 0 auto 32px; }
+.hero-meta {
+  font-size: 12px; color: var(--text-3);
+  display: flex; gap: 24px; justify-content: center;
+  font-family: var(--mono); letter-spacing: 0.04em;
+}
+.hero-actions { display: flex; justify-content: center; margin-top: 24px; }
+.hero-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 22px;
+  background: var(--gradient-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-glow);
+  transition: transform .15s ease, opacity .15s ease, color .15s ease;
+}
+.hero-btn:hover { color: #fff; opacity: .92; transform: translateY(-1px); }
+
+.editorial { position: relative; z-index: 2; max-width: var(--max-w); margin: 32px auto 0; padding: 0 32px; }
+.editorial-inner {
+  background: linear-gradient(135deg, rgba(110,41,246,.10) 0%, rgba(2,246,247,.04) 100%);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.editorial-badge {
+  display: inline-block; padding: 4px 12px;
+  background: var(--gradient-brand); border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; color: white;
+  letter-spacing: 0.04em; flex-shrink: 0; margin-top: 2px;
+}
+.editorial-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+.editorial-text strong { color: #C7A8FF; font-weight: 600; }
+.date-switcher { position: relative; z-index: 3; max-width: var(--max-w); margin: 32px auto 0; padding: 0 32px; }
+.date-switcher-inner {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 0; overflow-x: auto; scrollbar-width: none;
+}
+.date-switcher-inner::-webkit-scrollbar { display: none; }
+.date-nav-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--text-2); cursor: pointer; user-select: none;
+  transition: all .2s ease;
+}
+.date-nav-arrow:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.date-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 36px; padding: 0 16px;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-2);
+  background: rgba(29,31,44,.4);
+  color: var(--text-2);
+  cursor: pointer; transition: all .25s ease;
+  white-space: nowrap; flex-shrink: 0;
+  text-decoration: none;
+}
+.date-pill:hover { color: var(--text); border-color: var(--border-brand); background: rgba(110,41,246,.08); }
+.date-pill.active {
+  background: var(--gradient-brand); color: white; border-color: transparent;
+  box-shadow: 0 4px 16px rgba(110,41,246,.4);
+}
+.date-pill.future { opacity: .35; pointer-events: none; }
+.toc {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(7,7,7,.85);
+  border-bottom: 1px solid var(--border);
+}
+.toc-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 14px 32px;
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.toc-inner::-webkit-scrollbar { display: none; }
+.toc-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-3); margin-right: 12px;
+  flex-shrink: 0; font-family: var(--mono);
+}
+.toc-link {
+  font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  color: var(--text-2); white-space: nowrap;
+  transition: all .2s ease; flex-shrink: 0;
+}
+.toc-link:hover { color: var(--text); background: rgba(110,41,246,.12); }
+.theme-toggle {
+  margin-left: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border-2);
+  color: var(--text-2); cursor: pointer;
+  transition: all .2s ease; flex-shrink: 0;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--border-brand); }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+.filter-bar { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; padding: 16px 32px; }
+.filter-inner {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(29,31,44,.5);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-pill);
+  padding: 0 20px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.filter-search {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 14px 0; font-size: 14px; color: var(--text);
+  font-family: var(--sans);
+}
+.filter-search::placeholder { color: var(--text-3); }
+.filter-count { font-size: 12px; color: var(--text-3); font-family: var(--mono); white-space: nowrap; }
+.main { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; padding: 24px 32px 64px; }
+.filter-noresult { display: none; text-align: center; padding: 60px 20px; color: var(--text-3); font-size: 14px; }
+.section { margin-bottom: 56px; }
+.section-header { text-align: left; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-2); }
+.section-title-cn {
+  font-size: 22px; font-weight: 600; color: var(--text);
+  margin-bottom: 6px; letter-spacing: -0.01em;
+}
+.section-title-cn::before {
+  content: ""; display: inline-block;
+  width: 4px; height: 18px;
+  background: var(--gradient-brand); border-radius: 2px;
+  margin-right: 10px; vertical-align: middle;
+  transform: translateY(-2px);
+}
+.section-desc { font-size: 12px; color: var(--text-3); font-family: var(--mono); letter-spacing: 0.04em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(29,31,44,.7) 0%, rgba(20,18,31,.7) 100%);
+  border: 1px solid var(--border-2); border-radius: var(--radius);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all .3s cubic-bezier(.2,.8,.2,1);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--gradient-glow); opacity: 0;
+  transition: opacity .3s; pointer-events: none;
+  border-radius: var(--radius);
+}
+.card:hover { border-color: var(--border-brand); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+.card:hover::before { opacity: 1; }
+.card-title { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.4; margin-top: 0; }
+.card-summary { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+.card-insight {
+  font-size: 12px; color: #C7A8FF;
+  padding: 10px 14px;
+  background: rgba(110,41,246,.08);
+  border-left: 2px solid var(--brand);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.6; margin-top: auto;
+}
+.card-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-family: var(--mono); color: var(--cyan);
+  margin-top: 4px; transition: gap .2s;
+}
+.card-link:hover { gap: 8px; color: var(--brand-3); }
+.card-link::after { content: "→"; }
+.footer {
+  position: relative; z-index: 2;
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 32px; border-top: 1px solid var(--border);
+}
+.footer-text {
+  text-align: center;
+  font-size: 12px; color: var(--text-3);
+  font-family: var(--mono); letter-spacing: 0.02em; line-height: 1.8;
+}
+@media (max-width: 768px) {
+  .hero { padding: 48px 20px 24px; }
+  .hero-title { font-size: 36px; }
+  .hero-lead { font-size: 14px; }
+  .editorial, .date-switcher, .filter-bar, .main, .footer { padding-left: 20px; padding-right: 20px; }
+  .editorial-inner { flex-direction: column; gap: 10px; padding: 16px 20px; }
+  .cards { grid-template-columns: 1fr; }
+  .section-title-cn { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 硅基流动风格</span></div>
+    <h1 class="hero-title">2026.12.15 的 AIGC 设计日报</h1>
+    <p class="hero-lead">周二刊 10 张卡片：从输入框到 Agent 团队，AI 正在把交互入口从界面搬回你的一句话。</p>
+    <div class="hero-meta">
+      <span>BEIJING · 12.15</span>
+    <span>优设网 · 站酷 · 量子位 · 极客公园 · IT之家</span>
+    </div>
+    <div class="hero-actions">
+      <a class="hero-btn" href="https://www.uisdc.com/hunter" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+    </div>
+  </div>
+</div>
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <span class="editorial-badge">主编按语</span>
+    <p class="editorial-text">今天的新东西都在抢同一个位置：用户把意图交出去的那一秒。<strong>优设两篇实战</strong>把「自己造工具」讲透，细节猎人给出两个反直觉答案——输入框正变成多模态采集器，Codex 把确认藏进滑块的阻尼里。<strong>执行侧</strong>，TRAE 把 Agent 编成团队，Gemini Agent 直接替你打电话下单。界面在收缩，战场正移向「怎么让人放心交出去、又随时能收回」。另：站酷列表无发布日期、小红书需登录，本期两源未取。</p>
+  </div>
+</section>
+
+<nav class="date-switcher" aria-label="日期切换">
+  <div class="date-switcher-inner" id="dateSwitcher"></div>
+</nav>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <span class="toc-label">目录</span>
+    <a class="toc-link" href="#sec-practice">实战与教程</a>
+    <a class="toc-link" href="#sec-cases">案例灵感</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战</a>
+    <a class="toc-link" href="#sec-career">职业与观点</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品</a>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+</div>
+<main class="main">
+  <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
+
+  <section class="section" id="sec-practice">
+    <div class="section-header">
+      <div class="section-title-cn">实战与教程</div>
+      <p class="section-desc">技巧、方法论与 AI 设计落地案例</p>
+    </div>
+    <div class="cards" data-section="practice">
+      <article class="card">
+              <h3 class="card-title">从 0 到 1 速通 Google Antigravity：界面、额度与玩法一次讲清</h3>
+              <p class="card-summary">独立客户端支持 Win/Mac/Linux，额度与 Gemini 分开算；模型可选 Gemini Neon 和 Claude Sonnet/Opus 5.5，权限分 Request Review、Auto、Turbo 三档。</p>
+              <p class="card-insight">想验证 AI 编程能不能干真活，拿它跑一遍自己的小项目，比看十篇评测快。</p>
+              <a class="card-link" href="https://www.uisdc.com/antigravity-complete-guide" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+      <article class="card">
+              <h3 class="card-title">设计师跑通独立开发：先按第一性原理砍需求，再靠压测排雷</h3>
+              <p class="card-summary">作者做一款长期便签应用，坚持不接大模型也要成立，先本地规则跑通；用对抗性压测把单字保存从 9.55 秒压到 0.025 秒。</p>
+              <p class="card-insight">会不会写代码不是门槛，能不能把需求拆到可验证才是。</p>
+              <a class="card-link" href="https://www.uisdc.com/ai-indie-dev-review" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-cases">
+    <div class="section-header">
+      <div class="section-title-cn">案例灵感</div>
+      <p class="section-desc">值得拆解的产品细节与交互巧思</p>
+    </div>
+    <div class="cards" data-section="cases">
+      <article class="card">
+              <h3 class="card-title">未来的 AI 输入框不只是打字框，而是多模态意图采集器</h3>
+              <p class="card-summary">主播对着摄像头原地翻滚两圈当提示词，模型直接生成翻滚闪避技能；文章提出摄像头、涂鸦、录屏、手势、圈选都可成为独立输入模式。</p>
+              <p class="card-insight">输入框的设计题，从「怎么把字打顺」变成了「怎么让用户把脑子里的画面递过来」。</p>
+              <a class="card-link" href="https://www.uisdc.com/hunter/0221692258.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+      <article class="card">
+              <h3 class="card-title">Codex 把二次确认藏进滑块：拖过终点，再按住一秒</h3>
+              <p class="card-summary">开启持久模式不能点一下完事，必须把滑块拖过常规终点并按住一秒；用阻尼手势替代警告弹窗，既挡手滑又不打断设置节奏。</p>
+              <p class="card-insight">AI 开始替你干半小时的活，界面就得留一个能「踩刹车」的物理手感。</p>
+              <a class="card-link" href="https://www.uisdc.com/hunter/0221692161.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-agent">
+    <div class="section-header">
+      <div class="section-title-cn">Agent 与编程实战</div>
+      <p class="section-desc">智能体与 AI 编程的真实落地</p>
+    </div>
+    <div class="cards" data-section="agent">
+      <article class="card">
+              <h3 class="card-title">TRAE 上线 Agent Team：给打工人配一套「三省六部」</h3>
+              <p class="card-summary">建团队后由 Super Agent 当唯一入口，读仓库自动招齐产品、研发、测试、运营；卡片式汇报替代长文，Agent Flow 把发版流程画成可视化白板 SOP。</p>
+              <p class="card-insight">多 Agent 的价值不在端到端更快，而在逼你把角色边界和交付物说清楚。</p>
+              <a class="card-link" href="https://www.qbitai.com/2026/12/517110.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+      <article class="card">
+              <h3 class="card-title">谷歌 Gemini Agent 上线：替你打电话问库存、下单、回邮件</h3>
+              <p class="card-summary">驻留独立 Agent 标签页，打通 Gmail、日历与云端硬盘，可调研商品、按 UCP 协议下单、代打电话问报价并给摘要，锁屏后仍在后台推进。</p>
+              <p class="card-insight">语音加商务协议，让 Agent 第一次跑通「问价—决策—成交」，界面只剩一句指令。</p>
+              <a class="card-link" href="https://www.ithome.com/1/041/827.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-career">
+    <div class="section-header">
+      <div class="section-title-cn">职业与观点</div>
+      <p class="section-desc">行业判断与设计师视角</p>
+    </div>
+    <div class="cards" data-section="career">
+      <article class="card">
+              <h3 class="card-title">网易有道张艺：AI 产品竞争正在向「意图入口」前移</h3>
+              <p class="card-summary">输入法仍有 8.54 亿活跃，但比拼维度从词库速度变成语义理解与意图承接；语音输入使用率已达 64%，他判断两三年内语音输入总量将超过键盘。</p>
+              <p class="card-insight">对手不再是同行，而是「用户开口那三秒」里谁更懂他想干什么。</p>
+              <a class="card-link" href="https://www.qbitai.com/2026/12/517036.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-tools">
+    <div class="section-header">
+      <div class="section-title-cn">AI 工具与产品</div>
+      <p class="section-desc">设计工具与 AI 产品的功能更新</p>
+    </div>
+    <div class="cards" data-section="tools">
+      <article class="card">
+              <h3 class="card-title">即梦桌面端上线：素材免上传，480P 生成后本地免费超分到 4K</h3>
+              <p class="card-summary">本地画布可直拖 TB 级 4K 资产包，内置 Computer Use Agent 自主找参考、下载导入；接飞书、百度网盘、ComfyUI、Blender，一键唤起剪映草稿。</p>
+              <p class="card-insight">云端生成、本地超分不耗积分，重度项目的算力账第一次算得过来。</p>
+              <a class="card-link" href="https://www.qbitai.com/2026/12/517024.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+      <article class="card">
+              <h3 class="card-title">可灵 Kling 4.5 Preview：45 秒直出，新增 480P 样片模式</h3>
+              <p class="card-summary">一次最长 45 秒，16000 token 提示词可同时安排镜头顺序、画面特征、动作与叙事节奏；先用 480P 样片试拍法，确认后再出 1080P 正片。</p>
+              <p class="card-insight">样片模式等于给视频创作加了「草稿层」，试错成本从成片降到分镜。</p>
+              <a class="card-link" href="https://www.ithome.com/1/041/808.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+      <article class="card">
+              <h3 class="card-title">OpenAI Skydive：用嘴操控电脑，最快每分钟点击 300 次</h3>
+              <p class="card-summary">桌面版 ChatGPT 可语音下指令完成小游戏、写邮件、画产品示意图；比现有语音功能快 17 倍，但极耗 Token，500 美元套餐每周也只够 25 小时。</p>
+              <p class="card-insight">对行动不便者是刚需，对设计师则是「口述改稿、口述调参」的新可能。</p>
+              <a class="card-link" href="https://www.ithome.com/1/041/825.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+            </article>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <p class="footer-text">
+    共 10 条精选资讯 · 数据源：优设网 + 站酷 + 量子位 + 极客公园 + IT之家<br>
+    报告窗口：12.12 – 12.15 · 生成于 12.15</p>
+</footer>
+
+
+<script>
+function getReportDate() {
+  var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  return new Date();
+}
+function shanghaiTodayParts() {
+  var parts = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return { y: +parts.year, m: +parts.month, d: +parts.day };
+}
+var reportDate = getReportDate();
+var reportKey = reportDate.getFullYear() + '.' + (reportDate.getMonth() + 1) + '.' + reportDate.getDate();
+var cal = shanghaiTodayParts();
+var calendarKey = cal.y + '.' + cal.m + '.' + cal.d;
+var calendarToday = new Date(cal.y, cal.m - 1, cal.d);
+var container = document.getElementById('dateSwitcher');
+if (container) {
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(calendarToday);
+    dt.setDate(calendarToday.getDate() - i);
+    var key = dt.getFullYear() + '.' + (dt.getMonth()+1) + '.' + dt.getDate();
+    days.push({
+      label: (dt.getMonth()+1) + '.' + dt.getDate(),
+      key: key,
+      href: key + '日报.html',
+      isReport: key === reportKey,
+      isCalendarToday: key === calendarKey,
+      isFuture: dt > calendarToday
+    });
+  }
+  var leftArrow = document.createElement('span');
+  leftArrow.className = 'date-nav-arrow';
+  leftArrow.textContent = '◀';
+  container.appendChild(leftArrow);
+  days.forEach(function(day) {
+    var pill = document.createElement('a');
+    pill.className = 'date-pill';
+    pill.textContent = day.label;
+    if (day.isReport) pill.classList.add('active');
+    if (day.isFuture) pill.classList.add('future');
+    // 今日入口走 index.html（会跳到上海时区当天日报）；其它日期走日期文件
+    pill.href = day.isCalendarToday ? 'index.html' : day.href;
+    container.appendChild(pill);
+  });
+}
+function applyFilter() {
+  var q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    if (!q) { c.style.display = ''; visible++; return; }
+    var text = c.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  var sections = document.querySelectorAll('.section');
+  var nr = document.getElementById('filterNoResult');
+  var anyVisible = 0;
+  sections.forEach(function(sec) {
+    var secCards = sec.querySelectorAll('.card');
+    var hasVisible = false;
+    secCards.forEach(function(c) { if (c.style.display !== 'none') hasVisible = true; });
+    sec.style.display = (hasVisible || !q) ? '' : 'none';
+    if (hasVisible) anyVisible++;
+  });
+  nr.style.display = (!q || anyVisible > 0) ? 'none' : 'block';
+  var fc = document.getElementById('filterCount');
+  fc.textContent = q ? (visible + ' / ' + cards.length) : '';
+}
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light');
+  try { localStorage.setItem('aigc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  syncToggleIcon(isLight);
+}
+function syncToggleIcon(isLight) {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.querySelector('.icon-moon').style.display = isLight ? 'none' : 'block';
+  btn.querySelector('.icon-sun').style.display = isLight ? 'block' : 'none';
+  btn.setAttribute('aria-label', isLight ? '切换深色模式' : '切换浅色模式');
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('aigc-theme'); } catch (e) {}
+  var isLight = saved === 'light' || (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  if (isLight) document.body.classList.add('light');
+  syncToggleIcon(isLight);
+})();
+applyFilter();
+</script>
+</body>
+</html>
