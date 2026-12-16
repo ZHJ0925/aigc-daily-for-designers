@@ -1,0 +1,79 @@
+{
+  "date": "2026.12.16",
+  "total_cards": 10,
+  "section_counts": {
+    "sec-practice": 2,
+    "sec-bigtech": 1,
+    "sec-cases": 2,
+    "sec-agent": 2,
+    "sec-career": 0,
+    "sec-basic": 0,
+    "sec-tools": 3
+  },
+  "cards": [
+    {
+      "section": "sec-practice",
+      "title": "GPT-6.3 Astra 打造 3D 世界的三条路线：从 33 分钟网页到 9.99 MB 赛车城",
+      "url": "https://www.uisdc.com/astra-3d-worlds",
+      "source": ""
+    },
+    {
+      "section": "sec-practice",
+      "title": "Skydive 让语音直接指挥 Blender、PS 和 Figma，零提示词门槛",
+      "url": "https://www.uisdc.com/hunter/0221692344.html",
+      "source": ""
+    },
+    {
+      "section": "sec-bigtech",
+      "title": "剪映把「主脑」和「画笔」都交给了创作者",
+      "url": "https://www.geekpark.net/news/375442",
+      "source": ""
+    },
+    {
+      "section": "sec-cases",
+      "title": "让 Astra 连跑 24 小时：交付的不是视频，是三套 Blender 工程",
+      "url": "https://www.uisdc.com/astra-rendering-marathon",
+      "source": ""
+    },
+    {
+      "section": "sec-cases",
+      "title": "Gemini 与 Antigravity：两个 Logo 是同一个三维物体的两次投影",
+      "url": "https://www.uisdc.com/hunter/0221692341.html",
+      "source": ""
+    },
+    {
+      "section": "sec-agent",
+      "title": "Claude Code 开口说话：边说边做，还边汇报进度",
+      "url": "https://www.ithome.com/1/042/535.htm",
+      "source": ""
+    },
+    {
+      "section": "sec-agent",
+      "title": "dot 学会主动发邮件：替你问遍餐厅，还自己跟到底",
+      "url": "https://www.ithome.com/1/042/545.htm",
+      "source": ""
+    },
+    {
+      "section": "sec-tools",
+      "title": "HappyOyster 1.5：一边看画面生成，一边用一句话改剧情",
+      "url": "https://www.qbitai.com/2026/12/517377.html",
+      "source": ""
+    },
+    {
+      "section": "sec-tools",
+      "title": "混元 Hy3D 3.6 flash：20 秒出几何、60 秒出纹理",
+      "url": "https://www.ithome.com/1/042/208.htm",
+      "source": ""
+    },
+    {
+      "section": "sec-tools",
+      "title": "Lyria 4：5 分钟成曲，还能只改人声或鼓点",
+      "url": "https://www.ithome.com/1/042/525.htm",
+      "source": ""
+    }
+  ],
+  "sources_failed": [
+    "站酷：discover 列表可读取但条目无发布日期，按跳过无日期规则整体跳过（文章页仍有滑块验证）",
+    "小红书：搜索页返回「登录后查看搜索结果」登录墙，按规则跳过不接管"
+  ]
+}
