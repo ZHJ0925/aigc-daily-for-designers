@@ -173,13 +173,71 @@ body,body.light,body:not(.light){
   .section-desc{text-align:left;margin-left:0}
 }
 
+
+/* ===== 2026-12-20 紧凑微调：只调字号与间距，草图本视觉特征不变 ===== */
+:root{--max-w:1280px}
+.hero{padding:24px 32px 0}
+.hero-inner{padding:36px 48px 32px;row-gap:12px}
+.hero-badge{font-size:18px}
+.hero-title{font-size:49px;line-height:1.22}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-meta{font-size:17px}
+.hero-btn{min-height:44px;font-size:15.5px}
+.editorial{margin-top:16px;padding:0 32px}
+.editorial-inner{padding:20px 28px;gap:24px}
+.editorial-badge{font-size:21px}
+.editorial-text{font-size:16.5px;line-height:1.8}
+.date-switcher{margin-top:18px;padding:0 32px}
+.date-pill{height:38px;font-size:15.5px}
+.toc{margin-top:12px}
+.toc-inner{padding:8px 32px}
+.toc-label{font-size:19px}
+.toc-link{font-size:15.5px;padding:7px 12px}
+.filter-bar{padding:18px 32px 6px}
+.filter-search{padding:13px 0;font-size:16px}
+.main{padding:22px 32px 56px}
+.section{margin-bottom:44px}
+.section-header{margin-bottom:16px;padding-bottom:8px}
+.section-title-cn{font-size:28px}
+.section-desc{font-size:18px}
+.cards{gap:18px}
+.card{padding:24px 26px 22px;gap:12px}
+.card-title{font-size:21.5px;line-height:1.42}
+.card-summary{font-size:16px;line-height:1.78}
+.card-insight{font-size:15.5px;line-height:1.72;padding:12px 16px}
+.card-link{font-size:15.5px}
+.cards>.card:last-child:nth-child(odd){column-gap:36px;row-gap:12px}
+.cards>.card:last-child:nth-child(odd) .card-title{font-size:23px}
+.footer{padding:24px 32px 40px}
+.footer-text{font-size:17px}
+@media (max-width:900px){
+  .hero{padding:14px 14px 0}
+  .hero-inner{padding:24px 18px 22px;row-gap:12px}
+  .hero-badge{font-size:17px}
+  .hero-title{font-size:32px;line-height:1.25}
+  .hero-lead{font-size:16.5px;line-height:1.75;padding-top:12px}
+  .hero-meta{font-size:15.5px}
+  .editorial{margin-top:14px}
+  .editorial-inner{padding:18px 18px}
+  .editorial-badge{font-size:20px}
+  .editorial-text{font-size:16px;line-height:1.78}
+  .date-switcher{margin-top:14px}
+  .main{padding-top:18px}
+  .section{margin-bottom:36px}
+  .section-title-cn{font-size:24px}
+  .cards{gap:14px}
+  .card{padding:20px 18px 18px;gap:10px}
+  .card-title,.cards>.card:last-child:nth-child(odd) .card-title{font-size:20px}
+  .card-summary{font-size:15.5px}
+  .card-insight{font-size:15px}
+}
 </style>
 </head>
 <body class="light">
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 硅基流动风格</span></div>
+    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 设计草图本</span></div>
     <h1 class="hero-title">2026.12.18 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
     <p class="hero-lead">周五刊 12 张卡片：Skydive 让前苹果设计团队的交互手艺浮出水面，多模态让「演一遍」也能成为输入；另有用代码重建卢浮宫的 Flash 模型、Hy Image 3.5 的透明素材与组图，以及一位设计师关于「别再追工具」的 6 条原则。</p>
     <div class="hero-meta">
