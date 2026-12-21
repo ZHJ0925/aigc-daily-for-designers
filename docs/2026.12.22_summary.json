@@ -1,0 +1,23 @@
+{
+  "date": "2026.12.22",
+  "total": 10,
+  "sections": {
+    "sec-practice": 3,
+    "sec-bigtech": 1,
+    "sec-cases": 2,
+    "sec-agent": 1,
+    "sec-career": 1,
+    "sec-basic": 1,
+    "sec-tools": 1
+  },
+  "sources_ok": [
+    "优设网",
+    "站酷(72h无新增)",
+    "量子位",
+    "极客公园(首页403，栏目页/文章页抓取成功)",
+    "IT之家智能时代(直连异常，无头浏览器抓取成功)"
+  ],
+  "sources_failed": [
+    "小红书(搜索页需登录，笔记页无法浏览，未收录)"
+  ]
+}
