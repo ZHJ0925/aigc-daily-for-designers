@@ -1,0 +1,21 @@
+{
+  "date": "2026.12.23",
+  "total": 9,
+  "sections": {
+    "sec-practice": 2,
+    "sec-bigtech": 1,
+    "sec-cases": 2,
+    "sec-career": 2,
+    "sec-basic": 2
+  },
+  "sources_ok": [
+    "优设网",
+    "站酷(72h无新增)",
+    "量子位",
+    "极客公园(首页403，栏目页/文章页抓取成功)",
+    "IT之家智能时代"
+  ],
+  "sources_failed": [
+    "小红书(搜索页无笔记结果，未收录)"
+  ]
+}
