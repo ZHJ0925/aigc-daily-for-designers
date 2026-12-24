@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026.12.18 的 AIGC 设计日报</title>
+<title>2026.12.25 AIGC 设计日报</title>
 <style>
 /* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -238,14 +238,14 @@ body,body.light,body:not(.light){
 <div class="hero">
   <div class="hero-inner">
     <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 设计草图本</span></div>
-    <h1 class="hero-title">2026.12.18 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
-    <p class="hero-lead">周五刊 12 张卡片：Skydive 让前苹果设计团队的交互手艺浮出水面，多模态让「演一遍」也能成为输入；另有用代码重建卢浮宫的 Flash 模型、Hy Image 3.5 的透明素材与组图，以及一位设计师关于「别再追工具」的 6 条原则。</p>
+    <h1 class="hero-title">2026.12.25 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
+    <p class="hero-lead">周五刊 11 张卡片：Figma「北极星页面」对齐工作法、告别空泛形容词的 5 组暗黑 UI 提示词约束与「象物赋形 AI」灵感组件化拆解，领英分层 CLI 只读不改治理范式与三星 SmartThings 官方 ChatGPT MCP 插件，ChatGPT 长期记忆反向生成「心理复盘」年度报告与 Fotor 用代码生成 MG 动效稳住视频文字，北大系团队主动式 Personal Agent Fili，AI 巨头集体押注语音交互挑战键鼠范式，以及 WPS 灵犀 2.0 打通原生 CLI 生成可编辑年终 PPT 与豆包工作可视化「工作台」升级。</p>
     <div class="hero-meta">
-      <span>BEIJING · 12.18</span>
-    <span>优设网 · 站酷 · 量子位 · 极客公园 · IT之家</span>
+      <span>BEIJING · 12.25</span>
+      <span>优设网 · 量子位 · IT之家 · 小红书</span>
     </div>
     <div class="hero-actions">
-      <a class="hero-btn" href="https://www.uisdc.com/hunter" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报</a>
     </div>
   </div>
 </div>
@@ -253,7 +253,7 @@ body,body.light,body:not(.light){
 <section class="editorial">
   <div class="editorial-inner">
     <span class="editorial-badge">主编按语</span>
-    <p class="editorial-text"><strong>今天的一条主线：AI 越来越能替你操作软件，设计师要守住的是「看得见」和「能接手」。</strong>优设 AI星踪岛拆解了 Skydive 背后的前苹果团队：程序坞图标上双指一滑就能甩出输入框，不会用的功能它直接在界面上圈出来，而你只要动一下鼠标，控制权立刻回到手里。数字生命卡兹克整理的 5 种 Astra 多模态玩法，则说明输入方式也在变：只拍手和笔的画画过程，模型能还原出接近原样的画。<br><strong>工具这边，交付规格成了新重点。</strong>混元 Hy Image 3.5 新增透明素材、成套组图和画面上框选指代；站酷报道的 PixVerse V7 首开 60 秒连续生成，并支持 0.1 秒精度的时间戳指令；HappyWan 上线 4K 与 4K HDR，极客公园则记录了阿里云创作大会上关于「电影感」和后期空间的讨论。案例方面，量子位实测商汤 SenseNova 6.9 Flash 用代码在 Blender 里重建卢浮宫，优设细节猎人解读了新版豆姐从手办风转向写实。<br>Agent 板块收录 OpenAI 工程师的「五步法」：先做 HTML 原型再让智能体分步开发。职业观点来自程远：与其追新工具，不如回到「这张图为什么要做」。设计基础是 ChatGPT 输入框里用灰色字预填追问、按 Tab 采纳的细节。<br>（信源说明：优设情报今日条目仍只指向 /news，没有独立文章链接，未收录；小红书搜索页未返回任何笔记，按规则跳过。站酷本期可读取到带发布日期的条目，已收录其中 72 小时内的一篇。）</p>
+    <p class="editorial-text"><strong>今天的主线非常清晰：设计师正在把「可控性」和「规则定义权」从 AI 手里拿回来。</strong>实战板块的三篇内容不约而同指向同一件事——别让 AI 自由发挥结构，而要把设计规范拆成它能读懂的约束。小红书博主 Adam拾帧介绍的「北极星页面」方法，先在 Figma 里亲手做好一页标准界面，确定对齐、间距与层级，再让 Claude 提炼规则批量铺开其他页面；程序员八阿哥给出 5 组暗黑模式 UI 提示词，把空泛的「高级感 / 苹果风」直接替换成 #080808 背景、#141416 卡片、1px 8% 白色描边和 8pt 网格，并建议把界面与样机分开生成；优设情报推荐的「象物赋形 AI」则更进一步，把灵感收藏的最小单位从「整张参考图」细化到风格、配色、材质等可连线组合的设计特征组件。<br><strong>产品与交互层面，今天有两个值得深思的边界问题：创作自由度怎么分配，以及权限红线画在哪。</strong>优设情报里 Fotor 的解法很聪明：视频画面交给生成模型，文字和图形动效则用 AI 写代码生成 MG 图层叠加在上层，让需要想象力的地方发散、需要精准对齐的地方零误差；另一篇则反过来利用 ChatGPT 长期记忆，把年度报告从「听了多少首歌」升级成一封照见自己纠结与决策模式的心理复盘信。大厂这边，领英在 QCon AI 分享生产级 Agent 治理——把技能拆成分层 CLI、对线上状态坚持「只读不改」，输出报告必须遵守「证据约定」附真实链接；三星给 ChatGPT 接上 SmartThings 官方 MCP 插件，允许自然语言控灯光电视，却对智能门锁严格守住「只查状态、不可解锁」的安全线。<br><strong>工具与形态上，传统软件与新交互都在加速向 Agent 靠拢。</strong>WPS 灵犀 2.0 打通原生办公组件 CLI，能学习去年的汇报模板甚至电影视觉参考，直接产出原生可编辑 PPT 并支持单击局部精修；豆包工作升级可视化「工作台」，支持对话定制营销、游戏与短剧画布；北大系团队推出的 Personal Agent Fili 能主动追踪三个月前搁置的科研议题；而 OpenAI、Anthropic 与 Meta 接连押注语音交互，也在倒逼设计师重新思考键鼠之后的人机交互预期。<br>（信源说明：优设网、量子位、IT之家智能时代、小红书正常抓取并收录；站酷 AI 发现页最新作品为 12.20，72 小时内无新增；极客公园栏目页已抓取，72 小时内无新增独立设计向选题，其豆包工作台报道已由 IT之家收录以避免跨媒体同事件重复。本期不含纯 AI 视频生成评测，严格聚焦 UI/UX、交互与设计工作流。）</p>
   </div>
 </section>
 
@@ -269,7 +269,6 @@ body,body.light,body:not(.light){
     <a class="toc-link" href="#sec-cases">案例灵感</a>
     <a class="toc-link" href="#sec-agent">Agent 与编程实战</a>
     <a class="toc-link" href="#sec-career">职业与观点</a>
-    <a class="toc-link" href="#sec-basic">设计基础干货</a>
     <a class="toc-link" href="#sec-tools">AI 工具与产品</a>
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -293,17 +292,23 @@ body,body.light,body:not(.light){
     </div>
     <div class="cards" data-section="practice">
       <article class="card">
-              <h3 class="card-title">GPT-6.3 Astra 的 5 种多模态玩法：看手部动作还原画作，给球赛配解说、给空气钢琴配乐</h3>
-              <p class="card-summary">优设（数字生命卡兹克）整理了 GPT-6.3 Astra 原生理解视频和音频后的 5 类实测玩法：信息还原——只拍手和笔杆、不露纸面的画画过程，模型花 14 分钟还原出接近像素级的画；视频解说与电影拉片；视频二创与同 BGM 混剪，并用 32 条 B 站原视频的 104 个片段混剪、逐段标注出处；音乐拆解，把合奏分出声部并配上乐谱；配音，按在桌面上模拟弹钢琴的手指动作配上同步琴声和伴奏，还能给人声加和声、混响。</p>
-              <p class="card-insight">演示、动作、声音这些过去只能「意会」的表达，正在变成能直接喂给模型的输入；分镜讲解、动作参考、配乐草稿这类活，可以试试先演一遍、再让 AI 接着做。</p>
-              <a class="card-link" href="https://www.uisdc.com/astra-multimodal-playbook" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">先亲手做一页，再让 AI 学会你的对齐：Figma「北极星页面」工作法</h3>
+        <p class="card-summary">小红书设计博主 Adam拾帧 分享了源自 X 社区 Raksha T 的「North Star Screen（北极星页面）」AI 界面设计工作法。许多设计师让 AI 直接批量生成多页界面时，常遇到页面间间距不统一、栅格漂移、视觉层级散架的问题。该方法把流程倒过来：先由设计师在 Figma 中亲手打磨好一页最核心、最理想的标杆页面，把对齐关系、留白间距、字号层级和组件规范全部定死；随后把这一页交给 Claude 读取并提取设计规则，再让 AI 严格沿用这套规则生成其余所有衍生页面。整个流程的核心分工很明确——人类负责定义结构与品味，AI 负责高速复制与延展。</p>
+        <p class="card-insight">做多页 B 端中台或 App 改版时，与其写几百字规范文档喂给 AI，不如先在 Figma 里精做一页「北极星页面」当唯一真相源，再用 MCP 或截图让 AI 抽取布局与 Token 规则批量铺页。</p>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6b2bb6c300000000290106ae?xsec_token=ABIrblzPG3rpqYiIG5GsuIGCaduCNcggNWy1mwZEIai_4=&amp;xsec_source=" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
       <article class="card">
-              <h3 class="card-title">拆解 Skydive 背后的前苹果设计团队：能甩出来的输入框、长在界面上的教程、动一下鼠标就交还控制权</h3>
-              <p class="card-summary">优设（AI星踪岛）顺着主创名单回溯：Skydive 的主持人 Ari Weinstein 正是当年 Workflow 的作者，这款应用后来被苹果收购、变成快捷指令。文章点出三处容易被忽略的交互细节：在程序坞图标上双指一滑就能甩出、收回输入框；忘了图层蒙版怎么用时，它直接在软件界面上圈出下一步要点的按钮；只要用户动一下鼠标，控制权立刻回到人手里，发消息、永久删除等高危动作前还会停几秒。文末也提到三道坎：对着电脑说话需要安静环境、持续桌面视频流加实时语音很耗额度、系统权限弹窗仍握在操作系统手里。</p>
-              <p class="card-insight">图形界面不会消失，而是变成人和 AI 共用的实时画板：AI 在上面高速操作，人负责盯着、随时打断和拍板。「AI 正在做什么」的可见性，和「人能不能马上抢回控制」的手感，会成为 AI 产品交互的基本功。</p>
-              <a class="card-link" href="https://www.uisdc.com/skydive-voice-control" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">用 AI 设计出高级感 UI 的 5 个提示词：告别「苹果风」，直接给色值、描边与 8pt 网格约束</h3>
+        <p class="card-summary">小红书博主 程序员八阿哥 总结了 5 组可直接复用的暗黑模式 App UI 中文提示词，直指设计师用 AI 出图常踩的坑——「高级感」「苹果风」「科技感」这类空泛形容词几乎不起作用，模型只会堆砌廉价光晕。作者把视觉质感拆成 5 个可执行的工程参数：暗色层级深度（#080808 背景、#141416 卡片、#1C1C1E 组件配合 1px 8% 不透明度白色描边）、弥散网格渐变（Mesh Gradient）、点阵数字字体、带触感的胶囊按钮与悬浮半透明底部导航栏，以及基于 8pt 网格的克制用色。文末还给了一条实战建议：把 UI 界面本身和手机样机（Mockup）分开生成，避免画面互相干扰变形。</p>
+        <p class="card-insight">把提示词从「审美形容词」升级成「色值阶梯 + 描边透明度 + 8pt 网格」的参数约束，同样适用于 Vibe Coding 写前端原型；界面与展示样机分步生成能大幅降低文字畸变率。</p>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6b2cc981000000000c00d889?xsec_token=AB5Zm-3bHGVNfSqSqYysmUarRZtu1oHCP6b-_VCcUlbDg=&amp;xsec_source=" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">灵感参考总变成生硬抄袭？用象物赋形 AI 把参考图拆成可调用的设计组件</h3>
+        <p class="card-summary">优设「细节猎人」小狮子锋锋分享了一款工业设计工具「象物赋形」带来的启发：AI 正在改变设计师收藏灵感的最小单位。以往逛设计网站时，我们可能只喜欢某款机器人的造型语言，或者某台加湿器的金属配色与材质，却只能把整张图丢进收藏夹，时间一长既忘了当初看中哪一点，直接垫图又容易流于生硬抄袭。象物赋形利用 AI 把参考图自动拆解为独立的风格、配色、材质等设计特征节点，再让设计师像连线搭积木一样自由组合——例如把机器人的极简未来风与加湿器的金属质感拼接到一辆卡丁车方案里，让收藏夹里的参考变成随时可调用的设计组件。</p>
+        <p class="card-insight">做情绪板（Moodboard）或搭建团队 AI 参考图库时，可以借鉴「按特征拆解」的思路：把造型、材质、配色、排版分层标注，既方便跨品类混搭，也能从源头避免垫图同质化。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693078.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
@@ -314,110 +319,89 @@ body,body.light,body:not(.light){
     </div>
     <div class="cards" data-section="bigtech">
       <article class="card">
-              <h3 class="card-title">从 45 秒到 4K：阿里云在 HappyWan 创作大会上谈 AI 影视的下一个机会</h3>
-              <p class="card-summary">极客公园报道 12 月 15 日的 HappyWan 创作大会。导演管虎认为，电影感不只取决于画面精美，还取决于人物行为逻辑和故事世界是否可信。HappyWan 4K 支持原生 UHD 与 DCI 两种 4K、4:4:4 色度采样、10-bit 色深和 HDR，给后期裁切、调色和合成留出更大空间；管虎团队在尝试「混制」，保留真人实拍，把部分置景、美术和特效交给 AI。研发团队还分享了一支费用不超过 1000 元的 4K 商业广告片。</p>
-              <p class="card-insight">AI 影像进入后期流程后，分辨率、色深和动态范围这些「交付规格」会和画面好不好看一样重要；品牌广告和短片团队可以据此判断生成素材能不能直接进合成。</p>
-              <a class="card-link" href="https://www.geekpark.net/news/375527" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">海外大厂如何「管好」AI 智能体？领英分层 CLI 只读不改，提交报告必须附「证据约定」</h3>
+        <p class="card-summary">IT之家报道，在纽约 QCon AI 大会上，领英（LinkedIn）、Honeycomb.io 与 DoorDash 的工程团队分享了生产环境治理 AI 智能体的实战经验。领英在超 50 万节点、500 万 Pod 的 Kubernetes 集群中部署了排查型 Slack 智能体，它已能解答群内超三分之二的问题，但团队划下明确红线：严格「只读不改」，禁止直接变更线上状态。架构上，领英将智能体技能按底层规则、观测查询、调试流程分层封装为安全加固的 CLI；检索历史讨论时会自动过滤掉机器人自己的旧回复，防止错误自我强化；最终提交给工程师的诊断报告必须遵循「证据约定」——逐条标明哪些已证实并附真实链接、哪些仍属推测、哪些尚未查明，杜绝幻觉误导。</p>
+        <p class="card-insight">设计企业级 Agent 产品界面时，领英的「证据约定」非常值得做成标准卡片结构：把已验证事实（带溯源链接）、推测项、待确认项分层展示，并对写操作默认做只读隔离或人工审批门禁。</p>
+        <a class="card-link" href="https://www.ithome.com/1/046/788.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">三星为 ChatGPT 推出 SmartThings 官方 MCP 插件：自然语言控家居，门锁仍守「只查不控」安全线</h3>
+        <p class="card-summary">IT之家报道，三星正式为智能家居平台 SmartThings 推出 ChatGPT 官方插件，成为其接入第三方 AI 聊天机器人的首个落地案例。该插件基于 MCP（模型上下文协议）运作，目前免费提供（未来可能转向收费）。用户安装后可直接用自然语言对 ChatGPT 下达跨设备指令，例如「把客厅灯光调成温馨模式，再打开电视」，并支持查询已绑定的设备、房间与场景、切换场景模式及触发自动化程序。在交互安全边界上，三星做了清晰的权限分级：涉及物理安防的智能门锁仅支持查询开关状态，不支持通过对话直接开锁或上锁。</p>
+        <p class="card-insight">为 IoT 或车机座舱设计大模型 MCP 能力时，按风险等级拆分「可执行」与「仅查询」权限是关键体验细节——高频舒适项交给自然语言串联，高危控制项明确收口并在界面中给出清晰的边界反馈。</p>
+        <a class="card-link" href="https://www.ithome.com/1/047/071.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
   <section class="section" id="sec-cases">
     <div class="section-header">
       <div class="section-title-cn">案例灵感</div>
-      <p class="section-desc">可拆解的作品与品牌案例</p>
+      <p class="section-desc">好玩的创意、产品微交互与跨界玩法</p>
     </div>
     <div class="cards" data-section="cases">
       <article class="card">
-              <h3 class="card-title">商汤 SenseNova 6.9 Flash 用代码重建卢浮宫：从户型图到三维室内，再到 30 秒火星科普片</h3>
-              <p class="card-summary">量子位实测商汤新发布的 SenseNova 6.9 Flash：模型编写代码，借助 Blender 完成三维建模、动画和渲染，从一片空地开始逐步盖出卢浮宫，最后落到塞纳河畔夜景；另一个案例以尖沙咀钟楼为锚点，从老香港九龙火车站转场到维港夜景。它还能把户型平面图变成可从不同视角观察的三维室内空间，并查阅 NASA 等公开资料，从零重建火星和「毅力号」火星车，拍成 30 秒科普短片《火星来信》。此外支持 Code2Video，做出 36 秒像素风短片和一支两分钟 MV。</p>
-              <p class="card-insight">「写代码建模」正在成为 AI 做 3D 的一条可复用路线：场景、镜头和动画都留在工程里，方便继续改；户型图转三维这类案例，也适合空间展示和方案沟通。</p>
-              <a class="card-link" href="https://www.qbitai.com/2026/12/517454.html" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">年度报告只会算账听歌？试试用 ChatGPT 长期记忆反向生成「心理复盘」</h3>
+        <p class="card-summary">优设「细节猎人」龙爪槐守望者分享了一种跳出传统数据盘点的年底交互玩法：各大 App 的年度报告都在罗列听了多少首歌、去了哪些城市、花了多少钱，记录的是「做过什么」；而作者尝试让 ChatGPT 结合过去一年的聊天记忆给自己写一封信，复盘的却是「为什么纠结、如何思考、怎样做决定」。作者从产品设计角度指出，AI 的长期记忆通常被默默藏在后台用来优化下一次对话，但如果把这些记忆反向梳理并呈现给用户，反而能帮人看见日常对话里连自己都没察觉的思维习惯与行为模式，让「让 AI 更懂我」升级为「用 AI 更懂自己」。</p>
+        <p class="card-insight">做 AI 产品的留存、复盘或个人中心页面时，不必只堆使用时长和调用次数；把长期记忆提炼成温和的阶段性洞察卡片，往往能带来更强的情感共鸣与分享欲。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693059.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
       <article class="card">
-              <h3 class="card-title">新版豆姐从手办风转向写实：豆包 LOGO 的 3D 形象为什么改得更像真人</h3>
-              <p class="card-summary">优设细节猎人（龙爪槐守望者）观察：豆包 LOGO 的核心图形元素没变，但旧版像塑料手办的质感不见了，头发变得蓬松自然，眼睛从侧看改为正面直视，嘴角多了一丝微笑，整体更温和友善。作者认为，这是从风格化 3D 卡通形象走向更具真实材质和情感表现力的 3D 数字人物；豆包近期在推面向企业的 AI Agent「豆包工作」，这次改版可能是为扩展更多类型的产品做适配。</p>
-              <p class="card-insight">IP 形象的质感往往跟着产品定位走：从面向大众的可爱，转向更可信、更专业的陪伴感。品牌要扩展产品线时，形象的材质和眼神值得提前一起规划。</p>
-              <a class="card-link" href="https://www.uisdc.com/hunter/0221692441.html" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">比 AI 直出稳太多！Fotor 用代码生成 MG 动效叠在视频上，把文字与图形彻底稳住</h3>
+        <p class="card-summary">优设「细节猎人」龙爪槐守望者拆解了 AI 创作工具 Fotor 的一项巧妙混合工作流：用 AI 视频模型直出广告时，画面氛围虽然惊艳，但片中文字和图形动效极易变形翻车；反过来全靠 AI 写代码做动画，文字图形精准无误，画面表现力又显得单薄。Fotor 把两者拆层结合——先用视频模型生成干净无字的底片，上传后再通过提示词让 AI 用代码生成一层精准的 MG 动态图形（Motion Graphics）直接叠加到原视频上。作者点出一个很核心的产品设计命题：在同一条作品里，有些区域希望 AI 发挥想象力，有些区域则要求它零误差，如何合理分配 AI 的创作自由度正是下一代创作工具的关键。</p>
+        <p class="card-insight">做营销短视频、动态海报或产品宣传片时，遵循「生成式负责氛围底片、代码/矢量层负责文字与 UI 动效」的分层原则，既保住视觉张力，又彻底告别 AI 乱码和品牌字标变形。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693055.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
   <section class="section" id="sec-agent">
     <div class="section-header">
       <div class="section-title-cn">Agent 与编程实战</div>
-      <p class="section-desc">Agent 工作流与 AI 编程实践</p>
+      <p class="section-desc">AI 编程、前端原型与多智能体工作流</p>
     </div>
     <div class="cards" data-section="agent">
       <article class="card">
-              <h3 class="card-title">OpenAI 工程师的智能体「五步法」：先让模型提问，再用 HTML 原型验证，然后拆任务逐项开发</h3>
-              <p class="card-summary">IT之家援引《商业内幕》报道，曾参与 Claude Code 开发、现任职 OpenAI 的工程师塔里克·希希帕尔分享了用智能体开发复杂项目的五步流程：写一份详细的需求说明，让模型向你提问、厘清需求；用 HTML 做交互式原型，覆盖核心操作流程和界面设计，反复调整到满意；把背景信息交给智能体，拆分任务逐项开发；视需要继续调整；如果偏离预期太远，就推倒重来，带上从中获得的新信息。他说，只给一段提示词就让模型一次做完整个项目，「通常也会后悔」。</p>
-              <p class="card-insight">这套流程和设计师熟悉的「需求—原型—迭代」几乎一样：先用可点击的原型对齐预期，再让智能体动手，返工成本最低。</p>
-              <a class="card-link" href="https://www.ithome.com/1/042/569.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">AI4S 卷起主观能动性：北大系团队推出主动式 Personal Agent Fili，三个月前的搁置议题也能主动跟进</h3>
+        <p class="card-summary">量子位报道，由北京大学系团队「元空 AI」推出的个人科研智能体 Fili，把 Personal Agent 的交互从「被动问答」推向「主动推进」。文章举了一个典型场景：科研人员三个月前曾在对话中随口提到某项研究因证据不足先搁置，并未布置任何定时任务；三个月后，Fili 读到一篇新发表的论文，自主判断其与当年搁置的候选分子高度相关，便主动整理出相关段落与历史讨论记录发消息提醒「下午组会要不要看看」。接入团队自研的 E2Sci 科研平台后，Fili 还能直接调用专业软件并发起科学计算，团队同时开源了评测基准 RSI4S-Bench 来检验 Agent 的递归自我改进能力。</p>
+        <p class="card-insight">从「人找 AI 提需求」转向「AI 基于长期上下文主动找人」，设计师需要开始思考 Proactive UI（主动式界面）的新课题：如何设计不打扰的推送时机、上下文溯源卡片，以及一键采纳或搁置的轻量决策操作。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519301.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
   <section class="section" id="sec-career">
     <div class="section-header">
       <div class="section-title-cn">职业与观点</div>
-      <p class="section-desc">设计师的角色、判断与表达</p>
+      <p class="section-desc">设计师转型、行业趋势与深度思考</p>
     </div>
     <div class="cards" data-section="career">
       <article class="card">
-              <h3 class="card-title">AI 工具越学越多，设计能力却没变强？一位视觉设计师的 6 条重新学习原则</h3>
-              <p class="card-summary">优设内容总监程远回顾自己这几年追 AI 工具的经历：花重金买的 TapNow 年费会员，用了不到两个月就吃灰。他给出 6 条原则：关注新模型，但拿自己常用的三个任务（商业主视觉生成、保留原图特征的局部修改、同风格画面延展）测试后再决定换不换；太难的工具先别急着学；先有使用场景，再去找工具；搭配强弱结合的工具组合；新工具先买月会员；不要刻意学 AI，而是让它融进日常工作。他也提醒，当人人都能生成好看的图，知道「这张图为什么要做」、能从目标反推设计的人更有价值。</p>
-              <p class="card-insight">与其追新工具，不如把时间投给目标判断、业务理解和验收标准——这些才是 AI 普及后设计师拉开差距的地方。</p>
-              <a class="card-link" href="https://www.uisdc.com/design-over-tools" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
-    </div>
-  </section>
-
-  <section class="section" id="sec-basic">
-    <div class="section-header">
-      <div class="section-title-cn">设计基础干货</div>
-      <p class="section-desc">拿掉 AI 依然成立的设计功夫</p>
-    </div>
-    <div class="cards" data-section="basic">
-      <article class="card">
-              <h3 class="card-title">ChatGPT 输入框会用灰色字预填追问：按 Tab 采纳，直接打字就覆盖</h3>
-              <p class="card-summary">优设细节猎人（龙爪槐守望者）拆解：在 ChatGPT 对话页，AI 回答完后，底部输入框会提前预填一整段灰色的追问建议；觉得合适就按 Tab 采纳并修改，不想要就直接输入自己的内容覆盖，省掉了弹窗和推荐按钮。作者分析，在输入框上方堆推荐气泡既占地方，短词也说不清复杂指令；直接替用户发送又容易让人担心跑偏。这个做法借用了输入框里原本闲置的占位文字区域，把修改和发送的决定权留给用户。</p>
-              <p class="card-insight">推荐内容不一定要新开一个组件：把建议放进用户本来就会看的位置，并保留「采纳或忽略」的低成本选择，是很克制的引导方式。</p>
-              <a class="card-link" href="https://www.uisdc.com/hunter/0221692444.html" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">键盘鼠标「失宠」？OpenAI、Anthropic、Meta 集体押注语音交互，抢先定义下一代人机预期</h3>
+        <p class="card-summary">IT之家转引 CNBC 报道称，统治桌面几十年的键盘与鼠标正迎来 AI 语音交互的正面冲击，各大巨头近期密集出牌：OpenAI 推出 Skydive 让用户直接开口指挥电脑跨应用点击、输入与切换并实时纠偏，还发布能同时听、说、看的 GPT-Live-1.2；Anthropic 上线测试版「快速写作」并升级 Claude 语音模式，支持跨应用语音输入以及直接口述制作演示文稿和更新表格；Meta 也推出主打流畅表现力的 Muse Realtime Voice。Forrester 分析师指出，这场语音大战比拼的是谁先定义语音交互体验与用户预期；同时思科与 Gartner 也提醒，隐私授权与企业级安全防护必须前置解决。</p>
+        <p class="card-insight">当语音从「听写转文字」演进成「跨应用执行命令」，交互设计师要补齐 VUI（语音交互）与多模态反馈能力：重点设计低干扰的监听状态、执行过程中的实时打断机制，以及敏感操作前的可见确认界面。</p>
+        <a class="card-link" href="https://www.ithome.com/1/046/943.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
   <section class="section" id="sec-tools">
     <div class="section-header">
       <div class="section-title-cn">AI 工具与产品</div>
-      <p class="section-desc">设计工具与 AI 产品的功能更新</p>
+      <p class="section-desc">值得设计师关注的新工具、模型与产品动态</p>
     </div>
     <div class="cards" data-section="tools">
       <article class="card">
-              <h3 class="card-title">混元 Hy Image 3.5：直出透明背景素材，一次出一套组图，还能在画面上框选「改这里」</h3>
-              <p class="card-summary">量子位报道，腾讯混元 12 月 17 日发布 Hy Image 3.5，支持文生图和图生图，单次最多上传 5 张参考图，最高 2K 分辨率。新增三项能力：透明图生成，可直出带 Alpha 通道的素材，也能抠图和做图层分割；组图生成，一次输出一组风格统一、主体一致的画面，可延展成系列海报或整套周边物料；视觉指代，通过框选、涂抹、箭头直接告诉模型「改这里」。模型支持 10 余种语言指令，并能在画面中准确渲染对应文字。</p>
-              <p class="card-insight">透明素材、成套组图和在画面上直接指位置，正好对应设计师最常做的抠图、系列延展和局部修改；评估生图模型时，可以重点看它能不能接进分层、可编辑的交付流程。</p>
-              <a class="card-link" href="https://www.qbitai.com/2026/12/517675.html" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">WPS 灵犀 2.0 打通原生办公组件 CLI：学习旧版 PPT 与电影视觉参考，直接产出原生可编辑年终汇报</h3>
+        <p class="card-summary">量子位报道，WPS 灵犀独立客户端迎来 2.0 版本升级，核心思路是「让传统专业软件服务新用户——Agent」。此次升级进一步打通了 WPS 原生办公组件 CLI，把沉淀 38 年的排版、图表与图形渲染能力开放给 Agent 深度调用。实测场景中，用户只需上传去年的汇报 PPT 模板（甚至直接喂给它《布达佩斯大饭店》这类视觉参考图）加上今年的工作资料，灵犀就能自动整理成配有图表的 2026 年终汇报，且产出全部为原生可编辑对象而非死图，支持单击任意段落或图片随时聊随时改。同步升级的「我的灵犀」个人记忆空间还会持续沉淀用户的工作习惯与文档偏好。</p>
+        <p class="card-insight">设计师常帮业务方做汇报 Deck，最怕 AI 生成一堆不可编辑的图片或版式错乱的导出件；WPS 灵犀「原生 CLI + 参考图学风格 + 局部点选精修」的范式，很值得作为年底汇报加速工具实测，也是设计工具接入 Agent 的绝佳参照。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519165.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
       <article class="card">
-              <h3 class="card-title">PixVerse V7：首开 60 秒连续音视频生成，支持 0.1 秒精度的时间戳指令</h3>
-              <p class="card-summary">站酷资讯报道，爱诗科技 12 月 15 日发布 PixVerse V7。它首次开放最高 60 秒连续音视频生成 Beta 模式；支持以 0.1 秒为粒度在提示词里标注时间点或时间段，用来编排切镜、动作、对白和音乐卡拍；提升商品包装上品牌名、规格以及颜色、材质等细节的还原和跨镜头一致性，并能输出无字幕、无配乐的纯净画面；还支持文字、图片、音频、视频参考素材组合。测试中，30 秒 480P 视频生成耗时中位数约 100 秒。</p>
-              <p class="card-insight">时间戳控制和商品级还原，让 AI 视频更接近「按分镜执行」：广告和电商短片可以先写好时间轴，再交给模型生成。</p>
-              <a class="card-link" href="https://www.zcool.com.cn/article/ZMTg0Nzg1Mg==.html" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
-      <article class="card">
-              <h3 class="card-title">HappyWan 上线 4K 与 4K HDR：鲸锐 AI 把机位、运镜和光影做成画布上的精控能力</h3>
-              <p class="card-summary">IT之家报道，阿里新一代视频模型 HappyWan 12 月 16 日晚上线 4K 与 4K HDR 模式，支持原生 UHD 和 DCI 4K 直出；4:4:4 色度采样有助于保留细小边缘的色彩，10-bit 色深让天空、阴影过渡更平滑。鲸锐 AI 平台同步接入，把场景、人物表演、摄像机、虚拟片场和光影调节做成无限画布中的精控能力，团队还能按项目、分集、分场和角色组织生产，复用已有的角色与场景资产。</p>
-              <p class="card-insight">视频模型的竞争正在从「生成一段画面」转向「可控的制作流程」：能不能指定机位、复用角色资产，决定了它能不能进入团队协作。</p>
-              <a class="card-link" href="https://www.ithome.com/1/043/324.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
-      <article class="card">
-              <h3 class="card-title">Adobe 给 PS 和 Lightroom 加了「一键关闭生成式 AI」开关</h3>
-              <p class="card-summary">IT之家报道，Adobe 向 Lightroom、Photoshop 等 Creative Cloud 应用推送更新，允许用户一键关闭应用内所有生成式 AI 功能。更新到 Photoshop 28.1、Lightroom Classic 16.1 和 Lightroom 10.1 后，生成式填充、生成式移除、生成式扩展会被禁用，按钮变灰，选择主体、蒙版等非生成式功能仍可使用。该功能计划明年 1 月扩展到 Illustrator 和 InDesign，明年春季登陆 Premiere 和 After Effects。报道还提到，本月初《纽约时报》曾要求旗下自由摄影师避免使用新版 Photoshop 2027。</p>
-              <p class="card-insight">对新闻、电商等对图像真实性有要求的团队，这个开关能把「哪些环节用了生成式 AI」变成可管理的设置；交付前也可以据此确认流程是否合规。</p>
-              <a class="card-link" href="https://www.ithome.com/1/043/160.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
-            </article>
+        <h3 class="card-title">豆包工作升级可视化「工作台」：对话定制专属面板，新增营销增长、游戏制作与短剧画布</h3>
+        <p class="card-summary">IT之家报道，豆包工作正式升级「工作台」功能，在原有覆盖金融、医疗、教育等 21 个专业场景基础上，新增更易上手的可视化操作面板，并一次性上新四大高频工作台：营销增长工作台接入抖音热榜与蝉妈妈数据，支持贴入抖音链接拆解视频镜头与内容思路；即梦短剧工作台通过「新建画布」将对话聊想法与画布调分镜节点合二为一；游戏制作工作台新增灵感库试玩区并支持口述调整玩法；金融投研工作台接入免费 Wind 市场与板块信息。用户还能通过自然语言定制个人专属工作台并保存分享。</p>
+        <p class="card-insight">「左侧对话 + 右侧结构化画布/工作台」正在成为国产 AI 生产力工具的主流布局；营销增长工作台的「链接拆解镜头与内容思路」对负责汽车或品牌传播物料的视觉设计师有直接参考价值。</p>
+        <a class="card-link" href="https://www.ithome.com/1/046/971.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
     </div>
   </section>
 
@@ -425,10 +409,9 @@ body,body.light,body:not(.light){
 
 <footer class="footer">
   <p class="footer-text">
-    共 12 条精选资讯 · 数据源：优设网 + 站酷 + 量子位 + 极客公园 + IT之家智能时代<br>
-    报告窗口：12.18 · 生成于 12.18</p>
+    共 11 条精选资讯 · 数据源：优设网 + 极客公园 + IT之家智能时代 + 小红书（站酷已核查，72h 无新增；量子位 72h 无新增设计向选题）<br>
+    报告窗口：12.21–12.24 · 生成于 2026.12.25</p>
 </footer>
-
 
 <script>
 function getReportDate() {
