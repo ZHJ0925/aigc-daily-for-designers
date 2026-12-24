@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.24 AIGC 设计日报</title>
+<style>
+/* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body,body.light,body:not(.light){font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:clip;min-height:100vh}
+body::before,body::after{display:none!important}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.card::before{display:none}
+
+/* hero */
+.hero{padding:36px 40px 0}
+.hero-inner{max-width:var(--max-w);margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.hero-badge .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.hero-title{font-size:60px;font-weight:800;line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.hero-lead{font-size:19px;line-height:1.85;color:var(--body);max-width:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--meta);word-break:keep-all}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;font-size:16px;font-weight:700}
+
+/* editorial */
+.editorial{max-width:var(--max-w);margin:24px auto 0;padding:0 40px}
+.editorial-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.editorial-badge{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;white-space:nowrap}
+.editorial-text{font-size:17.5px;line-height:1.9;color:var(--body)}
+.editorial-text strong{color:var(--ink);font-weight:700}
+
+/* dates */
+.date-switcher{max-width:var(--max-w);margin:28px auto 0;padding:0 40px}
+.date-switcher-inner{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;overflow-x:auto;scrollbar-width:none}
+.date-switcher-inner::-webkit-scrollbar{display:none}
+.date-nav-arrow{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--meta);font-size:12px;flex-shrink:0}
+.date-pill{display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:42px;padding:0 18px;font-size:16px;font-weight:600;white-space:nowrap;flex-shrink:0}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:10;margin-top:16px}
+.toc-inner{max-width:var(--max-w);margin:0 auto;padding:12px 40px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc-label{font-size:15px;font-weight:700;color:var(--meta);margin-right:12px;flex-shrink:0}
+.toc-link{font-size:16px;font-weight:500;padding:8px 14px;white-space:nowrap;flex-shrink:0;color:var(--body)}
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;cursor:pointer;flex-shrink:0;color:var(--body)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+
+/* search */
+.filter-bar{max-width:var(--max-w);margin:0 auto;padding:28px 40px 8px}
+.filter-inner{display:flex;align-items:center;gap:12px;padding:0 24px}
+.filter-search{flex:1;min-width:0;background:transparent;border:none;outline:none;padding:16px 0;font-size:17px;color:var(--ink);font-family:var(--sans)}
+.filter-count{font-size:15px;color:var(--meta);white-space:nowrap}
+
+/* sections */
+.main{max-width:var(--max-w);margin:0 auto;padding:32px 40px 72px}
+.filter-noresult{display:none;text-align:center;padding:60px 20px;color:var(--meta);font-size:17px}
+.section{margin-bottom:64px}
+.section-header{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}
+.section-title-cn{font-size:32px;font-weight:800;color:var(--ink);line-height:1.3}
+.section-title-cn::before{display:none}
+.section-desc{font-size:16px;color:var(--meta)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px 34px 28px}
+.card-title{font-size:23px;font-weight:700;color:var(--ink);line-height:1.45}
+.card-summary{font-size:17px;color:var(--body);line-height:1.85}
+.card-insight{font-size:16.5px;line-height:1.8;margin-top:auto}
+.card-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;align-self:flex-start;min-height:32px}
+.card-link::after{content:none}
+.card-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* 单卡 / 末尾奇数卡：整行铺满，左摘要右看点，避免右侧大空白 */
+.cards>.card:last-child:nth-child(odd){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:40px;row-gap:16px}
+.cards>.card:last-child:nth-child(odd) .card-title{grid-column:1/-1;font-size:25px}
+.cards>.card:last-child:nth-child(odd) .card-summary{grid-column:1;grid-row:2 / span 2}
+.cards>.card:last-child:nth-child(odd) .card-insight{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+.cards>.card:last-child:nth-child(odd) .card-link{grid-column:2;grid-row:3}
+
+.footer{max-width:var(--max-w);margin:0 auto;padding:32px 40px 48px}
+.footer-text{text-align:center;font-size:15px;color:var(--meta);line-height:1.9}
+
+@media (max-width:900px){
+  .hero{padding:20px 16px 0}
+  .hero-title{font-size:38px}
+  .hero-lead{font-size:17.5px}
+  .editorial,.date-switcher,.filter-bar,.main,.footer{padding-left:16px;padding-right:16px}
+  .toc-inner{padding-left:16px;padding-right:16px}
+  .editorial-inner{grid-template-columns:1fr;gap:12px}
+  .editorial-badge{justify-self:start}
+  .editorial-text{font-size:17px}
+  .cards{grid-template-columns:1fr;gap:18px}
+  .section{margin-bottom:48px}
+  .section-header{flex-wrap:wrap;gap:4px 14px}
+  .section-title-cn{font-size:27px}
+  .section-desc{width:100%}
+  .card{padding:24px 22px 22px}
+  .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd){display:flex}
+  .cards>.card:last-child:nth-child(odd) .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd) .card-insight{margin-top:auto}
+  .date-switcher-inner{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+/* ===== B 设计草图本：ui-ux-pro-max #84 / #59 手绘草图 + frontend-design 从题材出发 ===== */
+:root{
+  --bg:#F3F6F4; --sheet:#FCFDFB; --ink:#22302B; --body:#33443D; --meta:#52635B;
+  --grid:#DCE6E1; --pencil:#2F6F8F; --pencil-ink:#245A75; --marker:#F7DE7A; --coral:#C4503A;
+  --line:#B9C9C1; --accent:#245A75; --max-w:1240px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+body,body.light,body:not(.light){
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+/* hero：方格纸上一张手绘边框的草图页，标题下马克笔划线 */
+.hero-inner{
+  background:var(--sheet);border:2.5px solid var(--ink);
+  border-radius:255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding:52px 60px 46px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;row-gap:18px;
+  box-shadow:6px 7px 0 rgba(47,111,143,.18);
+}
+.hero-badge{grid-column:1/-1;justify-self:start;font-size:22px;color:var(--pencil-ink);letter-spacing:.02em}
+.hero-badge .dot{background:var(--coral);border-radius:60% 40% 55% 45%}
+.hero-title{grid-column:1;font-size:58px;font-weight:800;line-height:1.25}
+.hero-title{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:.16em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.hero-lead{grid-column:2;grid-row:2 / span 3;align-self:center;padding-left:28px;border-left:2px dashed var(--line)}
+.hero-meta{grid-column:1;font-size:20px;color:var(--meta)}
+.hero-actions{grid-column:1;margin-top:4px}
+.hero-btn{background:var(--pencil);color:#fff;border:2px solid var(--ink);border-radius:220px 18px 200px 18px / 18px 200px 18px 220px;box-shadow:3px 4px 0 var(--ink)}
+.hero-btn:hover{background:var(--pencil-ink);color:#fff}
+
+.editorial-inner{background:#FFFDF4;border:2px solid var(--ink);border-radius:18px 225px 18px 255px / 225px 18px 255px 18px;padding:28px 34px;box-shadow:5px 6px 0 rgba(196,80,58,.14)}
+.editorial-badge{font-size:24px;color:var(--coral);border-bottom:3px solid var(--coral);padding:0 4px 2px;margin-top:2px}
+
+.date-pill{background:var(--sheet);color:var(--body);border:1.5px solid var(--ink);border-radius:160px 12px 150px 12px / 12px 150px 12px 160px}
+.date-pill:hover{background:#FFF6CF;color:var(--ink)}
+.date-pill.active{background:var(--marker);color:var(--ink);border-width:2px;font-weight:800}
+.date-pill.future{opacity:.42;pointer-events:none;border-style:dashed}
+.date-nav-arrow{color:var(--ink)}
+
+.toc{background:rgba(243,246,244,.94);border-bottom:2px solid var(--ink)}
+.toc-label{font-size:22px;color:var(--ink)}
+.toc-link{border-radius:120px 10px 110px 10px / 10px 110px 10px 120px}
+.toc-link:hover{background:#FFF6CF;color:var(--ink)}
+.theme-toggle{background:var(--sheet);border:1.5px solid var(--ink);border-radius:50% 46% 52% 48%}
+
+.filter-inner{background:var(--sheet);border:2px solid var(--ink);border-radius:200px 16px 190px 16px / 16px 190px 16px 200px}
+.filter-search::placeholder{color:#52635B}
+
+.section-header{padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.section-title-cn{font-weight:800;background:linear-gradient(transparent 66%, rgba(247,222,122,.85) 66%, rgba(247,222,122,.85) 96%, transparent 96%);padding:0 6px}
+.section-desc{font-size:21px;color:var(--meta);margin-left:auto;text-align:right}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:20px 200px 22px 210px / 200px 22px 210px 20px;box-shadow:5px 6px 0 rgba(47,111,143,.16)}
+.cards>.card:nth-child(even){border-radius:200px 22px 210px 20px / 22px 210px 20px 200px}
+.card-insight{color:var(--ink);background:#F1F6F3;border:1.5px dashed var(--pencil);border-radius:14px 120px 14px 120px / 120px 14px 120px 14px;padding:14px 18px}
+.card-link{color:var(--pencil-ink);text-decoration:underline wavy;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.footer{border-top:2px dashed var(--ink)}
+.footer-text{font-size:19px}
+
+@media (max-width:900px){
+  .hero-badge{white-space:nowrap;font-size:19px}
+  .hero-inner{grid-template-columns:1fr;padding:30px 22px 28px;row-gap:14px}
+  .hero-title{font-size:36px}
+  .hero-lead{grid-column:1;grid-row:auto;padding-left:0;border-left:none;padding-top:14px;border-top:2px dashed var(--line)}
+  .editorial-inner{padding:22px 20px}
+  .section-desc{text-align:left;margin-left:0}
+}
+
+
+/* ===== 2026-12-20 紧凑微调：只调字号与间距，草图本视觉特征不变 ===== */
+:root{--max-w:1280px}
+.hero{padding:24px 32px 0}
+.hero-inner{padding:36px 48px 32px;row-gap:12px}
+.hero-badge{font-size:18px}
+.hero-title{font-size:49px;line-height:1.22}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-meta{font-size:17px}
+.hero-btn{min-height:44px;font-size:15.5px}
+.editorial{margin-top:16px;padding:0 32px}
+.editorial-inner{padding:20px 28px;gap:24px}
+.editorial-badge{font-size:21px}
+.editorial-text{font-size:16.5px;line-height:1.8}
+.date-switcher{margin-top:18px;padding:0 32px}
+.date-pill{height:38px;font-size:15.5px}
+.toc{margin-top:12px}
+.toc-inner{padding:8px 32px}
+.toc-label{font-size:19px}
+.toc-link{font-size:15.5px;padding:7px 12px}
+.filter-bar{padding:18px 32px 6px}
+.filter-search{padding:13px 0;font-size:16px}
+.main{padding:22px 32px 56px}
+.section{margin-bottom:44px}
+.section-header{margin-bottom:16px;padding-bottom:8px}
+.section-title-cn{font-size:28px}
+.section-desc{font-size:18px}
+.cards{gap:18px}
+.card{padding:24px 26px 22px;gap:12px}
+.card-title{font-size:21.5px;line-height:1.42}
+.card-summary{font-size:16px;line-height:1.78}
+.card-insight{font-size:15.5px;line-height:1.72;padding:12px 16px}
+.card-link{font-size:15.5px}
+.cards>.card:last-child:nth-child(odd){column-gap:36px;row-gap:12px}
+.cards>.card:last-child:nth-child(odd) .card-title{font-size:23px}
+.footer{padding:24px 32px 40px}
+.footer-text{font-size:17px}
+@media (max-width:900px){
+  .hero{padding:14px 14px 0}
+  .hero-inner{padding:24px 18px 22px;row-gap:12px}
+  .hero-badge{font-size:17px}
+  .hero-title{font-size:32px;line-height:1.25}
+  .hero-lead{font-size:16.5px;line-height:1.75;padding-top:12px}
+  .hero-meta{font-size:15.5px}
+  .editorial{margin-top:14px}
+  .editorial-inner{padding:18px 18px}
+  .editorial-badge{font-size:20px}
+  .editorial-text{font-size:16px;line-height:1.78}
+  .date-switcher{margin-top:14px}
+  .main{padding-top:18px}
+  .section{margin-bottom:36px}
+  .section-title-cn{font-size:24px}
+  .cards{gap:14px}
+  .card{padding:20px 18px 18px;gap:10px}
+  .card-title,.cards>.card:last-child:nth-child(odd) .card-title{font-size:20px}
+  .card-summary{font-size:15.5px}
+  .card-insight{font-size:15px}
+}
+</style>
+</head>
+<body class="light">
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 设计草图本</span></div>
+    <h1 class="hero-title">2026.12.24 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
+    <p class="hero-lead">周四刊 12 张卡片：color-expert 开源色彩知识库 Skill 与 Figma 桌面端汉化开源工具 FigCN 3.0，小红书「点点」把评论区蹲后续做成 AI 助手、ChatGPT 用新回答替换旧回答，2027 户外广告 7 种出圈手法、Google AI Studio 输入框结冰打冰球彩蛋与爱奇艺 AI 中剧《折金枝》幕后，韩国设计师用 Codex 4 天做出像素桌宠 Comnyang，一线 AIGC 设计师入职三个多月的真实复盘与「最近发展区」每日认知拓展 Prompt，免费商用手写圆体「赖江湖墨暖圆书」，以及李飞飞团队 World Labs 的 3D 世界模型 Martel。</p>
+    <div class="hero-meta">
+      <span>BEIJING · 12.24</span>
+      <span>优设网 · 极客公园 · IT之家 · 小红书</span>
+    </div>
+    <div class="hero-actions">
+      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+    </div>
+  </div>
+</div>
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <span class="editorial-badge">主编按语</span>
+    <p class="editorial-text"><strong>设计师的 AI 工作流，正在从「抽卡出图」走向「工程化规范与交互细节」。</strong>今天两篇实战都在把规范交给工具：优设网介绍开源色彩知识库 Skill color-expert，推荐用 OKLCH 构建感知均匀的色阶，把颜色拆成基础色值、语义变量、组件变量三层管理，再用 WCAG、APCA 检查文字与背景的对比度；另一篇介绍 Figma 桌面端汉化开源工具 FigCN 3.0，不改官方安装包，语言包与软件分离、可云端热更新，用动态测速替代写死的 hosts，还顺手解决了字体列表里中文字体名显示的痛点。<br><strong>大厂产品这边，值得看的是对话和订阅里的小交互。</strong>ChatGPT 在用户补发正确资料后，直接用新的分析结果替换之前的长篇回答，帮用户省下筛选和判断信息是否仍然有效的成本；小红书则把评论区那句「蹲个后续」做成 AI 助手「点点」，能结合笔记和评论的上下文理解用户想蹲守哪方面内容，让订阅对象从人、帖子细化到用户真正关心的某一件事。Google AI Studio 的彩蛋也属于这一类：长时间不操作，输入框会逐渐结冰，接着一群小人出来打冰球，把输入框原本的长方形留白用成了一个冬季屏保。<br>案例灵感还收录了 2027 户外广告的 7 种出圈手法：面对审美疲劳和随处可见的 AI 生成图，品牌反而回到真实触感、空间互动和情绪共鸣。AI 视频本期只留 1 篇制片工程案例：爱奇艺首部热度破 4000 的 AI 中剧《折金枝》，看点在同一场戏跨批次保持同一个人、同一种光，以及 AI 制片管理和达芬奇剪辑联动。<br>职业板块有一篇来自小红书的一线复盘：一位转行 AIGC 设计师入职三个多月，薪资比传统设计高 4–5k、朝九晚六双休，但日常陷在 SD 抽卡加 PS 修乱码、修光影、改 5–6 轮的循环里。收入和工作时间变好了，工作内容却成了流水线精修，这个落差值得正在考虑转行的设计师先看清楚。<br>（信源说明：优设网、极客公园、IT之家智能时代正常抓取；小红书本期收录 1 篇一线设计师复盘。站酷 AI 发现页 72 小时内无新增；量子位 72 小时内无新增设计向选题，本期未收录量子位内容。）</p>
+  </div>
+</section>
+
+<nav class="date-switcher" aria-label="日期切换">
+  <div class="date-switcher-inner" id="dateSwitcher"></div>
+</nav>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <span class="toc-label">目录</span>
+    <a class="toc-link" href="#sec-practice">AI 实战与教程</a>
+    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景</a>
+    <a class="toc-link" href="#sec-cases">案例灵感</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战</a>
+    <a class="toc-link" href="#sec-career">职业与观点</a>
+    <a class="toc-link" href="#sec-basic">设计基础干货</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品</a>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+</div>
+<main class="main">
+  <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
+
+  <section class="section" id="sec-practice">
+    <div class="section-header">
+      <div class="section-title-cn">AI 实战与教程</div>
+      <p class="section-desc">技巧、方法论与 AI 设计落地案例</p>
+    </div>
+    <div class="cards" data-section="practice">
+      <article class="card">
+        <h3 class="card-title">AI 配色好看却不好用？开源色彩知识库 Skill color-expert：用 OKLCH 做感知均匀色阶，按基础、语义、组件三层管理颜色</h3>
+        <p class="card-summary">优设网介绍最近出现在 skills.sh Hot 榜上的 color-expert。这是开发者 meodai 整理的一套专业色彩知识库，涵盖色彩空间、配色算法、无障碍设计、颜料混合、印刷色彩和历史色彩理论，可安装到 Codex、Claude Code、Cursor 等 AI 编程助手中；截至文章查询，项目详情页显示约 3400 次累计安装，GitHub README 列出 185 份 Markdown 参考资料。文章指出，让 AI 给品牌配色几秒就能拿到 HEX 色值，真正开始设计时却常遇到按钮上白字看不清、色阶深浅不均匀、切换深色模式后颜色不适用。color-expert 推荐用 OKLCH 等更适合感知色彩变化的色彩空间构建色阶，在保持色相相对稳定的情况下调整明度与彩度，并检查是否超出目标色域；还建议把颜色按三层结构管理：基础色值存储具体颜色，语义变量定义颜色用途，组件变量把颜色应用到按钮等具体组件，之后品牌色变化或增加深色模式，可通过调整变量映射来维护。知识库包含 WCAG 和 APCA 等对比度资料，可指导 AI 检查文字与背景组合；以 WCAG 2.2 AA 为例，一般文字至少 4.5:1，大字号文字至少 3:1。文章也提醒，涉及实际印刷交付时仍需结合印厂色彩配置文件、软打样和实体打样确认。安装命令为 npx skills add meodai/skill.color-expert，文末附了一套 UI 色彩系统生成提示词。</p>
+        <p class="card-insight">用 AI 搭色彩系统时，可以让它先用 OKLCH 生成品牌色阶和中性色阶，再按基础、语义、组件三层输出 CSS 变量，并要求它标记尚未验证的颜色组合、不要编造检测结果。</p>
+        <a class="card-link" href="https://www.uisdc.com/color-expert-skill" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">Figma 桌面端怎么汉化？开源工具 FigCN 3.0 不改官方包，语言包分离更新，用动态测速替代写死 hosts</h3>
+        <p class="card-summary">优设网作者土拨鼠针对国内设计师使用 Figma 官方桌面端的四个痛点——没有内置简体中文界面、旧版第三方重打包客户端弹出「版本太低」、手动改 hosts 加速容易失效、字体列表里中文字体名难找——分享了免费开源的轻量工具 FigCN 3.0（支持 macOS 与 Windows）。它不修改官方安装包里的任何文件，采用「100% 官方原版 Figma 客户端 + 本地选择性转发」：只对 www.figma.com 的语言包请求做本地中文替换，其他流量直接透传，不上传设计文件或账号数据。语言包与软件本体解耦，云端有新词条时点一下「更新语言包」即可热生效，无需重装。网络方面不写入系统 hosts，启动时通过多源 DoH 动态发现并并发测速，挑出当前网络下延迟最低的节点，节点波动时自动回退。它还内置三项可独立开关的模块，其中字体下拉列表悬停 PingFang SC、Source Han Sans 等英文或拼音字体名时，会弹出对应中文名称气泡，并支持中文搜索和星标收藏。macOS 端体积约 4.4 MB；Windows 原生托盘版仍处于早期测试阶段。</p>
+        <p class="card-insight">主力用 Figma 桌面端、又常被汉化和 hosts 折腾的设计师，可以试试「官方原版 + 本地转发」这条路；纯网页端重度用户，文章建议优先选 FigmaEX 等成熟浏览器扩展。</p>
+        <a class="card-link" href="https://www.uisdc.com/figma-chinese-workflow" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-bigtech">
+    <div class="section-header">
+      <div class="section-title-cn">大厂 AI 场景</div>
+      <p class="section-desc">大厂的产品设计与 AI 落地</p>
+    </div>
+    <div class="cards" data-section="bigtech">
+      <article class="card">
+        <h3 class="card-title">刷小红书发现点点新玩法：把评论区「蹲后续」做成了 AI 助手</h3>
+        <p class="card-summary">优设「细节猎人」记录了小红书 AI 助手「点点」的一个新玩法。猎人龙爪槐守望者写道，以前在评论区留一句「蹲个后续」，能不能蹲到，全靠热心网友记得回来踢你一脚；小红书把这个用户自发形成的习惯做成了 AI 功能，发表评论后会适时引导用户让点点帮忙蹲后续。AI 还能结合笔记和评论的上下文，理解用户想蹲守具体哪方面的内容。猎人认为，过去很多订阅功能都围绕人、帖子、频道这些信息载体展开，有了 AI，订阅对象终于可以细化到用户真正关心的某一件事，甚至是一个未来才会产生的答案。</p>
+        <p class="card-insight">设计订阅或提醒功能时，可以观察用户在评论区自发形成的等待习惯，把订阅颗粒度从「关注某个人或某篇帖子」细化到「跟进某一件具体的事」。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221692926.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">对话式界面以前比谁生成快，如今 ChatGPT 靠「替换旧回答」赢了体验</h3>
+        <p class="card-summary">优设「细节猎人」记录了 ChatGPT 的一个对话细节。猎人龙爪槐守望者提到，每次补充一些资料，AI 就会重新生成一大篇回答，之前那几千字的老回答看也不是、不看也不是：看吧，很多结论已经失效了；不看吧，又怕漏掉有价值的观点。最近他补发了一份正确的资料后，ChatGPT 直接用新的分析结果替换了之前的长篇回答。猎人认为，过去做产品设计总想着让用户更高效地获取信息，但 AI 时代信息的生成成本越来越低，筛选、判断和消化信息的成本却依然由用户承担；既然 AI 有能力生成信息，也应该有能力帮用户管理信息的有效性。</p>
+        <p class="card-insight">设计 AI 对话产品时，除了生成速度，也可以考虑在用户补充或纠正资料后更新、替换已经过时的回答，减少用户在新旧长文之间来回比对。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221692952.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-cases">
+    <div class="section-header">
+      <div class="section-title-cn">案例灵感</div>
+      <p class="section-desc">值得拆解的视觉、动效与交互灵感</p>
+    </div>
+    <div class="cards" data-section="cases">
+      <article class="card">
+        <h3 class="card-title">2027 广告创意怎么玩？这 7 种最新户外广告出圈手法，设计师直接抄作业</h3>
+        <p class="card-summary">优设网梳理了 2025—2026 年出圈的户外广告，归纳出 7 种手法。文章说，面对审美疲劳的受众和随处可见的 AI 生成图，品牌反而开始回归真实触感、空间互动和情绪共鸣。七种手法分别是：把假 CG 搬进现实的实体巨物装置，如 illy 在 2026 年第 61 届威尼斯双年展把四只超规格浓缩咖啡杯真的造出来、漂在运河水面；从平面里爆出来的破次元物理演绎，如 999 感冒灵在北京 798 做的仿佛被大风吹挂在树上的立体海报；裸眼 3D 从炫技转向讲故事与 IP 化；让相邻广告牌互动的空间叙事，如 999 感冒灵喊话隔壁广告牌；借用城市公共符号的极致手作，如 Nike 新宿旗舰店请 72 岁地铁保安佐藤修悦用布基胶带贴出「修悦体」视觉，这组作品在 10 月斩获 2026 年度东京 ADC 全场大奖；砍掉 Logo 或故意装翻车的极致反常理；以及把户外变成可扫、可玩、还能救命的超级入口。</p>
+        <p class="card-insight">做线下 campaign 或品牌装置提案时，可以先从这 7 种手法里挑一种「借场景」的思路：看懂受众在现场会怎么反应，再决定用实体装置、相邻广告位还是城市导视来呈现。</p>
+        <a class="card-link" href="https://www.uisdc.com/outdoor-ad-playbook" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">输入框的大面积留白怎么用？Google AI Studio 拿来放彩蛋打冰球了</h3>
+        <p class="card-summary">优设「细节猎人」记录了 Google AI Studio 的一个彩蛋：如果长时间不操作，提示词输入框就会逐渐结冰，连底下的文字和按钮都变得模糊；随后一群小人跑出来打冰球，打完还有人来滑冰，让一款偏严肃的生产力工具瞬间有了人情味。猎人龙爪槐守望者觉得，这像是给输入框单独做了个屏幕保护程序。设计师充分利用了输入框原本的长方形结构和大面积留白，再结合现实世界中冬天水面结冰的物理现象，让整个彩蛋显得顺理成章。</p>
+        <p class="card-insight">界面里长期闲置的大块留白，比如输入框、空状态，可以考虑做成与季节或场景呼应的轻量彩蛋，不影响主流程，也能给工具增加人情味。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221692886.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">AI 中剧《折金枝》上线两天成爱奇艺首部热度破 4000 的 AI 中剧，幕后看纳逗 Pro 的一致性控制与制片联动</h3>
+        <p class="card-summary">极客公园报道，上线两天，古装剧《折金枝》成为爱奇艺首部热度破 4000 的 AI 中剧，不少弹幕直言「看不出是 AI 做的」。这部由慈爱传媒制作的横屏 AI 中剧全片超过 100 分钟，全程使用爱奇艺专业影视制作平台纳逗 Pro，仅用一个半月完成从立项到高质量成片。《折金枝》AIGC 主管李吉表示，纳逗 Pro 在「一致性」上优势显著，能让同一场戏在不同批次里保持住同一个人、同一种光。开篇女主坠湖后沉入湖底、落于大佛掌心的镜头原本不在剧本中，若按传统三维流程推进至少需要一个月。制作团队从实拍剧组的几百号人缩小到十几、二十人。纳逗 Pro 下半年上线的 AI 制片管理系统可按场次或美术关联画布、素材或任务，方便生成师快速定位要修改的内容；最近还支持在剪辑软件达芬奇中直接调用，剪辑师可一键找到画布对应素材，修改后回套时间线替换。</p>
+        <p class="card-insight">做长篇 AI 视频或系列短片时，除了单镜头效果，更要提前规划跨批次的人物与光影一致性，以及素材按场次归档、回套剪辑时间线的管理方式。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/375825" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-agent">
+    <div class="section-header">
+      <div class="section-title-cn">Agent 与编程实战</div>
+      <p class="section-desc">AI 编程、前端原型与多智能体工作流</p>
+    </div>
+    <div class="cards" data-section="agent">
+      <article class="card">
+        <h3 class="card-title">AI 桌宠杀疯了？80 后韩国产品设计师用 Codex 4 天搓出像素桌面猫 Comnyang，作者翻出真实账单</h3>
+        <p class="card-summary">优设 AI星踪岛复盘了韩国产品设计师 Simon 的桌面像素猫 Comnyang。Simon 约 38 岁，在韩国做了 11 年产品设计；此前他花三个月打磨一款整理笔记的阅读效率软件，吆喝一年只进账 1,000 美元。今年 6 月，他花 4 天做出这只标价 3.9 美元的桌面猫：用户猛敲键盘时它跟着狂踩小键盘、气到头顶冒烟，狂滚鼠标滚轮时它在旁边扯卫生纸，还能在 AI 后台干活时皱眉、完工后「喵」一声提醒验收。一条 30 秒短视频拿到 333 万播放，上线 100 天营收突破 7,000 美元，累计 1700 个付费用户。作者翻了他晒出的结算截图：账面总销售额 5996 美元，支付抽成加各类税费划走 1636 美元；他自己每月还自费开着 100 美元的 Claude 和 200 美元的 GPT 订阅。9 月底专访中他说，卖出 1700 份后每天仍把猫挂在桌面的日活只剩 200 多人。作者也提到，他在专访里吐槽当时 AI 写 SVG 动画一塌糊涂，核心画面靠他自己在 Figma 手画。文末提供了可复制进豆包或 DeepSeek、生成单文件 HTML 网页桌宠的提示词入口。</p>
+        <p class="card-insight">想用 AI 做小工具变现的设计师，可以像这篇一样把抽成、税费、订阅成本和留存一起算清楚，再判断一个爆款数字背后到底剩多少。</p>
+        <a class="card-link" href="https://www.uisdc.com/codex-desktop-cat" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-career">
+    <div class="section-header">
+      <div class="section-title-cn">职业与观点</div>
+      <p class="section-desc">设计师成长路径、转行思考与行业视角</p>
+    </div>
+    <div class="cards" data-section="career">
+      <article class="card">
+        <h3 class="card-title">入职 AIGC 设计师三个多月后的真实复盘：薪资高 4–5k、朝九晚六双休，日常却陷在「AI 流水线精修」里</h3>
+        <p class="card-summary">小红书博主「懒懒不懒」分享了自己入职 AIGC 设计师三个多月后的真实复盘。转行之后，薪资比传统设计高 4–5k，工作时间是朝九晚六、双休；但日常陷在 SD 抽卡，加上 PS 修乱码、修光影、改 5–6 轮的「AI 流水线精修」循环里。</p>
+        <p class="card-insight">考虑转行 AIGC 设计的人，除了看薪资和工作时间，也值得先了解日常具体做什么：是参与创意和方案，还是主要在抽卡出图之后做多轮精修。</p>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6adc5ad8000000002b01dfd2?xsec_token=ABhV-yqb4Dw1i63t4dvIv7IHfwdlT7NhnqaM1MDl9B9mI=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">AI 时代怎么学习？用「最近发展区」写一条每日认知拓展 Prompt，让 AI 帮你找问题而不只是找答案</h3>
+        <p class="card-summary">优设网刊发数字生命卡兹克分享的学习方法。他从游戏主播 xQc 用 AI 做游戏、后来主动找工程师请教的经历说起：一个人能提出什么问题，取决于他已经知道什么，人很难察觉自己「不知道自己不懂」的东西。他借鉴万维钢让 Claude 每天写一篇自己可能不知道的知识的用法，但发现 AI 推的知识常常离自己太远，于是引入维果茨基的「最近发展区」：有一定挑战性，但经过适当引导和独立思考能学明白。最终 Prompt 要求 AI 基于对用户的了解每天写一篇拓展认知的文章，为关键知识和观点附上真实、可核实的参考来源及链接，参考以往学习记录避免重复，最后提出三个具体、可回答且非开放性的问题检验理解。作者在 ChatGPT 网页端设置定时任务，到发文时已收到 20 篇文章；他也提醒要在个性化设置里开启记忆功能。这个方法也适用于 Claude、Gemini、WorkBuddy、豆包等有记忆体系的工具。</p>
+        <p class="card-insight">想拓宽设计之外的视野，可以把这条 Prompt 发给平时最了解你的 AI 设成每日任务，读完用它出的 3 道题检查自己是否真的理解，并顺着附带的来源继续深挖。</p>
+        <a class="card-link" href="https://www.uisdc.com/daily-cognition-prompt" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-basic">
+    <div class="section-header">
+      <div class="section-title-cn">设计基础干货</div>
+      <p class="section-desc">拿掉 AI 也依然成立的排版、字体与视觉基本功</p>
+    </div>
+    <div class="cards" data-section="basic">
+      <article class="card">
+        <h3 class="card-title">赖江湖墨暖圆书：粗笔画也能很亲切的免费商用手写圆体</h3>
+        <p class="card-summary">优设「字体猎人」介绍了赖江湖用平板一笔笔画出来的「赖江湖墨暖圆书」，可免费商用，适合小店招牌、饮品包装或手账贴纸。字形上，「小」两边的点一左一右像两颗瓜子，中间一竖到末端渐渐变厚、收成圆圆的一团；「花」的草字头两根短竖微微倾斜，「园」的外框上边往右扬、底边轻轻弯起，保留了手写的随意感。文章认为高低错落的轮廓很自然，把每个字硬拉到一样高反而会丢掉这份趣味。应用样稿包括杯套正中的「慢慢喝茶」、便签贴纸和小卡包装「纸上花园」，以及「周末小店」的木框菜单。按作者声明，个人和企业可免费用于品牌、印刷、标志和软件内嵌等场景，但不得拆改字形后再发布或售卖改编字体，也不能提取笔画另造字库，或放进付费合集、网盘倒卖。</p>
+        <p class="card-insight">做饮品包装、杯套或菜单时，可以试试这款圆润的手写圆体；排版时保留字与字高低错落的轮廓，比强行对齐更有手写的生活气息。</p>
+        <a class="card-link" href="https://www.uisdc.com/lai-jianghu-font" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-tools">
+    <div class="section-header">
+      <div class="section-title-cn">AI 工具与产品</div>
+      <p class="section-desc">值得设计师关注的图像、视频与 3D 新工具</p>
+    </div>
+    <div class="cards" data-section="tools">
+      <article class="card">
+        <h3 class="card-title">李飞飞团队 World Labs 发布 3D 世界模型 Martel：不靠写代码建 3D，约 1 分钟从单图造出可编辑三维世界</h3>
+        <p class="card-summary">IT之家转载量子位报道，李飞飞团队 World Labs 发布生成式 3D 世界模型 Martel。它沿用 Atlas 的模型权重，继续训练出三套各约 140 亿参数的扩散 Transformer，分别负责生成几何结构、PBR 材质和 3D 高斯。与 Atlas 用多个视角构建场景不同，Martel 直接在三维空间里用体素生成几何结构再赋予外观。据 World Labs 介绍，给一张照片约一分钟后，可得到一个长宽高各 10 米的 3D 区块，同一张照片还能「拎」出多个区块；生成室外场景时，先生成边长 80 米的布局区块，再用边长 10 米的小区块填充细节，相邻区块留有重叠以便建筑、道路接得上。生成的物体可以用鼠标拖走，原地留下的坑会被补上；场景可重新打光，调整太阳位置和街灯亮度，也能在俯视地图上拓宽巷子、添加树木，每次只重新生成受影响的区域。文章提到，Martel 有望让关卡设计师在「搭白盒」阶段就看到接近成品的美术效果。目前 Martel 仍处于纯研究探索阶段，暂未开放 API，但可在 World Labs 官方网页 Demo 上体验。</p>
+        <p class="card-insight">关注 3D 场景和游戏美术的设计师，可以留意这种直接生成三维几何、保留可编辑性的路线；目前还只能通过官方网页 Demo 体验，暂不能接入自己的工作流。</p>
+        <a class="card-link" href="https://www.ithome.com/1/046/182.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-text">
+    共 12 条精选资讯 · 数据源：优设网 + 极客公园 + IT之家智能时代 + 小红书（站酷已核查，72h 无新增；量子位 72h 无新增设计向选题）<br>
+    报告窗口：12.21–12.24 · 生成于 2026.12.24</p>
+</footer>
+
+<script>
+function getReportDate() {
+  var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  return new Date();
+}
+function shanghaiTodayParts() {
+  var parts = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return { y: +parts.year, m: +parts.month, d: +parts.day };
+}
+var reportDate = getReportDate();
+var reportKey = reportDate.getFullYear() + '.' + (reportDate.getMonth() + 1) + '.' + reportDate.getDate();
+var cal = shanghaiTodayParts();
+var calendarKey = cal.y + '.' + cal.m + '.' + cal.d;
+var calendarToday = new Date(cal.y, cal.m - 1, cal.d);
+var container = document.getElementById('dateSwitcher');
+if (container) {
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(calendarToday);
+    dt.setDate(calendarToday.getDate() - i);
+    var key = dt.getFullYear() + '.' + (dt.getMonth()+1) + '.' + dt.getDate();
+    days.push({
+      label: (dt.getMonth()+1) + '.' + dt.getDate(),
+      key: key,
+      href: key + '日报.html',
+      isReport: key === reportKey,
+      isCalendarToday: key === calendarKey,
+      isFuture: dt > calendarToday
+    });
+  }
+  var leftArrow = document.createElement('span');
+  leftArrow.className = 'date-nav-arrow';
+  leftArrow.textContent = '◀';
+  container.appendChild(leftArrow);
+  days.forEach(function(day) {
+    var pill = document.createElement('a');
+    pill.className = 'date-pill';
+    pill.textContent = day.label;
+    if (day.isReport) pill.classList.add('active');
+    if (day.isFuture) pill.classList.add('future');
+    // 今日入口走 index.html（会跳到上海时区当天日报）；其它日期走日期文件
+    pill.href = day.isCalendarToday ? 'index.html' : day.href;
+    container.appendChild(pill);
+  });
+}
+function applyFilter() {
+  var q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    if (!q) { c.style.display = ''; visible++; return; }
+    var text = c.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  var sections = document.querySelectorAll('.section');
+  var nr = document.getElementById('filterNoResult');
+  var anyVisible = 0;
+  sections.forEach(function(sec) {
+    var secCards = sec.querySelectorAll('.card');
+    var hasVisible = false;
+    secCards.forEach(function(c) { if (c.style.display !== 'none') hasVisible = true; });
+    sec.style.display = (hasVisible || !q) ? '' : 'none';
+    if (hasVisible) anyVisible++;
+  });
+  nr.style.display = (!q || anyVisible > 0) ? 'none' : 'block';
+  var fc = document.getElementById('filterCount');
+  fc.textContent = q ? (visible + ' / ' + cards.length) : '';
+}
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light');
+  try { localStorage.setItem('aigc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  syncToggleIcon(isLight);
+}
+function syncToggleIcon(isLight) {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.querySelector('.icon-moon').style.display = isLight ? 'none' : 'block';
+  btn.querySelector('.icon-sun').style.display = isLight ? 'block' : 'none';
+  btn.setAttribute('aria-label', isLight ? '切换深色模式' : '切换浅色模式');
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('aigc-theme'); } catch (e) {}
+  var isLight = true;
+  if (isLight) document.body.classList.add('light');
+  syncToggleIcon(isLight);
+})();
+applyFilter();
+</script>
+</body>
+</html>
