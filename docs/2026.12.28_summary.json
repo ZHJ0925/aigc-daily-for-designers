@@ -1,0 +1,22 @@
+{
+  "date": "2026.12.28",
+  "total": 12,
+  "sections": {
+    "sec-practice": 2,
+    "sec-bigtech": 1,
+    "sec-cases": 1,
+    "sec-agent": 2,
+    "sec-career": 2,
+    "sec-basic": 3,
+    "sec-tools": 1
+  },
+  "sources_ok": [
+    "优设网(含优设猎人)",
+    "量子位",
+    "IT之家智能时代",
+    "极客公园",
+    "站酷(72h无新增)",
+    "小红书(best-effort检索到1条12-27游戏UI风格预演笔记，未展开正文为防编造未收录)"
+  ],
+  "sources_failed": []
+}
