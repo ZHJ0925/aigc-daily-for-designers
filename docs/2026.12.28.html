@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026.12.21 AIGC 设计日报</title>
+<title>2026.12.28 AIGC 设计日报</title>
 <style>
 /* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -234,55 +234,49 @@ body,body.light,body:not(.light){
 </style>
 </head>
 <body class="light">
-
-<div class="hero">
+<header class="hero">
   <div class="hero-inner">
-    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 设计草图本</span></div>
-    <h1 class="hero-title">2026.12.21 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
-    <p class="hero-lead">周一刊 10 张卡片：GPT-6.3 Astra 21 个创意实战与「摩擦设计」拆解、淘宝把 AI 接入营销素材审稿、小红书液态玻璃动效提示词、Gemini Helium 前端大涨与 Grok Build 移动端模拟器，以及 3D 生成迈向 Agent-Ready、可灵 45 秒分镜出片与免费商用中文字库「馆阁楷」。</p>
-    <div class="hero-meta">
-      <span>BEIJING · 12.21</span>
-      <span>优设网 · 量子位 · 极客公园 · IT之家 · 小红书</span>
-    </div>
+    <div class="hero-badge">AI · DESIGN · 设计草图本</div>
+    <h1 class="hero-title">设计师 AIGC 日报</h1>
+    <p class="hero-lead">2026 年 12 月 28 日（周一）· 收录优设网、量子位、IT之家智能时代、极客公园 12 条设计向精选：从 AI UI 六大工作流、谷歌 Antigravity 云端一键部署，到卡普空坚守核心创意边界与航旅纵横/即刻的交互细节拆解。</p>
+    <div class="hero-meta">2026.12.28 · 共 12 条 · 7 大板块</div>
     <div class="hero-actions">
-      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+      <a class="hero-btn" href="#sec-practice">开始阅读 ↓</a>
+      <button class="hero-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
     </div>
   </div>
-</div>
+</header>
 
 <section class="editorial">
   <div class="editorial-inner">
-    <span class="editorial-badge">主编按语</span>
-    <p class="editorial-text"><strong>周一刊聚焦两条实用线索：一边是 AI 介入真实生产与审核流程，另一边是前端、3D 与视频工具都在向「Agent 可直接调用」演进。</strong>优设网整理了 GPT-6.3 Astra 的 21 个创意设计案例（附提示词），覆盖交互原型、动画影像、三维空间与音视频反馈；另一篇《摩擦设计》切中当下 Agent 产品的痛点——当 AI 从确定性软件变成概率性代劳，恰当的确认停顿反而是体验安全阀。<br><strong>大厂与工具侧都在解决「交付落地」。</strong>淘宝设计把营销素材审稿拆解为品牌标志、构图清晰度与媒介安全区等可复用 AI 审核维度；极客公园两篇深度报道分别指出，影眸 Hyper3D 正把 3D 生成从 Production-Ready 推向可拆件、减面、绑定的 Agent-Ready，而可灵 Kling 4.5 Preview 凭借 45 秒单次生成与 16000 tokens 提示词，带火了「Astra 写分镜 + 可灵出片」的创作组合。Agent 与前端方面，谷歌 Gemini Helium 在 WebDev 榜单狂涨 56 分且编程成本降 20%–30%，Grok Build 云端智能体新增 macOS/iOS 与安卓模拟器并支持截图录屏验收。<br>案例灵感收录小红书昨日热帖「6 种液态玻璃动效（附 AI 提示词）」；职业板块为摩根大通高级体验设计师刘逸纯专访；设计基础干货带来明代写本底本、补全 2 万余字的免费商用字体「馆阁楷」。<br>（信源说明：五家必抓信源均已核查——站酷 AI 发现页 200 正常，但最新一篇发布于 12 月 17 日且为上期已收的 PixVerse V7，72 小时内无新增未收录条目；优设情报今日 GPT-Live-1.2 条目仍仅指向 /news 聚合页，按规则未作卡片链接；小红书已抓到昨日有效笔记并择优收录 1 条。）</p>
+    <div class="editorial-badge">今日主编手记</div>
+    <p class="editorial-text">周一复工这期日报，整条主线都落在<strong>「工具变强之后，设计师的边界与杠杆在哪」</strong>：一边是优设把 AI 做 UI 拆清为「专业软件 + 文生图 + 大模型 Harness」三类工具与六大场景，加上谷歌 Antigravity 开放免绑卡云端部署、豆包输入法把工位气声语音 Coding 打磨顺手，设计师把想法变成线上可访问原型的摩擦几乎降到了零；另一边，卡普空明确表态角色设计与操作手感仍须由人类把关，ChatY2K 用 1999 年复古界面给大模型出闭卷考，提醒我们 AI 擅长的是复述既有共识而非定义体验。与其焦虑「大睡理论」，不如把航旅纵横的「稳住中轴、放飞场景」和即刻的「分享内容而非入口」这些扎实的设计基本功握在手里。</p>
   </div>
 </section>
 
-<nav class="date-switcher" aria-label="日期切换">
-  <div class="date-switcher-inner" id="dateSwitcher"></div>
-</nav>
-
-<nav class="toc">
+<nav class="toc" aria-label="板块导航">
   <div class="toc-inner">
-    <span class="toc-label">目录</span>
-    <a class="toc-link" href="#sec-practice">AI 实战与教程</a>
-    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景</a>
-    <a class="toc-link" href="#sec-cases">案例灵感</a>
-    <a class="toc-link" href="#sec-agent">Agent 与编程实战</a>
-    <a class="toc-link" href="#sec-career">职业与观点</a>
-    <a class="toc-link" href="#sec-basic">设计基础干货</a>
-    <a class="toc-link" href="#sec-tools">AI 工具与产品</a>
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
+    <a class="toc-link" href="#sec-practice">AI 实战与教程 (2)</a>
+    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景 (1)</a>
+    <a class="toc-link" href="#sec-cases">案例灵感 (1)</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战 (2)</a>
+    <a class="toc-link" href="#sec-career">职业与观点 (2)</a>
+    <a class="toc-link" href="#sec-basic">设计基础干货 (3)</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品 (1)</a>
+    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换深色模式">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
     </button>
   </div>
 </nav>
+
 <div class="filter-bar">
   <div class="filter-inner">
     <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
     <span class="filter-count" id="filterCount"></span>
   </div>
 </div>
+
 <main class="main">
   <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
 
@@ -293,16 +287,16 @@ body,body.light,body:not(.light){
     </div>
     <div class="cards" data-section="practice">
       <article class="card">
-        <h3 class="card-title">GPT-6.3 Astra 的 21 个创意设计案例（附提示词）：覆盖交互原型、影像、三维空间与音视频反馈</h3>
-        <p class="card-summary">优设网从近期高赞社区作品中精选 21 个 GPT-6.3 Astra 实战案例并附上可复用提示词，拆分为「交互原型与玩法验证」「动画与影像制作」「三维资产、材质与空间」「音视频理解与反馈」四大类。其中热门浏览器驾驶原型案例展示如何保留同一路线与车速，快速切换日间与霓虹赛博夜景来对照急弯、入口与路面边界的可辨认程度，并结合 Three.js、WebGPU、Python 与 Blender 完成氛围验证。</p>
-        <p class="card-insight">把提示词聚焦在「固定结构、切换美术与可读性对照」上，能让 AI 真正进入前期方案探索与多风格比稿，而不是停留在一次性的视觉猎奇。</p>
-        <a class="card-link" href="https://www.uisdc.com/astra-design-cases" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">AI 时代怎么做 UI 设计？一次讲清 3 类工具与 6 大应用场景</h3>
+        <p class="card-summary">优设网系统梳理了当下 AI 参与 UI 设计的完整方法框架，指出学习 AI 设计不必死磕某一款具体软件，而应先分清三类核心工具的分工：以 Figma、Sketch、AE 以及 Lovart、Claude Design 为代表的专业设计软件；以 ChatGPT Images、Gemini、即梦为代表的云端文生图对话工具；以及接入本地系统与硬件能力的大模型 Harness 工具（如 WorkBuddy、Qoder、Codex、Antigravity、Cursor）。在此基础上，文章归纳出六大典型落地场景：直接生成参考位图、借助 MCP 生成可编辑设计源文件、复用既有设计系统完成 1–100 批量页面组装，以及通过 Vibe Coding 完成交互原型、直接设计与前端还原。</p>
+        <p class="card-insight">团队梳理 AI 设计工作流时，可按「0–1 风格探索靠人工定调，1–100 规范复用和交互原型交给 Harness + 设计系统」的边界拆解，避免一味追求全自动而丢失视觉控制力。</p>
+        <a class="card-link" href="https://www.uisdc.com/ai-design-workflows" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
       <article class="card">
-        <h3 class="card-title">AI 产品不是越流畅越好：从「确定性」到「概率性」，设计师如何做好「摩擦设计」</h3>
-        <p class="card-summary">优设网探讨了 Agent 时代交互设计的转向：传统软件是确定性的，点击删除或发送都有清晰可预期的结果，因此过去十年都在追求零阻力、少点击；但 AI 智能体本质上是概率性的，面对模糊的自然语言指令会自动猜测格式、对象与渠道。当 AI 直接替人执行不可逆动作时，过度顺滑反而会悄悄放大失误代价，设计师需要像大额转账核对页一样，在关键节点设计恰当的确认与停顿。</p>
-        <p class="card-insight">做 AI 产品交互时，可以把「摩擦」当成控制感开关：低风险草稿自动流转，高风险对外发送、删除或改写记录则显式展示预览与影响范围，把拍板权留给人。</p>
-        <a class="card-link" href="https://www.uisdc.com/ai-friction-design" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">谷歌官方盘点 70 条 AI 使用技巧：从 3000 单元格批量调研到年终项目复盘</h3>
+        <p class="card-summary">量子位编译拆解了谷歌年底发布的 70 条高实用度 AI 使用技巧清单（海外阅读量破 1200 万），其中多条思路不限于 Gemini，同样适用于其他支持联网与表格操作的 AI Agent。例如在 Google Sheets 中利用 Fill with Gemini 与 =AI 函数，可一次性批量补全 500 家企业的 3000 个调研字段并逐项附带网页信源，遇到冲突自动标黄；在年终总结场景下，把全年周报、会议纪要与项目文档统一放进 Notebook，即可按项目合并重复事项、提取前后数据变化并反推直属领导可能追问的盲点；此外，跨应用检索 Gmail 近半年自动续费账单等技巧也极具实操价值。</p>
+        <p class="card-insight">设计师做竞品调研矩阵或年终 UED 述职汇报时，可直接套用「信源链接 + 冲突标黄 + 领导视角反问」三步提示词，把原本耗费半天整理表格和周报的时间压到分钟级。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519825.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -310,14 +304,14 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-bigtech">
     <div class="section-header">
       <div class="section-title-cn">大厂 AI 场景</div>
-      <p class="section-desc">大厂的产品设计与 AI 落地</p>
+      <p class="section-desc">一线产品团队的真实界面设计与交互实验</p>
     </div>
     <div class="cards" data-section="bigtech">
       <article class="card">
-        <h3 class="card-title">淘宝设计把 AI 接入营销素材审稿：将品牌规范与媒介安全区拆解为可复用审核工作流</h3>
-        <p class="card-summary">优设网转载淘宝设计团队的实战复盘：面对营销大促期间海量线上线下投放素材的重复审稿压力，团队没有笼统让 AI 判断「好不好看」，而是先将设计师的隐性经验拆解为可执行任务——按品牌标志与字体、IP 形象、营销海报分类梳理关注点，覆盖标志轮廓与笔画、图文清晰度、活动信息准确性以及不同媒介尺寸的安全区规范，再串联识别、核对与评估工作流输出修改建议。</p>
-        <p class="card-insight">设计团队落 AI 提效时，最难也最值钱的一步不是选模型，而是把老设计师脑子里的品牌规范与走查清单结构化，沉淀成可反复调用的审核维度。</p>
-        <a class="card-link" href="https://www.uisdc.com/brand-ai-review" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">阿里云 AI 双 11 活动页组件拆解：控件太占空间，除了改小还能「反向放大」</h3>
+        <p class="card-summary">优设「细节猎人」天邪&amp;慧慧拆解了阿里云 AI 双 11 活动页的角色切换导航设计。常规思路遇到导航控件占空间时，往往想方设法压缩高度以腾出内容区；阿里云则采取了「反向优化」——切换不同业务角色时，选中项自动居中并放大，直接叠加人物形象与一句话提炼产品核心价值，下方对应的案例和数据卡片随之联动切换，让导航本身成为价值传达区。作者同时也客观指出其体验短板：上下区域联动不够直观，选中「设计师」等角色后，用户仍难一眼看懂下方推荐产品各自能解决什么问题，仍需点击进入详情页。</p>
+        <p class="card-insight">做 B 端多角色解决方案页或 AI 能力展示页时，可以把 Tab 导航升级为「角色价值卡片」，但务必在联动内容区的首屏直接露出「痛点→对应功能」的一句话映射，别让用户多跳一层。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693189.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -325,14 +319,14 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-cases">
     <div class="section-header">
       <div class="section-title-cn">案例灵感</div>
-      <p class="section-desc">值得拆解的视觉、动效与交互灵感</p>
+      <p class="section-desc">好玩的创意、产品微交互与跨界玩法</p>
     </div>
     <div class="cards" data-section="cases">
       <article class="card">
-        <h3 class="card-title">小红书昨日热帖：6 种液态玻璃（Liquid Glass）动效合集，附 AI 提示词</h3>
-        <p class="card-summary">小红书创作者「林逸AIGC」于 12 月 20 日分享了 6 种液态玻璃（Liquid Glass）动效实现效果，并附带对应的 AI 生成提示词。随着新一代系统级界面广泛采用半透明折射、高光流动与柔和景深质感，这类轻量动效案例在组件状态反馈、卡片切换与产品演示页中都很实用。</p>
-        <p class="card-insight">做高保真原型或提案演示时，可直接拿这类细分质感提示词作为起始模板，重点微调透明度对比与文字可读性，避免炫技盖过信息层级。</p>
-        <a class="card-link" href="https://www.xiaohongshu.com/explore/6b27ab97000000000e00319f" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">复刻 1999 年拨号上网界面的「千禧年模型」ChatY2K：用 27 年历史给 AI 出闭卷考</h3>
+        <p class="card-summary">极客公园报道了近期在 X 上收获超 157 万次浏览的开源项目 ChatY2K。该项目由伦敦 AI 初创公司 General Reasoning（创始人 Ross Taylor 为前 Meta AI 推理负责人）打造，团队仅用 2000 年前的语料从头训练出开源模型 Relic-Y2K-20B-Chat，并将检索库严格锁定在 2000 年前的旧网页存档，把过去 27 年的历史变成无法作弊的闭卷考（77 道未来是非题答对不到四成）。更出圈的是其网页端视觉与交互包装：完整复刻了网景 4.7、800×600 分辨率、56.6 kbps 底栏、访客计数器、留言簿、跳舞仓鼠与「距离 2000 年还有 8 小时」倒计时，让枯燥的模型评测变成了极具情绪价值的复古体验。</p>
+        <p class="card-insight">AI 产品的差异化不止于底层参数——把模型的能力边界或设定本身，转译成强主题化的复古 UI、状态栏彩蛋和叙事隐喻，能瞬间把技术 Demo 变成自带传播力的体验作品。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/375976" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -344,16 +338,16 @@ body,body.light,body:not(.light){
     </div>
     <div class="cards" data-section="agent">
       <article class="card">
-        <h3 class="card-title">谷歌发布 Gemini Helium：前端 WebDev 榜单狂涨 56 分，编程成本降 20%–30%</h3>
-        <p class="card-summary">量子位报道，谷歌推出新一代 Flash 模型 Gemini Helium（氦），主打高并发、低延迟与多 Agent 并行开发。在默认思考档位下，Helium 智能水平追平上一代满血版，输出 Token 减少超 40%，Coding 场景成本降低 20%–30%、单轮编程速度最高翻倍；在 Code Arena WebDev 前端榜单上暴涨 56 分并成为前十中最快模型。谷歌同时提出「大模型总包规划 + 多个 Helium 并行执行」的协作架构。</p>
-        <p class="card-insight">对常用 Vibe Coding 做前端原型和交互 Demo 的设计师来说，更快更便宜的前端模型意味着可以同时跑多版布局与动效方案对比，试错门槛进一步降低。</p>
-        <a class="card-link" href="https://www.qbitai.com/2026/12/517989.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">谷歌 Antigravity 开放云端一键部署：免绑信用卡即可免费发布最多 10 个线上应用</h3>
+        <p class="card-summary">IT之家消息，谷歌 Antigravity 负责人瓦伦·莫汉（Varun Mohan）宣布，所有 Antigravity 用户现已支持直接通过 Google Cloud 远程代理部署应用，彻底免去本地配置云工具的繁琐流程。根据官方文档，符合条件的谷歌 AI Pro 或 Ultra 个人账号无需绑定信用卡，即可免费部署最多 10 个线上应用——用户只需在对话中描述需求，系统会自动配置 Cloud Run、Firestore 与 Google 登录并生成可分享的 HTTPS 链接；若后续访问规模超出 Starter Tier 免费额度，还可原地升级而无需重新部署。</p>
+        <p class="card-insight">对习惯用 Vibe Coding 做高保真交互 Demo 的 UI/UX 设计师而言，「对话生成 → 直接拿 HTTPS 链接发给产品和业务方评审」打通了原型交付的最后一公里，不再卡在本地起服务或配服务器上。</p>
+        <a class="card-link" href="https://www.ithome.com/1/048/042.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
       <article class="card">
-        <h3 class="card-title">Grok Build 云端智能体新增 macOS 虚拟机与安卓模拟器，免签名直跑应用并出截图录屏</h3>
-        <p class="card-summary">IT之家·智能时代消息，Grok Build 云端智能体迎来两项移动开发升级：新增 Beta 版 macOS 独立虚拟机（预装 Xcode 与 iOS 模拟器，无需 Apple 账户或代码签名即可运行 iOS/macOS/iPadOS/watchOS 应用），并在 Linux 平台新增嵌套虚拟化以硬件加速运行安卓模拟器。智能体可自主完成构建、测试，并直接回传界面截图与录屏，且支持多平台智能体并行协作。</p>
-        <p class="card-insight">移动端的「改完代码→真机/模拟器看界面→录屏走查」闭环正在自动化，设计师做 UI 还原度验收时，不用本地配环境也能直接对着云端截图和录屏提修改意见。</p>
-        <a class="card-link" href="https://www.ithome.com/1/044/775.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">Deepseek Harness 0.4.0 首个 RC 版本发布：新增会话全文搜索、辅助模型配置与多目录工作区</h3>
+        <p class="card-summary">IT之家报道，深度求索在 GitHub 发布了 Deepseek Harness 0.4.0 首个候选版本（rc.1），重点补齐了高频重度使用下的效率与交互细节。新功能包括：侧边栏支持会话全文搜索（覆盖标题、正文、思考过程与工具调用记录，并接入模型搜索工具）；新增辅助模型配置，可针对标题生成、翻译、时间线和自动审查等不同子任务分别指定模型；工作区支持同时挂载多个本地目录。体验层面则着重优化了长会话加载、滚动与切换流畅度，以及停止生成后通过主按钮恢复排队消息的交互。</p>
+        <p class="card-insight">当设计师同时维护组件库、原型代码和设计文档多个目录时，多目录工作区 + 历史工具调用全文检索能显著减少重复喂上下文的成本，也值得借鉴其「长对话队列恢复」的防误触交互设计。</p>
+        <a class="card-link" href="https://www.ithome.com/1/047/995.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -361,14 +355,20 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-career">
     <div class="section-header">
       <div class="section-title-cn">职业与观点</div>
-      <p class="section-desc">设计师成长路径、转行思考与行业视角</p>
+      <p class="section-desc">行业反思、设计师角色转型与深度访谈</p>
     </div>
     <div class="cards" data-section="career">
       <article class="card">
-        <h3 class="card-title">专访摩根大通高级体验设计师刘逸纯：跨界转行 8 年，AI 时代体验设计师靠什么保持竞争力</h3>
-        <p class="card-summary">优设网专访目前在摩根大通银行负责借贷产品的资深体验设计师刘逸纯（曾获红点、缪斯、W3 奖并任 ADPList 导师）。她本科读会计、后转读工业与传达设计，从业 8 年后回头看，原本的跨学科背景反而在复杂金融产品中成为理解业务逻辑与数据敏感度的独特优势。专访围绕个人转行经历、海外大厂设计协作、作品方法以及 AI 时代设计师如何守住不可替代性展开。</p>
-        <p class="card-insight">当界面执行越来越容易被工具加速，对具体行业业务（金融、汽车、企业中台等）的深度理解与复杂问题拆解能力，反而成了体验设计师最稳的护城河。</p>
-        <a class="card-link" href="https://www.uisdc.com/liu-yichun-qa" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">AI 圈爆火的「大睡理论」：当模型迭代越来越快，设计师还有必要现在努力吗？</h3>
+        <p class="card-summary">优设网围绕近期 AI 圈热议的「大睡理论」展开反思——所谓大睡理论，是指模型能力进化太快，今天绞尽脑汁解决的难题，或许睡一觉等下一代模型发布就能一键迎刃而解，由此引发不少从业者对「当下投入是否还有意义」的虚无感。文章借用 1944 年经典科幻小说《飞向半人马星座》中先驱飞船耗费 500 年抵达目的地却发现人类早已靠超光速技术建成文明的寓言，探讨了在技术加速时代如何区分会被模型迅速吞噬的「纯技巧折旧」，与必须亲手经历实践才能沉淀下来的问题定义、审美判断和个人体感。</p>
+        <p class="card-insight">与其押注某一条很快过期的提示词技巧，不如把当下每个真实项目当成训练「审美决策与业务拆解」的练兵场——模型越强，知道自己要什么、能一眼看出哪里不对的设计师反而越稀缺。</p>
+        <a class="card-link" href="https://www.uisdc.com/big-sleep-theory" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">卡普空社长辻本春弘谈 AI 边界：角色设计、操作手感等创意环节应由人类完成</h3>
+        <p class="card-summary">IT之家援引共同社报道，日本游戏大厂卡普空（Capcom）社长辻本春弘在接受采访时重申了公司的 AI 应用红线：游戏中的角色设计、操作手感等核心创意性环节，应当由人类开发者来完成，且卡普空已明确方针，不会在最终产品中使用由 AI 生成的素材。他同时指出，生成式 AI 在卡普空内部被定位为提效辅助工具，主要用于信息收集、生成前期参考资料、错误检查及整理会议记录等常规流程，目的是把创作者从繁琐事务中解放出来，以提供超越玩家期待的体验。</p>
+        <p class="card-insight">在内部制定设计团队 AI 使用规范时，卡普空的「辅助调研/质检放开、核心创意与最终视觉产出由人把控」是一条清晰的参考基准，既拥抱提效，也守住品牌视觉一致性与版权安全。</p>
+        <a class="card-link" href="https://www.ithome.com/1/047/989.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -376,14 +376,26 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-basic">
     <div class="section-header">
       <div class="section-title-cn">设计基础干货</div>
-      <p class="section-desc">拿掉 AI 也依然成立的排版、字体与视觉基本功</p>
+      <p class="section-desc">拿掉 AI 依然成立的排版、配色、字体与交互基本功</p>
     </div>
     <div class="cards" data-section="basic">
       <article class="card">
-        <h3 class="card-title">中式设计免费商用新字库「馆阁楷」：以明代《四书白文》写本为底本，补全 2 万余字</h3>
-        <p class="card-summary">优设网推荐了一款免费商用中文字体「馆阁楷」。制作者以明代写本《四书白文》为底本，先从扫描页整理出 2,261 个原字，又完整补造了 18,731 个汉字，彻底解决古籍字迹做书封、展览题名或品牌包装时经常缺字的痛点。文章细致拆解了该字体的笔墨特征：横画长短微抬避免排成呆板「梯子」、捺画舒展、收笔轻挑，适合书封题签、文化展览与中式短标题排版。</p>
-        <p class="card-insight">做国风海报、茶饮包装或文化类专题页时，选对一套字库齐全、气韵端正又不死板的楷体，往往比堆叠复杂视觉装饰更能立住整体气质。</p>
-        <a class="card-link" href="https://www.uisdc.com/guange-kai-font" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">航旅纵横年度盘点拆解：同样的页面布局，如何让每一屏都有新鲜感？</h3>
+        <p class="card-summary">优设「细节猎人」龙爪槐守望者拆解了航旅纵横年度盘点的「四季主题」系列画面。四屏页面中，飞机始终稳居画面中轴线，俯视视角与信息排版结构保持高度一致；但周围的四季风景在图形语言、材质肌理、光影氛围和画面疏密上做了大幅变化。正是这种「锚点不变、环境剧变」的节奏对比，让用户在上下翻屏时产生飞机持续向前飞、四季风景从翼下掠过的空间穿越感，把抽象的时间流逝转译成了具象的飞行旅程。</p>
+        <p class="card-insight">做长图专题、系列营销海报或年度报告时，不必每屏推翻版式重来——核心视觉锚点和栅格越稳定，配色、材质和场景叙事就越敢放开变化，既保住系列感又制造翻屏期待。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693258.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">为什么发到微信的链接总石沉大海？即刻网页版「复制分享图」的减负巧思</h3>
+        <p class="card-summary">优设「细节猎人」龙爪槐守望者观察到即刻网页版的一项实用分享细节：朋友一次发来五条纯链接，接收者必须逐个点开才能判断值不值得看；而换成五张带摘要的截图，在聊天窗口里扫一眼就能完成筛选。即刻网页版提供了一键「复制分享图」按钮，用户复制后可直接粘贴进微信发送——对分享者而言同样只是一次复制粘贴，操作成本几乎没增加，却替接收者大幅降低了跨端跳转和信息筛选的门槛。文章由此提炼出一条分享功能设计原则：尽量分享内容本身，而不只是分享通往内容的入口。</p>
+        <p class="card-insight">设计内容型或工具型产品的「分享」按钮时，除了「复制链接」，建议在桌面端与移动端同步提供「一键复制内容卡片图」，能显著提升在微信/企微/飞书群里的实际阅读转化。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693255.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">袖珍像素体：自带复古游戏机氛围的免费商用中文字体</h3>
+        <p class="card-summary">优设网「字体猎人」推荐了一款个人与企业均可免费商用的像素风格中文字体「袖珍像素体」（文件体积仅 436.3 KB）。其字形横竖如同整齐的小方砖，斜向笔画转折为阶梯状像素边缘，且汉字、数字与英文字母保持统一的方块比例，混排「第 03 关」「PLAYER 1」等短语时极具老式掌机屏幕的原生感。需要注意的是，笔画较多的复杂汉字在极小字号下容易挤成一团，更适合作为短标题、复古游戏界面、贴纸徽章或潮流海报的主视觉点缀（分享时需附带原版权许可，禁止单独出售字体文件）。</p>
+        <p class="card-insight">做复古科技感运营页、像素风活动 Banner 或硬件/游戏联名视觉时，直接选用中英数比例统一的免费商用像素体，比临时拼凑不同英文字体和手绘像素字省心且统一得多。</p>
+        <a class="card-link" href="https://www.uisdc.com/xiuzhen-xiangsu-ti" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -391,32 +403,22 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-tools">
     <div class="section-header">
       <div class="section-title-cn">AI 工具与产品</div>
-      <p class="section-desc">值得设计师关注的图像、视频与 3D 新工具</p>
+      <p class="section-desc">新发布的设计工具、模型更新与效率神器</p>
     </div>
     <div class="cards" data-section="tools">
       <article class="card">
-        <h3 class="card-title">3D 生成迈向「Agent-Ready」：影眸 Hyper3D 谈大模型编排与专业 3D 资产如何配合</h3>
-        <p class="card-summary">极客公园专访影眸 Hyper3D（Rodin Gen-1 与 SIGGRAPH 最佳论文 CAST 背后团队）创始人吴迪。他指出，3D 生成的价值不止在于单次出图好看，更在于资产能否达到「Production-Ready」——支持局部修改、拆件、绑定、减面并真正接入工业管线。而随着通用大模型开始编排游戏与交互场景，3D 生成正迈向「Agent-Ready」，由通用模型负责编排、专业 3D 模型按标准交付精细资产。</p>
-        <p class="card-insight">三维与视觉设计师评估 3D AI 工具时，别只看渲染预览图，重点看网格拓扑、拆件可编辑性与能否直接导入 Blender/C4D 做二次调整。</p>
-        <a class="card-link" href="https://www.geekpark.net/news/375636" target="_blank" rel="noopener noreferrer">查看原文</a>
-      </article>
-      <article class="card">
-        <h3 class="card-title">可灵 Kling 4.5 Preview 交出 AI 视频年终答卷：单次 45 秒、16000 tokens 提示词，带火分镜工作流</h3>
-        <p class="card-summary">极客公园复盘年底 AI 视频竞争从「单帧奇观」转向「导演思维」与连续叙事。可灵上线的 Kling 4.5 Preview 将单次生成时长拉升至 45 秒，并将提示词容量扩充至 16000 tokens，在动画表现与镜头调度上获国内外创作者好评。社区里迅速流行起「GPT-6.3 Astra 写分镜脚本 + Kling 4.5 Preview 生成打戏与连续短片」的组合工作流。</p>
-        <p class="card-insight">长时长与超长提示词容量意味着 AI 视频开始吃得下完整分镜脚本，品牌片和动画预览可以把精力前移到镜头节奏、景别切换与注意力编排上。</p>
-        <a class="card-link" href="https://www.geekpark.net/news/375623" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">豆包输入法超进化语音 Coding：免跳转、中英混打与工位「气声」识别</h3>
+        <p class="card-summary">量子位深度实测了最新版本的豆包输入法，认为其已经开始在 AI 对话与 Vibe Coding 场景下对传统键盘输入形成降维打击。针对设计师与开发者口述提示词时频繁夹杂 Skill、Token、Harness 等英文术语的痛点，新版支持免切换键盘的中英混打与语音混说；在产品机制上引入了「人机共驾」——用户手动修正人名或专业词汇后会自动沉淀进个人词库，下次直接一次识别成功；更解决了开放办公区不敢开口的心理障碍，从模型侧支持极低音量的「气声识别」并升级了无网离线语音同步。</p>
+        <p class="card-insight">在工位用 Claude、Codex 或 Figma AI 反复迭代长段设计需求时，「气声语音 + 自动学习设计术语词库」能极大降低描述复杂视觉与交互约束的打字阻力。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519374.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
-
 </main>
 
 <footer class="footer">
-  <p class="footer-text">
-    共 10 条精选资讯 · 数据源：优设网 + 量子位 + 极客公园 + IT之家智能时代 + 小红书（站酷已核查，72h 无新增）<br>
-    报告窗口：12.18–12.21 · 生成于 2026.12.21</p>
+  <p class="footer-text">设计师 AIGC 日报 · 2026.12.28 · 共 12 条 · 信源：优设网、量子位、IT之家智能时代、极客公园（站酷 72h 无新增；小红书 best-effort 检索到 1 条未展开正文故未收录）</p>
 </footer>
-
 <script>
 function getReportDate() {
   var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
