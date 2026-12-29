@@ -413,7 +413,7 @@ body,body.light,body:not(.light){
       <article class="card">
         <h3 class="card-title">千次请求仅 5 元：DeepSeek Search API 开放图片搜索，支持局部框选搜图</h3>
         <p class="card-summary">量子位报道，DeepSeek 更新自研搜索引擎驱动的 Search API，正式支持以文搜图、以图搜图以及「指定局部坐标框选搜图 + 附加文字指令」（如框选画面局部并搜「同风格海报」）。定价与纯文本搜索一致，每千次成功请求仅 5 元，单次最多返回 50 条结果，无结果不计费，直接补齐 Computer Use Agent 看屏搜图的关键一环。</p>
-        <p class="card-insight">局部框选 + 风格指价视觉检索 API，非常适合接入内部设计灵感库或自动化竞品/素材采集 Agent，省去「先让 AI 把图转文字再搜索」的信息损耗。</p>
+        <p class="card-insight">局部框选 + 风格指令的低价视觉检索 API，非常适合接入内部设计灵感库或自动化竞品/素材采集 Agent，省去「先让 AI 把图转文字再搜索」的信息损耗。</p>
         <a class="card-link" href="https://www.qbitai.com/2026/12/519626.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
@@ -468,7 +468,7 @@ if (container) {
     pill.textContent = day.label;
     if (day.isReport) pill.classList.add('active');
     if (day.isFuture) pill.classList.add('future');
-    // 今日入口走 index.html（会跳到上海时当天日报）；其它日期走日期文件
+    // 今日入口走 index.html（会跳到上海时区当天日报）；其它日期走日期文件
     pill.href = day.isCalendarToday ? 'index.html' : day.href;
     container.appendChild(pill);
   });
