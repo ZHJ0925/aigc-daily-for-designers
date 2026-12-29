@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026.12.22 AIGC 设计日报</title>
+<title>2026.12.29 的 AIGC 设计日报</title>
 <style>
 /* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -234,26 +234,23 @@ body,body.light,body:not(.light){
 </style>
 </head>
 <body class="light">
-
-<div class="hero">
+<header class="hero">
   <div class="hero-inner">
-    <div class="hero-badge"><span class="dot"></span><span>AI · DESIGN · 设计草图本</span></div>
-    <h1 class="hero-title">2026.12.22 的 AIGC <span style="white-space:nowrap">设计日报</span></h1>
-    <p class="hero-lead">周二刊 10 张卡片：卡兹克公开 GPT-6.3 Astra 复原圆明园的完整工作流、用一张图让 AI 搓出 Three.js 3D 世界、LibTV「代码成片」Coding Video 实测，Claude 桌面小组件与 Gemini 沉浸式画廊两个大厂交互细节、Seedance 2.6 人物情绪对比，以及手机版 Antigravity、刘逸纯「不怎么用 Figma 了」、免费商用「迫真打字油印体」和 Claude 5.6 的 3D Builds。</p>
-    <div class="hero-meta">
-      <span>BEIJING · 12.22</span>
-      <span>优设网 · 量子位 · 极客公园 · IT之家</span>
-    </div>
+    <div class="hero-badge">AI · DESIGN · 设计草图本</div>
+    <h1 class="hero-title">设计师 AIGC 日报</h1>
+    <p class="hero-lead">2026 年 12 月 29 日（周二）· 收录优设网、量子位、IT之家智能时代、极客公园 12 条设计向精选：从 OpenAI ChatGPT 智能 UI 组件库、Codex Cloud iPhone 实时预览与腾讯 WorkBuddy 随身小程序，到像素动画开源 Skill、101 款 AI 硬件复盘与「翰墨」拟物仪式感拆解。</p>
+    <div class="hero-meta">2026.12.29 · 共 12 条 · 7 大板块</div>
     <div class="hero-actions">
-      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报</a>
+      <a class="hero-btn" href="#sec-practice">开始阅读 ↓</a>
+      <button class="hero-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
     </div>
   </div>
-</div>
+</header>
 
 <section class="editorial">
   <div class="editorial-inner">
-    <span class="editorial-badge">主编按语</span>
-    <p class="editorial-text"><strong>周二刊的关键词是「用代码造世界」：GPT-6.3 Astra 之后，3D 场景、网页世界与商业广告都开始由 Agent 写代码来完成，设计师要补的是流程管理与审美判断。</strong>优设网连发两篇实战：数字生命卡兹克公开圆明园复原的完整工作流，重点不在炫技，而在实例化、工程模块化和「先糙后精」的分级渲染，这些恰恰是大型 3D 项目能否落地的关键；另一篇拆解 pixiv 首席产品官 norio 的四段式 Three.js 提示词，用一张照片在浏览器里还原镰仓海边道口。量子位则实测了 LibTV 新上线的「代码成片」，不懂编程也能在网页端用代码拍出 50 秒商业广告。<br><strong>大厂交互细节提醒我们：AI 不会取代界面，而是改变界面从哪里来。</strong>Claude 把对话中一次性生成的小工具变成可常驻桌面的小组件，指向「自然语言创建、图形界面使用」的分工；Gemini 把首页做成 Nano Banana 3 的沉浸式画廊，让新功能推广和上手教学合为一体。极客公园用经典电影的人物情绪戏对比 Seedance 2.6，提出视频模型的核心价值可能回到对「人」的表达。<br>Agent 侧，谷歌 Antigravity 登陆手机，可远程查看应用与浏览器预览；职业板块是刘逸纯的另一篇专访，她坦言现在「不怎么用 Figma 了」，并建议设计师把位置往判断与责任上移；设计基础干货带来把打字机缺字手写补字做进字库的「迫真打字油印体」；工具侧是 Claude Sonnet 5.6 / Opus 5.6 新增的「3D Builds」，一段话即可生成可导出到 CAD 的 3D 模型。<br>（信源说明：五家必抓信源均已核查——站酷 AI 发现页正常打开，但最新一篇仍是 12 月 17 日的 PixVerse V7（上期已收），72 小时内无新增；优设情报今日条目均无独立文章链接、只指向 /news 聚合页，按规则未作卡片，改从优设「细节猎人」收录 2 条有真实链接的条目；极客公园首页返回 403，改用栏目页与文章页抓取；IT之家智能时代直连异常，改用无头浏览器打开成功。小红书搜索页提示「登录后查看搜索结果」，笔记页也无法访问，网页搜索只找到 8–9 月的旧笔记，因此本期未收录小红书内容。）</p>
+    <div class="editorial-badge">今日主编手记</div>
+    <p class="editorial-text">周二这期日报，核心指向一个正在成型的变化：<strong>「界面正在从预先画死的页面，变成按需组装的组件与随身协作流」</strong>。OpenAI 为 ChatGPT 推出的智能 UI 不再让模型硬写笨重 HTML，而是配齐默认样式完备的原子组件库现场拼装；MiniMax Bunny 与腾讯 WorkBuddy 小程序则把多任务和跨端 IDE 的交互重心收束到「主线决策 + 轻量审批」，Codex Cloud 甚至把 iOS 实时预览搬进了 iPhone 聊天框。与此同时，Claude Code 之父提醒大家「基模越强越要删薄 Harness」，优设也在追问 2027 年设计师「75 分到 95 分」的商业护城河——回到书法 App「翰墨」从蘸墨到洗笔的拟物细节，越是效率拉满的时代，越能看出谁真正懂人的体验与情绪价值。</p>
   </div>
 </section>
 
@@ -261,28 +258,29 @@ body,body.light,body:not(.light){
   <div class="date-switcher-inner" id="dateSwitcher"></div>
 </nav>
 
-<nav class="toc">
+<nav class="toc" aria-label="板块导航">
   <div class="toc-inner">
-    <span class="toc-label">目录</span>
-    <a class="toc-link" href="#sec-practice">AI 实战与教程</a>
-    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景</a>
-    <a class="toc-link" href="#sec-cases">案例灵感</a>
-    <a class="toc-link" href="#sec-agent">Agent 与编程实战</a>
-    <a class="toc-link" href="#sec-career">职业与观点</a>
-    <a class="toc-link" href="#sec-basic">设计基础干货</a>
-    <a class="toc-link" href="#sec-tools">AI 工具与产品</a>
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深色 / 浅色">
+    <a class="toc-link" href="#sec-practice">AI 实战与教程 (2)</a>
+    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景 (2)</a>
+    <a class="toc-link" href="#sec-cases">案例灵感 (2)</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战 (3)</a>
+    <a class="toc-link" href="#sec-career">职业与观点 (1)</a>
+    <a class="toc-link" href="#sec-basic">设计基础干货 (1)</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品 (1)</a>
+    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换深色模式">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
     </button>
   </div>
 </nav>
+
 <div class="filter-bar">
   <div class="filter-inner">
     <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
     <span class="filter-count" id="filterCount"></span>
   </div>
 </div>
+
 <main class="main">
   <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
 
@@ -293,22 +291,16 @@ body,body.light,body:not(.light){
     </div>
     <div class="cards" data-section="practice">
       <article class="card">
-        <h3 class="card-title">不懂建模也能做大片：数字生命卡兹克公开 GPT-6.3 Astra 复原圆明园的完整工作流</h3>
-        <p class="card-summary">优设网刊发数字生命卡兹克的复盘：他用 Codex 里的 GPT-6.3 Astra 编写 Python 代码操控 Blender，完成圆明园复原影片。文章从前期准备、持续模式下的自主迭代闭环（让多个子 Agent 分别从历史考据、建筑结构、材质光影、运镜角度交叉审查），讲到大型场景的性能优化：树木改用实例化后，采样阶段内存从 33GB 降到 2GB；工程模块化后，避免了《清明上河图》项目中近 35% 的重复资产。最终渲染采用「先糙后精」：先用 Workbench 出低成本预览确认运镜与节奏，再用 EEVEE 或低采样 Cycles 试渲染，满意后交给渲染农场并行出片。</p>
-        <p class="card-insight">用 Agent 做 3D 或动画时，先把「预览—审查—精修」的分级流程和资产复用规则写进提示词，比一味追求一次出片更能省下算力与返工时间。</p>
-        <a class="card-link" href="https://www.uisdc.com/astra-yuanmingyuan-workflow" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">像素动画总走样？开源 Skill NB3 Pixel Character Craft 一键输出角色透明序列帧</h3>
+        <p class="card-summary">优设网介绍了面向游戏与像素风设计的开源 Skill「NB3 Pixel Character Craft」。针对直接用提示词逐帧生成容易头身变样、步频漂移的痛点，该工具内置灰白动作模板，调用 Nano Banana 3 依模板绘制待机、行走、跑步、跳跃帧，再自动完成切分、抠除背景与逐帧对齐，拼出可直接导入游戏的透明序列图。支持 Codex、Claude Code、Cursor，并可通过 Gemini 网页版手动接力。</p>
+        <p class="card-insight">把「固定骨骼/姿态参考模板 + 本地脚本后处理切帧」封装成 Skill，比纯靠提示词死磕一致性稳定得多，思路同样适合运营 IP 表情包与微动效批量生产。</p>
+        <a class="card-link" href="https://www.uisdc.com/nb3-pixel-character-craft" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
       <article class="card">
-        <h3 class="card-title">我用 1 张图让 AI 搓出 3D 世界：拆解 pixiv 首席产品官 norio 的四段式 Three.js 提示词</h3>
-        <p class="card-summary">优设 AI星踪岛介绍，pixiv 首席产品官 norio 仅凭一张参考照片和 GPT-6.3 Astra，用 38 分钟在浏览器里还原了《灌篮高手》片头的镰仓海边道口。文章拆解他公开的提示词：按「场景与材质、光照与大气、相机与体验、开发流程与质量检查」四块组织，并特意要求避免画面过于干净，写出铁锈、开裂沥青、剥落路标等使用痕迹。作者把场景换成武汉长江轮渡甲板做了实测，提醒这套方法很挑模型、前两轮容易翻车，需要把真实构造与参考图写细并反复修改，算力消耗也很快。</p>
-        <p class="card-insight">做可交互的 3D 展示页或网页提案时，可以借用这套四段式提示词骨架，把「做旧与磨损」这类真实细节写进去，比堆「超高清、电影级」更容易摆脱玩具感。</p>
-        <a class="card-link" href="https://www.uisdc.com/instant-3d-world" target="_blank" rel="noopener noreferrer">查看原文</a>
-      </article>
-      <article class="card">
-        <h3 class="card-title">AI 圈爆火的 Coding Video：LibTV 上线「代码成片」Beta，不懂编程也能用代码拍商业广告</h3>
-        <p class="card-summary">量子位实测 LibTV 新上线的「代码成片（Beta）」：由大语言模型自主联网搜集素材、构思脚本、编写代码并调用 Blender 等工具完成三维建模，再到音画同步与高清渲染，全程网页端完成。作者用一张产品首页图生成了 50 秒 AI 设计网站商业广告，耗时约 7 分 18 秒、消耗 215 积分；又做了一支透明入耳式耳机 3C 广告，包含零件爆炸拆解与重组、透明材质折射等效果，并公开了参数与完整分镜提示词。计费按任务复杂度动态计算，常规 30 秒视频约 100–300 积分。</p>
-        <p class="card-insight">产品广告、发布会片头这类需要精确三维控制的动态视觉，可以试试「代码成片」路线；先用它公开的分镜式提示词做一版，再按品牌色与材质替换。</p>
-        <a class="card-link" href="https://www.qbitai.com/2026/12/518369.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">被做了这么多年的年度报告，小红书「年度诗篇」如何用 AI 打破千人一面？</h3>
+        <p class="card-summary">优设猎人拆解了小红书今年的「年度诗篇」交互设计：AI 助手点点会依据用户的搜索、收藏与笔记轨迹生成一首专属诗歌，并直接谱曲演唱，还支持一键切换说唱、摇滚、民谣等曲风重新演绎。过去年度报告往往视觉花哨但底层仍是同一套填空模板，而生成式 AI 让内容本体也能因人而异，实现「几亿用户各自拥有一份独一无二的年度作品」。</p>
+        <p class="card-insight">做年底盘点或营销 H5 时，与其把预算全卷在模板动效上，不如把用户真实行为数据喂给生成式 AI 做内容层个性化，再配合曲风/风格切换控件制造二次分享欲。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693341.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -316,14 +308,20 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-bigtech">
     <div class="section-header">
       <div class="section-title-cn">大厂 AI 场景</div>
-      <p class="section-desc">大厂的产品设计与 AI 落地</p>
+      <p class="section-desc">一线科技公司的前沿产品界面与交互架构</p>
     </div>
     <div class="cards" data-section="bigtech">
       <article class="card">
-        <h3 class="card-title">AI 时代 GUI 会不会消亡？Claude 在手机桌面生成个性化小组件，给出「自然语言创建、图形界面使用」的答案</h3>
-        <p class="card-summary">优设细节猎人拆解 Claude 的新细节：AI 在对话里生成的带界面小工具，用完容易吃灰，下次想再用还得翻聊天记录或重写提示词。Claude 现在可以直接在手机桌面生成属于用户的个性化小组件，把一次性生成的界面变成可长期使用的工具。文章认为，提示词虽然方便，但每次都要组织语言；GUI 的优势是直观、稳定，适合高频操作，因此未来 AI 与 GUI 很可能长期共存：用自然语言创造和修改工具，用图形界面快速使用工具。</p>
-        <p class="card-insight">设计 AI 产品时，可以把「生成结果能否沉淀为可复用的固定入口」当作一个检查项，高频任务仍需要稳定、可一眼识别的图形界面。</p>
-        <a class="card-link" href="https://www.uisdc.com/hunter/0221692789.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">从预制卡片到实时生成：拆解 OpenAI ChatGPT 的「智能 UI」设计方案</h3>
+        <p class="card-summary">优设网深度拆解了 OpenAI 最新发布的 ChatGPT 智能 UI 方案。面对「预制卡片精致但覆盖不完无穷问法、模型直出 HTML 灵活但笨重且移动端 WebView 易卡顿」的两难，OpenAI 给模型配了一套基础颗粒度的自研组件库——正文仍用 Markdown、结构用 JSX 标签、交互用 JS，并内置完整默认间距、字号与色值，让模型按问题现场拼出对比卡、交互控件与图表。</p>
+        <p class="card-insight">AI 时代设计系统的重心正前移：不再是画死某一张场景卡，而是定义「默认零参数就好看、任意组合都协调」的原子组件，并把「何时出图、何时给控件」的体验判断写进规范。</p>
+        <a class="card-link" href="https://www.uisdc.com/openai-intelligent-ui" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">MiniMax 公开 AI 管家 Bunny 底层架构：一个主对话窗口统筹 20 项并行任务</h3>
+        <p class="card-summary">量子位梳理了 MiniMax Code 工程师公开的 AI 工作管家 Bunny 架构长文：用户不必在十几个独立会话间来回切换、重捋上下文，而是通过一条可持续数月的主对话下达需求、在关键节点拍板并验收经 Bunny 初审汇总的成果，后台最多同时推进 20 项独立任务。在 3–5 项并行的模拟评测中，该机制将人的注意力开销降低了 20%–68%。</p>
+        <p class="card-insight">多 Agent 产品的交互瓶颈往往不在算力而在用户的「上下文切换税」：用单一主时间线 + 异步子任务汇总与关键节点审批，比平铺满屏对话窗口更符合人类认知负荷。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -331,20 +329,20 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-cases">
     <div class="section-header">
       <div class="section-title-cn">案例灵感</div>
-      <p class="section-desc">值得拆解的视觉、动效与交互灵感</p>
+      <p class="section-desc">值得参考的产品形态、硬件交互与年度趋势</p>
     </div>
     <div class="cards" data-section="cases">
       <article class="card">
-        <h3 class="card-title">品牌视觉怎么结合业务？拆解 Gemini 首页的 Nano Banana 3 沉浸式画廊设计</h3>
-        <p class="card-summary">优设细节猎人观察到，一般产品上线新功能多用弹窗、Banner、气泡引导或按钮打标，而 Gemini 这次直接把整个首页变成了 Nano Banana 3 的宣传海报：创意作品和小元素散落在输入框四周，完全不挡打字。点击「探索」可切进沉浸式画廊，背景色会跟随当前选中的作品实时变化，挑中喜欢的图就能直接套用现成提示词。文章认为，这套设计把新功能推广、品牌视觉、灵感发现和用户教学融合进了同一个交互体验。</p>
-        <p class="card-insight">推广 AI 新功能时，与其叠加打扰式弹窗，不如把示例作品直接铺进主界面，让用户「看到喜欢的—一键套用」，缩短从种草到上手的路径。</p>
-        <a class="card-link" href="https://www.uisdc.com/hunter/0221692710.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">告别「参数狂欢」：拆解年度 101 款 AI 硬件背后的产品形态与体验分水岭</h3>
+        <p class="card-summary">极客公园基于京东 Aidol 创造营与京东金榜联合发布的「Aidol 101 年度 AI 趋势好物金榜」（覆盖六条赛道 101 款新品，结合真实消费与口碑数据），指出 AI 硬件讨论已从「模型有多强」转向「到底能不能完成具体工作」。公开调研显示 AI 功能在手机 11 项换机动因中仅占 8% 排末位，说明堆砌模型卖点无法直接转化为购买决策，产品形态与场景闭环才是关键。</p>
+        <p class="card-insight">做 AI 软硬件体验设计时切忌把「接入大模型」当成功能卖点本身，而要回到真实高频场景，衡量它是否缩短了用户完成具体任务的路径。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/376025" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
       <article class="card">
-        <h3 class="card-title">Seedance 2.6 上线 LibTV：用经典电影的人物情绪戏做提示词，看 AI 视频能否更真实地表达「人」</h3>
-        <p class="card-summary">极客公园在 LibTV 首发 Seedance 2.6 后做了一组对比测试：作者从《甜蜜蜜》《当幸福来敲门》等经典电影中挑出人物情绪戏，拆成提示词，分别交给 Seedance 2.6、上一代 Seedance 2.5 和 HappyWan。比如一位刚失去丈夫的女性在修理铺发现对方生前常戴的滑稽眼镜，「先笑后哭」的情绪转折；以及一位独自抚养女儿的中年男人终于拿到正式合同，在主管面前强忍百感交集。文章认为 Seedance 2.6 在动作停顿、眼神变化等细节上更接近真实影视表演，并提出当精美画面已在通用模型能力范围内时，视频模型的核心价值可能回到对「人」的表达。</p>
-        <p class="card-insight">做品牌故事片或情绪向短片时，可以把复杂的矛盾情绪拆成具体的动作与停顿写进提示词，并用同一组分镜横向比较不同视频模型的表演质感。</p>
-        <a class="card-link" href="https://www.geekpark.net/news/375708" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">魅族 AI 小方块开启预约：4 英寸四边等宽小方屏，探索「手机之外的第二随身设备」</h3>
+        <p class="card-summary">IT之家报道，魅族 AI 小方块已开启预约并将于 1 月 6 日发布。该机定位为「手机之外的第二随身设备」，正面采用 4 英寸四边等宽小方屏，背面为 Unibody 一体式设计，定位非传统手机而是端侧 AI 协同设备，搭载原生 AI 的 Flyme AIOS 并融合腾讯 WorkBuddy 云端 AI 工作台能力，主打轻量化 AI 协同办公交互。</p>
+        <p class="card-insight">四边等宽 4 英寸方屏打破了传统长屏信息流布局，对卡片密度、单手触控热区与语音+微屏多模态反馈提出了全新排版命题，值得关注后续发布会的 UI 方案。</p>
+        <a class="card-link" href="https://www.ithome.com/1/048/462.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -352,14 +350,26 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-agent">
     <div class="section-header">
       <div class="section-title-cn">Agent 与编程实战</div>
-      <p class="section-desc">AI 编程、前端原型与多智能体工作流</p>
+      <p class="section-desc">Vibe Coding、移动协作与 Agent 架构实践</p>
     </div>
     <div class="cards" data-section="agent">
       <article class="card">
-        <h3 class="card-title">谷歌上线手机版 Antigravity：在手机上管理 AI 编程智能体，实时查看应用与浏览器预览</h3>
-        <p class="card-summary">IT之家·智能时代消息，谷歌宣布 AI 编程智能体工具 Antigravity 已作为原生移动应用登陆 Android 和 iOS。移动端在同一界面整合本地与云端项目；远程智能体模式下任务在谷歌托管的隔离环境中运行，合上电脑也会持续推进，并可在应用内实时查看应用和浏览器预览。远程控制模式下，手机可与桌面端配对，长任务仍由工作站执行。智能体受阻或完成任务时会推送通知，用户可在手机上回复澄清问题、批准关键操作；还支持查看带语法高亮的逐行代码差异，在计划与文档中添加行内评论。</p>
-        <p class="card-insight">用 Vibe Coding 做前端原型时，可以在手机上跟进 Agent 进度并直接看页面预览，设计师验收交互 Demo 不必一直守在电脑前。</p>
-        <a class="card-link" href="https://www.ithome.com/1/045/434.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览：免配置 Xcode，手机上边聊边做 App</h3>
+        <p class="card-summary">IT之家 12 月 29 日消息，OpenAI 开发者团队宣布 Codex Cloud 新增 iPhone 与 iPad 应用实时预览功能，已向 ChatGPT Plus、Pro 与 Business 用户开放。运行环境由 OpenAI 云端托管，无需 Mac 或本地配置 Xcode，用户直接在手机聊天界面旁即可实时预览并上手试玩自然语言生成的 iOS 应用，改完即测。</p>
+        <p class="card-insight">通勤或评审现场用手机直接改一版可点可滑的原生 iOS 交互 Demo 成为现实，设计师做 0–1 移动端概念验证的门槛再次被压低。</p>
+        <a class="card-link" href="https://www.ithome.com/1/048/818.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">打开微信就能连上自己电脑：腾讯 WorkBuddy Code 小程序上线</h3>
+        <p class="card-summary">IT之家报道，腾讯 WorkBuddy Code（原 CodeBuddy）上线微信小程序，扫码绑定一次即可在微信内连接桌面端电脑，把手机变成桌面 IDE 的「随身控制台」。官方明确表示设计思路不是把桌面 IDE 缩小塞进手机，而是克制取舍：手机端只做发起任务、补充上下文、权限确认、Plan 评审与变更审阅，复杂执行留在桌面端。</p>
+        <p class="card-insight">跨端协同的教科书级减法示范——移动端不要照搬桌面全功能，而是精准接管「离开工位时最卡流程的审批与追问」环节。</p>
+        <a class="card-link" href="https://www.ithome.com/1/048/475.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">Claude Code 之父 Boris Cherny 访谈：基模越强，好框架越要狂删 Harness</h3>
+        <p class="card-summary">量子位梳理了 Claude Code 之父 Boris Cherny 与平台工程负责人 Katelyn Lesse 在 Lex Fridman 访谈中的核心观点：随着基座模型能力提升，外围 Harness 会越做越薄，今天精心编写的大量工具胶水、提示词套壳与复杂多 Agent 编排终将被模型吞噬；他甚至坦言「亲手让 Claude Code 下架」会是件很棒的事，并指出多数场景下简单纯文本检索反而胜过重型 RAG。</p>
+        <p class="card-insight">搭建团队 AI 设计工作流或 Skill 时，尽量把约束沉淀成清晰可读的规范文档（如设计系统 Token 与验收标准），少写脆弱的硬编码流程脚本，才能随模型升级持续吃红利。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519770.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -367,14 +377,14 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-career">
     <div class="section-header">
       <div class="section-title-cn">职业与观点</div>
-      <p class="section-desc">设计师成长路径、转行思考与行业视角</p>
+      <p class="section-desc">行业思考与设计师能力边界讨论</p>
     </div>
     <div class="cards" data-section="career">
       <article class="card">
-        <h3 class="card-title">优设专访刘逸纯：从业 8 年，我现在不怎么用 Figma 了——当「生成」变廉价，设计师该把位置往判断与责任上移</h3>
-        <p class="card-summary">优设网刊发对摩根大通高级体验设计师刘逸纯的另一篇专访。她和身边同行的工作流正在变化：面对新业务构想，不再先画静态线框图，而是借助 Claude、Cursor 和 Copilot 直接写出低保真代码原型，拉真实用户测试，反馈后再迭代成高保真原型，小项目甚至由她自己提交合并请求。她认为真实代码能跑出加载延迟、报错、空状态等边界情况，测试结论比静态图可靠。谈及初级与资深的分水岭，她指出关键在判断力：先回答「做什么、为什么做、做到什么程度算成功」，并强调写作、业务与数据理解、用户研究三项基本功。</p>
-        <p class="card-insight">作品集里与其堆五个只有效果图的项目，不如讲透一个项目的商业思考与取舍过程；能把可运行原型带进评审，本身就是 AI 时代的新表达方式。</p>
-        <a class="card-link" href="https://www.uisdc.com/liu-yichun-story" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">设计需求越来越多，设计岗位却越来越少？聊聊 2027 年的设计师出路</h3>
+        <p class="card-summary">优设网围绕「整个公司都在做设计，唯独设计部人越来越少」的反常识现象展开分析：AI 把官网、海报、活动物料的生产成本打下来后，需求并未消失，但老板多了一个选项——专业设计师做到 95 分，普通员工用 AI 做到 75 分。在企业视角里，是否愿意为这 20 分差距养一个全职岗位，取决于这 20 分能否直接转化为商业结果。</p>
+        <p class="card-insight">单纯靠「把图画精细」已很难守住岗位议价权；设计师需要更早介入业务目标定义、体验策略与系统级规范建设，把「75 分到 95 分」的价值翻译成可衡量的转化与留存指标。</p>
+        <a class="card-link" href="https://www.uisdc.com/designer-business-value" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -382,14 +392,14 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-basic">
     <div class="section-header">
       <div class="section-title-cn">设计基础干货</div>
-      <p class="section-desc">拿掉 AI 也依然成立的排版、字体与视觉基本功</p>
+      <p class="section-desc">拿掉 AI 依然成立的交互与体验基本功</p>
     </div>
     <div class="cards" data-section="basic">
       <article class="card">
-        <h3 class="card-title">迫真打字油印体：把老式中文打字机「缺字手写补上」的小插曲做进字库，机械感与手写感并存</h3>
-        <p class="card-summary">优设字体猎人推荐免费商用字体「迫真打字油印体」。过去中文打字机常用字盘装字有限，遇到生僻字时，打字员会先空出一格，整页打完后再手写补上。字体设计师特里王把「朝华打字机」和「油茶馓子体」合在一起，让常用字保留机械打字的印迹，部分不常用字露出手写笔触。字形上横画细、竖画略重，转折起伏不平，像纸面吃墨不均；西文小写字母边缘略有起伏，数字下留有打字机底脚。作者允许免费商用、嵌入与制作衍生字体，但提醒部分字形与现行规范写法有出入，不宜用于教育等对用字有严格要求的场合。</p>
-        <p class="card-insight">做复古刊物、城市记忆主题海报或明信片风格物料时，这类带有「机器+手写」反差的字体能自带叙事感，但正式场合要注意字形规范问题。</p>
-        <a class="card-link" href="https://www.uisdc.com/daziyouyinti-font" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">从蘸墨、刮笔到洗笔水变浑浊：书法 App「翰墨」把拟物交互做到了什么程度</h3>
+        <p class="card-summary">优设猎人拆解了书法 App「翰墨」的极致拟物细节：用 Apple Pencil 蘸墨时墨汁会随之流动，沿白瓷碟边缘刮笔会留下深浅不一的墨痕，洗笔时清水也会随墨汁晕染逐渐变浑浊。作者借此反思：产品设计总在拼命帮用户减少步骤，但有些产品用户享受的恰恰是过程本身，拿掉「繁琐」反而拿掉了热爱这件事的理由。</p>
+        <p class="card-insight">工具效率型产品追求极简零摩擦，而创作、疗愈、文化体验类产品则需要刻意保留有物理反馈的「仪式感摩擦」——区分用户要结果还是享过程，是交互定调的第一步。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693332.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
@@ -397,26 +407,22 @@ body,body.light,body:not(.light){
   <section class="section" id="sec-tools">
     <div class="section-header">
       <div class="section-title-cn">AI 工具与产品</div>
-      <p class="section-desc">值得设计师关注的图像、视频与 3D 新工具</p>
+      <p class="section-desc">值得关注的新工具与能力接口更新</p>
     </div>
     <div class="cards" data-section="tools">
       <article class="card">
-        <h3 class="card-title">Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：新增「3D Builds」，一段话就能生成可编辑、可导出的 3D 模型</h3>
-        <p class="card-summary">IT之家·智能时代报道，Anthropic 发布 Claude Sonnet 5.6 和 Opus 5.6，并推出名为「3D Builds」的交互式内容类型：用户只需描述想制作的物品，Claude 就能生成相应的 3D 模型，还可以编辑、分享，或导出到独立的 CAD 软件中继续处理。Unity 在早期测试中用 Opus 5.6 预发布版本为其蒙特利尔办公室创建了可实时渲染的 3D 模型。官方示例提示词是设计一只带翅膀、可走动和扇翅、齿轮外露、不用电机且能用家用 3D 打印机打印的独角兽。报道认为这可能对 Autodesk 等 CAD 软件厂商形成压力，但能否媲美专业设计软件仍有待观察。</p>
-        <p class="card-insight">做产品造型草模、IP 周边或 3D 打印小物时，可以先用对话生成可编辑的 3D 初稿，再导入专业软件细化结构与比例。</p>
-        <a class="card-link" href="https://www.ithome.com/1/045/428.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+        <h3 class="card-title">千次请求仅 5 元：DeepSeek Search API 开放图片搜索，支持局部框选搜图</h3>
+        <p class="card-summary">量子位报道，DeepSeek 更新自研搜索引擎驱动的 Search API，正式支持以文搜图、以图搜图以及「指定局部坐标框选搜图 + 附加文字指令」（如框选画面局部并搜「同风格海报」）。定价与纯文本搜索一致，每千次成功请求仅 5 元，单次最多返回 50 条结果，无结果不计费，直接补齐 Computer Use Agent 看屏搜图的关键一环。</p>
+        <p class="card-insight">局部框选 + 风格指令的低价视觉检索 API，非常适合接入内部设计灵感库或自动化竞品/素材采集 Agent，省去「先让 AI 把图转文字再搜索」的信息损耗。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519626.html" target="_blank" rel="noopener noreferrer">查看原文</a>
       </article>
     </div>
   </section>
-
 </main>
 
 <footer class="footer">
-  <p class="footer-text">
-    共 10 条精选资讯 · 数据源：优设网 + 量子位 + 极客公园 + IT之家智能时代（站酷已核查，72h 无新增；小红书遇登录墙未收录）<br>
-    报告窗口：12.19–12.22 · 生成于 2026.12.22</p>
+  <p class="footer-text">设计师 AIGC 日报 · 2026.12.29 · 共 12 条 · 信源：优设网(含优设猎人)、量子位、IT之家智能时代、极客公园（站酷 AI 发现 72h 无带发布日期新增；小红书 best-effort 检索到 5 条近 3 日 AI×设计笔记，因未登录未展开正文为防编造未收录）</p>
 </footer>
-
 <script>
 function getReportDate() {
   var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);

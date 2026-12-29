@@ -1,0 +1,22 @@
+{
+  "date": "2026.12.29",
+  "total": 12,
+  "sections": {
+    "sec-practice": 2,
+    "sec-bigtech": 2,
+    "sec-cases": 2,
+    "sec-agent": 3,
+    "sec-career": 1,
+    "sec-basic": 1,
+    "sec-tools": 1
+  },
+  "sources_ok": [
+    "优设网(含优设猎人)",
+    "量子位",
+    "IT之家智能时代",
+    "极客公园",
+    "站酷(72h无带发布日期新增)",
+    "小红书(best-effort检索到5条近3日AI×设计笔记，未登录未展开正文为防编造未收录)"
+  ],
+  "sources_failed": []
+}
