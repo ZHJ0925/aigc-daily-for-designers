@@ -1,0 +1,20 @@
+{
+  "date": "2026.12.30",
+  "total": 12,
+  "sections": {
+    "sec-practice": 4,
+    "sec-cases": 2,
+    "sec-agent": 2,
+    "sec-basic": 2,
+    "sec-tools": 2
+  },
+  "sources_ok": [
+    "优设网(含优设情报)",
+    "量子位",
+    "IT之家智能时代",
+    "极客公园(首页返回403，已回退至栏目页和文章页获取)",
+    "站酷",
+    "小红书(best-effort，经浏览器核实收录2条AI×设计笔记)"
+  ],
+  "sources_failed": []
+}
