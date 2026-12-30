@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.31 的 AIGC 设计日报</title>
+<style>
+/* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body,body.light,body:not(.light){font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:clip;min-height:100vh}
+body::before,body::after{display:none!important}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.card::before{display:none}
+
+/* hero */
+.hero{padding:36px 40px 0}
+.hero-inner{max-width:var(--max-w);margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.hero-badge .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.hero-title{font-size:60px;font-weight:800;line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.hero-lead{font-size:19px;line-height:1.85;color:var(--body);max-width:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--meta);word-break:keep-all}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;font-size:16px;font-weight:700}
+
+/* editorial */
+.editorial{max-width:var(--max-w);margin:24px auto 0;padding:0 40px}
+.editorial-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.editorial-badge{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;white-space:nowrap}
+.editorial-text{font-size:17.5px;line-height:1.9;color:var(--body)}
+.editorial-text strong{color:var(--ink);font-weight:700}
+
+/* dates */
+.date-switcher{max-width:var(--max-w);margin:28px auto 0;padding:0 40px}
+.date-switcher-inner{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;overflow-x:auto;scrollbar-width:none}
+.date-switcher-inner::-webkit-scrollbar{display:none}
+.date-nav-arrow{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--meta);font-size:12px;flex-shrink:0}
+.date-pill{display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:42px;padding:0 18px;font-size:16px;font-weight:600;white-space:nowrap;flex-shrink:0}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:10;margin-top:16px}
+.toc-inner{max-width:var(--max-w);margin:0 auto;padding:12px 40px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc-label{font-size:15px;font-weight:700;color:var(--meta);margin-right:12px;flex-shrink:0}
+.toc-link{font-size:16px;font-weight:500;padding:8px 14px;white-space:nowrap;flex-shrink:0;color:var(--body)}
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;cursor:pointer;flex-shrink:0;color:var(--body)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+
+/* search */
+.filter-bar{max-width:var(--max-w);margin:0 auto;padding:28px 40px 8px}
+.filter-inner{display:flex;align-items:center;gap:12px;padding:0 24px}
+.filter-search{flex:1;min-width:0;background:transparent;border:none;outline:none;padding:16px 0;font-size:17px;color:var(--ink);font-family:var(--sans)}
+.filter-count{font-size:15px;color:var(--meta);white-space:nowrap}
+
+/* sections */
+.main{max-width:var(--max-w);margin:0 auto;padding:32px 40px 72px}
+.filter-noresult{display:none;text-align:center;padding:60px 20px;color:var(--meta);font-size:17px}
+.section{margin-bottom:64px}
+.section-header{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}
+.section-title-cn{font-size:32px;font-weight:800;color:var(--ink);line-height:1.3}
+.section-title-cn::before{display:none}
+.section-desc{font-size:16px;color:var(--meta)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px 34px 28px}
+.card-title{font-size:23px;font-weight:700;color:var(--ink);line-height:1.45}
+.card-summary{font-size:17px;color:var(--body);line-height:1.85}
+.card-insight{font-size:16.5px;line-height:1.8;margin-top:auto}
+.card-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;align-self:flex-start;min-height:32px}
+.card-link::after{content:none}
+.card-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* 单卡 / 末尾奇数卡：整行铺满，左摘要右看点，避免右侧大空白 */
+.cards>.card:last-child:nth-child(odd){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:40px;row-gap:16px}
+.cards>.card:last-child:nth-child(odd) .card-title{grid-column:1/-1;font-size:25px}
+.cards>.card:last-child:nth-child(odd) .card-summary{grid-column:1;grid-row:2 / span 2}
+.cards>.card:last-child:nth-child(odd) .card-insight{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+.cards>.card:last-child:nth-child(odd) .card-link{grid-column:2;grid-row:3}
+
+.footer{max-width:var(--max-w);margin:0 auto;padding:32px 40px 48px}
+.footer-text{text-align:center;font-size:15px;color:var(--meta);line-height:1.9}
+
+@media (max-width:900px){
+  .hero{padding:20px 16px 0}
+  .hero-title{font-size:38px}
+  .hero-lead{font-size:17.5px}
+  .editorial,.date-switcher,.filter-bar,.main,.footer{padding-left:16px;padding-right:16px}
+  .toc-inner{padding-left:16px;padding-right:16px}
+  .editorial-inner{grid-template-columns:1fr;gap:12px}
+  .editorial-badge{justify-self:start}
+  .editorial-text{font-size:17px}
+  .cards{grid-template-columns:1fr;gap:18px}
+  .section{margin-bottom:48px}
+  .section-header{flex-wrap:wrap;gap:4px 14px}
+  .section-title-cn{font-size:27px}
+  .section-desc{width:100%}
+  .card{padding:24px 22px 22px}
+  .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd){display:flex}
+  .cards>.card:last-child:nth-child(odd) .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd) .card-insight{margin-top:auto}
+  .date-switcher-inner{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+/* ===== B 设计草图本：ui-ux-pro-max #84 / #59 手绘草图 + frontend-design 从题材出发 ===== */
+:root{
+  --bg:#F3F6F4; --sheet:#FCFDFB; --ink:#22302B; --body:#33443D; --meta:#52635B;
+  --grid:#DCE6E1; --pencil:#2F6F8F; --pencil-ink:#245A75; --marker:#F7DE7A; --coral:#C4503A;
+  --line:#B9C9C1; --accent:#245A75; --max-w:1240px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+body,body.light,body:not(.light){
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+/* hero：方格纸上一张手绘边框的草图页，标题下马克笔划线 */
+.hero-inner{
+  background:var(--sheet);border:2.5px solid var(--ink);
+  border-radius:255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding:52px 60px 46px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;row-gap:18px;
+  box-shadow:6px 7px 0 rgba(47,111,143,.18);
+}
+.hero-badge{grid-column:1/-1;justify-self:start;font-size:22px;color:var(--pencil-ink);letter-spacing:.02em}
+.hero-badge .dot{background:var(--coral);border-radius:60% 40% 55% 45%}
+.hero-title{grid-column:1;font-size:58px;font-weight:800;line-height:1.25}
+.hero-title{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:.16em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.hero-lead{grid-column:2;grid-row:2 / span 3;align-self:center;padding-left:28px;border-left:2px dashed var(--line)}
+.hero-meta{grid-column:1;font-size:20px;color:var(--meta)}
+.hero-actions{grid-column:1;margin-top:4px}
+.hero-btn{background:var(--pencil);color:#fff;border:2px solid var(--ink);border-radius:220px 18px 200px 18px / 18px 200px 18px 220px;box-shadow:3px 4px 0 var(--ink)}
+.hero-btn:hover{background:var(--pencil-ink);color:#fff}
+
+.editorial-inner{background:#FFFDF4;border:2px solid var(--ink);border-radius:18px 225px 18px 255px / 225px 18px 255px 18px;padding:28px 34px;box-shadow:5px 6px 0 rgba(196,80,58,.14)}
+.editorial-badge{font-size:24px;color:var(--coral);border-bottom:3px solid var(--coral);padding:0 4px 2px;margin-top:2px}
+
+.date-pill{background:var(--sheet);color:var(--body);border:1.5px solid var(--ink);border-radius:160px 12px 150px 12px / 12px 150px 12px 160px}
+.date-pill:hover{background:#FFF6CF;color:var(--ink)}
+.date-pill.active{background:var(--marker);color:var(--ink);border-width:2px;font-weight:800}
+.date-pill.future{opacity:.42;pointer-events:none;border-style:dashed}
+.date-nav-arrow{color:var(--ink)}
+
+.toc{background:rgba(243,246,244,.94);border-bottom:2px solid var(--ink)}
+.toc-label{font-size:22px;color:var(--ink)}
+.toc-link{border-radius:120px 10px 110px 10px / 10px 110px 10px 120px}
+.toc-link:hover{background:#FFF6CF;color:var(--ink)}
+.theme-toggle{background:var(--sheet);border:1.5px solid var(--ink);border-radius:50% 46% 52% 48%}
+
+.filter-inner{background:var(--sheet);border:2px solid var(--ink);border-radius:200px 16px 190px 16px / 16px 190px 16px 200px}
+.filter-search::placeholder{color:#52635B}
+
+.section-header{padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.section-title-cn{font-weight:800;background:linear-gradient(transparent 66%, rgba(247,222,122,.85) 66%, rgba(247,222,122,.85) 96%, transparent 96%);padding:0 6px}
+.section-desc{font-size:21px;color:var(--meta);margin-left:auto;text-align:right}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:20px 200px 22px 210px / 200px 22px 210px 20px;box-shadow:5px 6px 0 rgba(47,111,143,.16)}
+.cards>.card:nth-child(even){border-radius:200px 22px 210px 20px / 22px 210px 20px 200px}
+.card-insight{color:var(--ink);background:#F1F6F3;border:1.5px dashed var(--pencil);border-radius:14px 120px 14px 120px / 120px 14px 120px 14px;padding:14px 18px}
+.card-link{color:var(--pencil-ink);text-decoration:underline wavy;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.footer{border-top:2px dashed var(--ink)}
+.footer-text{font-size:19px}
+
+@media (max-width:900px){
+  .hero-badge{white-space:nowrap;font-size:19px}
+  .hero-inner{grid-template-columns:1fr;padding:30px 22px 28px;row-gap:14px}
+  .hero-title{font-size:36px}
+  .hero-lead{grid-column:1;grid-row:auto;padding-left:0;border-left:none;padding-top:14px;border-top:2px dashed var(--line)}
+  .editorial-inner{padding:22px 20px}
+  .section-desc{text-align:left;margin-left:0}
+}
+
+
+/* ===== 2026-12-20 紧凑微调：只调字号与间距，草图本视觉特征不变 ===== */
+:root{--max-w:1280px}
+.hero{padding:24px 32px 0}
+.hero-inner{padding:36px 48px 32px;row-gap:12px}
+.hero-badge{font-size:18px}
+.hero-title{font-size:49px;line-height:1.22}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-meta{font-size:17px}
+.hero-btn{min-height:44px;font-size:15.5px}
+.editorial{margin-top:16px;padding:0 32px}
+.editorial-inner{padding:20px 28px;gap:24px}
+.editorial-badge{font-size:21px}
+.editorial-text{font-size:16.5px;line-height:1.8}
+.date-switcher{margin-top:18px;padding:0 32px}
+.date-pill{height:38px;font-size:15.5px}
+.toc{margin-top:12px}
+.toc-inner{padding:8px 32px}
+.toc-label{font-size:19px}
+.toc-link{font-size:15.5px;padding:7px 12px}
+.filter-bar{padding:18px 32px 6px}
+.filter-search{padding:13px 0;font-size:16px}
+.main{padding:22px 32px 56px}
+.section{margin-bottom:44px}
+.section-header{margin-bottom:16px;padding-bottom:8px}
+.section-title-cn{font-size:28px}
+.section-desc{font-size:18px}
+.cards{gap:18px}
+.card{padding:24px 26px 22px;gap:12px}
+.card-title{font-size:21.5px;line-height:1.42}
+.card-summary{font-size:16px;line-height:1.78}
+.card-insight{font-size:15.5px;line-height:1.72;padding:12px 16px}
+.card-link{font-size:15.5px}
+.cards>.card:last-child:nth-child(odd){column-gap:36px;row-gap:12px}
+.cards>.card:last-child:nth-child(odd) .card-title{font-size:23px}
+.footer{padding:24px 32px 40px}
+.footer-text{font-size:17px}
+@media (max-width:900px){
+  .hero{padding:14px 14px 0}
+  .hero-inner{padding:24px 18px 22px;row-gap:12px}
+  .hero-badge{font-size:17px}
+  .hero-title{font-size:32px;line-height:1.25}
+  .hero-lead{font-size:16.5px;line-height:1.75;padding-top:12px}
+  .hero-meta{font-size:15.5px}
+  .editorial{margin-top:14px}
+  .editorial-inner{padding:18px 18px}
+  .editorial-badge{font-size:20px}
+  .editorial-text{font-size:16px;line-height:1.78}
+  .date-switcher{margin-top:14px}
+  .main{padding-top:18px}
+  .section{margin-bottom:36px}
+  .section-title-cn{font-size:24px}
+  .cards{gap:14px}
+  .card{padding:20px 18px 18px;gap:10px}
+  .card-title,.cards>.card:last-child:nth-child(odd) .card-title{font-size:20px}
+  .card-summary{font-size:15.5px}
+  .card-insight{font-size:15px}
+}
+</style>
+</head>
+<body class="light">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">AI · DESIGN · 设计草图本</div>
+    <h1 class="hero-title">设计师 AIGC 日报</h1>
+    <p class="hero-lead">2026 年 12 月 31 日（周四 · 2026 收官日）· 收录优设网、量子位、极客公园、IT之家智能时代、小红书 12 条设计向精选：从阿里 Qwen-Image-3.5 生图编辑一体模型、字节 TRAE 本地多 Agent 协同、联想乐享 5.0 生成式门户，到 Vibe Coding 跨界画电路板、Cat Cursor 拟生化微交互与微信聊天记录云备份体验拆解。</p>
+    <div class="hero-meta">2026.12.31 · 共 12 条 · 7 大板块</div>
+    <div class="hero-actions">
+      <a class="hero-btn" href="#sec-practice">开始阅读 ↓</a>
+      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报 ↗</a>
+      <button class="hero-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <div class="editorial-badge">今日主编手记</div>
+    <p class="editorial-text">2026 年最后一个工作日，这期日报的主线非常清晰：<strong>「从单次生成走向可控、多轮、可二次编辑的真实生产流」</strong>。生图侧，阿里 Qwen-Image-3.5 把重点放在百轮连续编辑不跑偏与 10 图一致性；交互侧，联想乐享 5.0 和面壁 MiniCPM-o 5.5 都在打破单线程聊天框，转向按意图实时生成 UI 与随时可打断的全双工协同；动效与开发侧，Flova Koda 把 Agent 放进可编辑的多轨时间线，TRAE Agent Team 直接落地本机文件与工具链。回到设计基本功，Cat Cursor 的 11 种猫咪鼠标微交互与微信云备份拆解再次提醒我们：技术越强，体察情绪与延迟价值的细节判断越值钱。</p>
+  </div>
+</section>
+
+<nav class="date-switcher" aria-label="日期切换">
+  <div class="date-switcher-inner" id="dateSwitcher"></div>
+</nav>
+
+<nav class="toc" aria-label="板块导航">
+  <div class="toc-inner">
+    <a class="toc-link" href="#sec-practice">AI 实战与教程 (2)</a>
+    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景 (2)</a>
+    <a class="toc-link" href="#sec-cases">案例灵感 (1)</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战 (2)</a>
+    <a class="toc-link" href="#sec-career">职业与观点 (1)</a>
+    <a class="toc-link" href="#sec-basic">设计基础干货 (2)</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品 (2)</a>
+    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换深色模式">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+</div>
+
+<main class="main">
+  <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
+
+  <section class="section" id="sec-practice">
+    <div class="section-header">
+      <div class="section-title-cn">AI 实战与教程</div>
+      <p class="section-desc">技巧、方法论与 AI 设计落地案例</p>
+    </div>
+    <div class="cards" data-section="practice">
+      <article class="card">
+        <h3 class="card-title">Vibe Coding 不止能做软件了！3 步搞定你的专属硬件设计</h3>
+        <p class="card-summary">优设网（推荐：花叔）分享了「Vibe 物理世界」实战教程：不懂电路原理与代码的视觉设计师，借助嘉立创 EDA 与 AI Agent，用 3 个步骤就把梵高、莫奈、雷诺阿等名画转译为可实际打样的艺术电路板，打通从视觉创意到实体外设的跨界工作流。</p>
+        <p class="card-insight">AI 正在抹平跨学科工具链的入门门槛；品牌周边、展陈互动或桌面硬件概念验证阶段，设计师完全可以先用 Agent 跑出可打样原型再与硬件工程师对齐。</p>
+        <a class="card-link" href="https://www.uisdc.com/vibe-coding-hardware" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">4 步做出个人特色的 AI 网站：采访挖创意 + 生图定风格 + Codex 落动效</h3>
+        <p class="card-summary">小红书创作者 Sukyn_3D 拆解了一套避开「AI 模板感」的个人网站搭建流程：第一步先让 AI 反向采访自己以梳理个人特质与叙事主线，第二步用生图模型锁定视觉风格与色彩基准，第三步把效果图交给 Codex 实现前端页面，最后聚焦微动效与交互细节打磨。</p>
+        <p class="card-insight">直接让 AI「生成一个作品集网站」往往千篇一律；把「风格锚定（生图）」和「代码还原（Codex）」拆成两阶段，能显著提高成品的视觉辨识度。</p>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6b3396190000000014019309" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-bigtech">
+    <div class="section-header">
+      <div class="section-title-cn">大厂 AI 场景</div>
+      <p class="section-desc">一线互联网与科技大厂的真实 AI 产品交互落地</p>
+    </div>
+    <div class="cards" data-section="bigtech">
+      <article class="card">
+        <h3 class="card-title">联想乐享升级至 5.0：从线性对话转向多维并行、按意图实时生成企业门户</h3>
+        <p class="card-summary">极客公园报道，联想乐享 5.0 重构了企业服务入口形态：交互不再局限于单线程问答对话框，而是支持多维并行任务，由 AI 根据用户当下意图实时生成对应界面，把咨询、比选、下单到售后完整串成一条可操作流程。</p>
+        <p class="card-insight">B 端与服务型门户的演进方向正从「固定导航树 + 独立聊天浮窗」转向「意图驱动的动态组件拼装」，设计系统需要提前准备粒度更细、可被 AI 组合调用的业务卡片规范。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/376179" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">B 站「AI 无限竞技场」升级场景分榜：新增画面生成与实用提效榜单</h3>
+        <p class="card-summary">量子位报道，B 站「AI 无限竞技场」发布 2026 年度测评趋势观察并升级榜单体系：在综合排名之外新增「编程开发、画面生成、实用提效」三大场景分榜与模型热度值，并打通模型排名与 UP 主真实任务实测内容；平台内 00 后创作者占比已超五成。</p>
+        <p class="card-insight">做设计工具选型时，学术跑分往往与实际出图、写前端组件的体感脱节；结合场景分榜与真实案例视频横向对比，能更快筛出适合自身工作流的主力模型。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/520088.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-cases">
+    <div class="section-header">
+      <div class="section-title-cn">案例灵感</div>
+      <p class="section-desc">跨界创意、物理仿真与新形态产品案例</p>
+    </div>
+    <div class="cards" data-section="cases">
+      <article class="card">
+        <h3 class="card-title">物原科技发布通用物理基础模型 TensorAxiom：仿真提速 1000 倍，打通设计到验证闭环</h3>
+        <p class="card-summary">量子位介绍，中国团队 TensorWorld 物原科技发布通用物理基础模型 TensorAxiom，将传统工业仿真提速约 1000 倍。在汽车气动优化实验中，AI 仅用 5 分 54 秒完成 12 轮造型迭代，经传统数值求解器 OpenFOAM 复核，整车总阻力实测降低 14.89%。</p>
+        <p class="card-insight">对汽车造型与工业产品设计师而言，AI 的价值正在从「概念渲染出图」延伸至「实时物理反馈」——造型评审时可同步看到风阻等工程指标，大幅缩短设计—工程拉锯周期。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/519952.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-agent">
+    <div class="section-header">
+      <div class="section-title-cn">Agent 与编程实战</div>
+      <p class="section-desc">多智能体协同、本地工作流与可控专业工具调用</p>
+    </div>
+    <div class="cards" data-section="agent">
+      <article class="card">
+        <h3 class="card-title">字节 TRAE Agent Team 支持本地运行：直连本机文件与工具，可协同多台电脑</h3>
+        <p class="card-summary">IT之家消息，字节跳动宣布 TRAE Agent Team 正式支持本地运行，无需先把项目上传至 GitHub，即可直接读写本机代码、设计文档与已有开发环境，并支持连接多台设备实现云端与本地按需协同。用户负责定目标与拍板，团队助理自动拆解任务调度多个角色 Agent 并行执行。</p>
+        <p class="card-insight">本地直连大幅降低了设计师用多 Agent 跑原型、整理组件库或批处理本地素材的迁移成本，也更契合企业内网或未公开稿件的隐私安全要求。</p>
+        <a class="card-link" href="https://www.ithome.com/1/050/050.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">Flova Koda 把 Agent 带进可编辑多轨时间线：自然语言驱动剪辑并调用 AE / Blender</h3>
+        <p class="card-summary">极客公园聚焦 Opus 5.6 与 GPT-6.3 时代的新形态创作工具 Flova Koda：与黑盒直出成品视频不同，用户用自然语言描述需求后，Agent 直接在可编辑的多轨时间线上完成粗剪、转场与动效编排，并能联动调用 AE、Blender 等专业软件做二次精修。</p>
+        <p class="card-insight">「可编辑的中间态」是专业设计工具区别于玩具级 AI 的分水岭——把 Agent 嵌入时间线和图层结构，让设计师随时接管微调，才是能进真实商单的协作范式。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/376029" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-career">
+    <div class="section-header">
+      <div class="section-title-cn">职业与观点</div>
+      <p class="section-desc">行业深度反思、创作主权与设计师定位</p>
+    </div>
+    <div class="cards" data-section="career">
+      <article class="card">
+        <h3 class="card-title">微软 CEO 纳德拉长文谈 AI：只有能掌握自己命运的人，才会觉得身处「黄金时代」</h3>
+        <p class="card-summary">IT之家编译了萨提亚·纳德拉在领英发表的年末长文：他借历史著作《发明文艺复兴：黄金时代的神话》反思 AI 浪潮——一个时代是否算「黄金时代」，取决于你是否手握主动权，而非被动等待技术红利自然下渗。</p>
+        <p class="card-insight">年末复盘值得记住的一句话：把 AI 当成外包执行者还是当成放大自身审美与业务判断的杠杆，决定了明年设计师在团队里的议价权。</p>
+        <a class="card-link" href="https://www.ithome.com/1/049/814.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-basic">
+    <div class="section-header">
+      <div class="section-title-cn">设计基础干货</div>
+      <p class="section-desc">拿掉 AI 依然成立的交互细节、体验设计与产品基本功</p>
+    </div>
+    <div class="cards" data-section="basic">
+      <article class="card">
+        <h3 class="card-title">把鼠标指针变成 11 种动作的小猫：Cat Cursor 拟生化微交互拆解</h3>
+        <p class="card-summary">优设细节猎人拆解了桌面微交互案例 Cat Cursor：为一只小猫设计 11 种细微动作并映射到日常指针状态——点击左右键分别挥动两只爪子，按下中键举起双爪，系统加载时小猫会乖乖坐下陪你一起等待，让用户在不打断正常办公的前提下自然产生情感互动。</p>
+        <p class="card-insight">品牌 IP 落地界面时不必总是塞进显眼弹窗或大面积吉祥物；借用指针、加载态、空状态等高频微交互做「零打扰陪伴」，转化好感度的效率更高。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693536.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">微信测试聊天记录云备份：为什么「7 天云端 + 主动收藏」没能解决存储焦虑？</h3>
+        <p class="card-summary">优设细节猎人复盘了微信近期开始测试聊天记录云备份背后的产品权衡：十多年前微信曾提供 7 天云端缓存与长期「主动收藏」，本意是让用户自行筛选高价值信息，却忽略了一个真实使用心理——很多聊天记录的价值是在产生很久之后才突然显现的。</p>
+        <p class="card-insight">做信息归档、历史版本或设计资产管理工具时，别过度指望用户「当下就能判断以后用不用得上」；默认低摩擦留存 + 事后强检索，往往比强迫事前分类更符合人性。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693541.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-tools">
+    <div class="section-header">
+      <div class="section-title-cn">AI 工具与产品</div>
+      <p class="section-desc">生图编辑模型与多模态实时交互新能力</p>
+    </div>
+    <div class="cards" data-section="tools">
+      <article class="card">
+        <h3 class="card-title">阿里千问发布 Qwen-Image-3.5：生图编辑一体化，10 张参考图与百轮连续编辑不跑偏</h3>
+        <p class="card-summary">IT之家消息，阿里巴巴正式发布新一代图像生成与编辑一体模型 Qwen-Image-3.5，支持文生图、图生图与多轮连续编辑。针对电商、品牌广告与分镜高频痛点，主打「改得稳」与「控得准」：连续修改上百轮仍能保住早先字迹、人物面貌与背景细节，单次最多支持输入 10 张参考图组合人物、商品与道具。</p>
+        <p class="card-insight">商业视觉落地最怕「改一处崩全图」；百轮编辑稳定性加上 10 图多主体控制，让它非常值得放进电商主图、车型物料合成与连续分镜的候选工作流里实测。</p>
+        <a class="card-link" href="https://www.ithome.com/1/049/815.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">面壁智能开源全双工全模态智能体 MiniCPM-o 5.5：边听边看边说，支持实时打断与智能 UI</h3>
+        <p class="card-summary">IT之家消息，面壁智能正式开源原生全双工全模态智能体模型 MiniCPM-o 5.5（35B-A3B MoE），实现「边听边看边说，边思考边行动」：支持实时语音回应、静默后台操作与智能 UI 呈现，用户可在对话推进后台任务时随时打断调整，并能基于实时画面联动 IoT 设备。</p>
+        <p class="card-insight">全双工意味着 AI 交互告别「说完等转圈」的回合制；设计师需要重新思考「可随时打断态」「后台静默执行反馈」以及「语音+界面同步更新」的视觉提示语言。</p>
+        <a class="card-link" href="https://www.ithome.com/1/049/823.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-text">设计师 AIGC 日报 · 2026.12.31 · 共 12 条 · 信源：优设网(含优设情报/细节猎人)、量子位、极客公园、IT之家智能时代、小红书（站酷 AI 发现页列表条目无发布日期，按规范跳过；极客公园通过浏览器抓取栏目与正文）</p>
+</footer>
+<script>
+function getReportDate() {
+  var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  return new Date();
+}
+function shanghaiTodayParts() {
+  var parts = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return { y: +parts.year, m: +parts.month, d: +parts.day };
+}
+var reportDate = getReportDate();
+var reportKey = reportDate.getFullYear() + '.' + (reportDate.getMonth() + 1) + '.' + reportDate.getDate();
+var cal = shanghaiTodayParts();
+var calendarKey = cal.y + '.' + cal.m + '.' + cal.d;
+var calendarToday = new Date(cal.y, cal.m - 1, cal.d);
+var container = document.getElementById('dateSwitcher');
+if (container) {
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(calendarToday);
+    dt.setDate(calendarToday.getDate() - i);
+    var key = dt.getFullYear() + '.' + (dt.getMonth()+1) + '.' + dt.getDate();
+    days.push({
+      label: (dt.getMonth()+1) + '.' + dt.getDate(),
+      key: key,
+      href: key + '.html',
+      isReport: key === reportKey,
+      isCalendarToday: key === calendarKey,
+      isFuture: dt > calendarToday
+    });
+  }
+  var leftArrow = document.createElement('span');
+  leftArrow.className = 'date-nav-arrow';
+  leftArrow.textContent = '◀';
+  container.appendChild(leftArrow);
+  days.forEach(function(day) {
+    var pill = document.createElement('a');
+    pill.className = 'date-pill';
+    pill.textContent = day.label;
+    if (day.isReport) pill.classList.add('active');
+    if (day.isFuture) pill.classList.add('future');
+    // 今日入口走 index.html（会跳到上海时区当天日报）；其它日期走日期文件
+    pill.href = day.isCalendarToday ? 'index.html' : day.href;
+    container.appendChild(pill);
+  });
+}
+function applyFilter() {
+  var q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    if (!q) { c.style.display = ''; visible++; return; }
+    var text = c.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  var sections = document.querySelectorAll('.section');
+  var nr = document.getElementById('filterNoResult');
+  var anyVisible = 0;
+  sections.forEach(function(sec) {
+    var secCards = sec.querySelectorAll('.card');
+    var hasVisible = false;
+    secCards.forEach(function(c) { if (c.style.display !== 'none') hasVisible = true; });
+    sec.style.display = (hasVisible || !q) ? '' : 'none';
+    if (hasVisible) anyVisible++;
+  });
+  nr.style.display = (!q || anyVisible > 0) ? 'none' : 'block';
+  var fc = document.getElementById('filterCount');
+  fc.textContent = q ? (visible + ' / ' + cards.length) : '';
+}
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light');
+  try { localStorage.setItem('aigc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  syncToggleIcon(isLight);
+}
+function syncToggleIcon(isLight) {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.querySelector('.icon-moon').style.display = isLight ? 'none' : 'block';
+  btn.querySelector('.icon-sun').style.display = isLight ? 'block' : 'none';
+  btn.setAttribute('aria-label', isLight ? '切换深色模式' : '切换浅色模式');
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('aigc-theme'); } catch (e) {}
+  var isLight = true;
+  if (isLight) document.body.classList.add('light');
+  syncToggleIcon(isLight);
+})();
+applyFilter();
+</script>
+</body>
+</html>
