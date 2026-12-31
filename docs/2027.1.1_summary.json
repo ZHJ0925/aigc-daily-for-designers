@@ -1,0 +1,23 @@
+{
+  "date": "2027.1.1",
+  "total": 10,
+  "sections": {
+    "sec-practice": 2,
+    "sec-bigtech": 2,
+    "sec-cases": 1,
+    "sec-agent": 1,
+    "sec-career": 2,
+    "sec-basic": 1,
+    "sec-tools": 1
+  },
+  "sources_ok": [
+    "优设网(含优设情报/细节猎人)",
+    "量子位",
+    "极客公园(首页403，已通过RSS与公开栏目抓取)",
+    "IT之家智能时代",
+    "站酷(页面可访问；近72小时内无新增可用且未报道的文章)"
+  ],
+  "sources_failed": [
+    "小红书(未登录HTTP搜索页无笔记数据；公开网页搜索未找到近72小时内可核实的AI×设计笔记)"
+  ]
+}

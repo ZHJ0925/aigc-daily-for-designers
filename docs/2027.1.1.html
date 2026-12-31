@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027.1.1 的 AIGC 设计日报</title>
+<style>
+/* ===== 公共骨架：只换视觉，结构与内容保持原样 ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body,body.light,body:not(.light){font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:clip;min-height:100vh}
+body::before,body::after{display:none!important}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.card::before{display:none}
+
+/* hero */
+.hero{padding:36px 40px 0}
+.hero-inner{max-width:var(--max-w);margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.hero-badge .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.hero-title{font-size:60px;font-weight:800;line-height:1.2;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.hero-lead{font-size:19px;line-height:1.85;color:var(--body);max-width:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--meta);word-break:keep-all}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;font-size:16px;font-weight:700}
+
+/* editorial */
+.editorial{max-width:var(--max-w);margin:24px auto 0;padding:0 40px}
+.editorial-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.editorial-badge{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;white-space:nowrap}
+.editorial-text{font-size:17.5px;line-height:1.9;color:var(--body)}
+.editorial-text strong{color:var(--ink);font-weight:700}
+
+/* dates */
+.date-switcher{max-width:var(--max-w);margin:28px auto 0;padding:0 40px}
+.date-switcher-inner{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0;overflow-x:auto;scrollbar-width:none}
+.date-switcher-inner::-webkit-scrollbar{display:none}
+.date-nav-arrow{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--meta);font-size:12px;flex-shrink:0}
+.date-pill{display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:42px;padding:0 18px;font-size:16px;font-weight:600;white-space:nowrap;flex-shrink:0}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:10;margin-top:16px}
+.toc-inner{max-width:var(--max-w);margin:0 auto;padding:12px 40px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc-label{font-size:15px;font-weight:700;color:var(--meta);margin-right:12px;flex-shrink:0}
+.toc-link{font-size:16px;font-weight:500;padding:8px 14px;white-space:nowrap;flex-shrink:0;color:var(--body)}
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;cursor:pointer;flex-shrink:0;color:var(--body)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+
+/* search */
+.filter-bar{max-width:var(--max-w);margin:0 auto;padding:28px 40px 8px}
+.filter-inner{display:flex;align-items:center;gap:12px;padding:0 24px}
+.filter-search{flex:1;min-width:0;background:transparent;border:none;outline:none;padding:16px 0;font-size:17px;color:var(--ink);font-family:var(--sans)}
+.filter-count{font-size:15px;color:var(--meta);white-space:nowrap}
+
+/* sections */
+.main{max-width:var(--max-w);margin:0 auto;padding:32px 40px 72px}
+.filter-noresult{display:none;text-align:center;padding:60px 20px;color:var(--meta);font-size:17px}
+.section{margin-bottom:64px}
+.section-header{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}
+.section-title-cn{font-size:32px;font-weight:800;color:var(--ink);line-height:1.3}
+.section-title-cn::before{display:none}
+.section-desc{font-size:16px;color:var(--meta)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px 34px 28px}
+.card-title{font-size:23px;font-weight:700;color:var(--ink);line-height:1.45}
+.card-summary{font-size:17px;color:var(--body);line-height:1.85}
+.card-insight{font-size:16.5px;line-height:1.8;margin-top:auto}
+.card-link{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;align-self:flex-start;min-height:32px}
+.card-link::after{content:none}
+.card-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* 单卡 / 末尾奇数卡：整行铺满，左摘要右看点，避免右侧大空白 */
+.cards>.card:last-child:nth-child(odd){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:40px;row-gap:16px}
+.cards>.card:last-child:nth-child(odd) .card-title{grid-column:1/-1;font-size:25px}
+.cards>.card:last-child:nth-child(odd) .card-summary{grid-column:1;grid-row:2 / span 2}
+.cards>.card:last-child:nth-child(odd) .card-insight{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+.cards>.card:last-child:nth-child(odd) .card-link{grid-column:2;grid-row:3}
+
+.footer{max-width:var(--max-w);margin:0 auto;padding:32px 40px 48px}
+.footer-text{text-align:center;font-size:15px;color:var(--meta);line-height:1.9}
+
+@media (max-width:900px){
+  .hero{padding:20px 16px 0}
+  .hero-title{font-size:38px}
+  .hero-lead{font-size:17.5px}
+  .editorial,.date-switcher,.filter-bar,.main,.footer{padding-left:16px;padding-right:16px}
+  .toc-inner{padding-left:16px;padding-right:16px}
+  .editorial-inner{grid-template-columns:1fr;gap:12px}
+  .editorial-badge{justify-self:start}
+  .editorial-text{font-size:17px}
+  .cards{grid-template-columns:1fr;gap:18px}
+  .section{margin-bottom:48px}
+  .section-header{flex-wrap:wrap;gap:4px 14px}
+  .section-title-cn{font-size:27px}
+  .section-desc{width:100%}
+  .card{padding:24px 22px 22px}
+  .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd){display:flex}
+  .cards>.card:last-child:nth-child(odd) .card-title{font-size:21px}
+  .cards>.card:last-child:nth-child(odd) .card-insight{margin-top:auto}
+  .date-switcher-inner{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+/* ===== B 设计草图本：ui-ux-pro-max #84 / #59 手绘草图 + frontend-design 从题材出发 ===== */
+:root{
+  --bg:#F3F6F4; --sheet:#FCFDFB; --ink:#22302B; --body:#33443D; --meta:#52635B;
+  --grid:#DCE6E1; --pencil:#2F6F8F; --pencil-ink:#245A75; --marker:#F7DE7A; --coral:#C4503A;
+  --line:#B9C9C1; --accent:#245A75; --max-w:1240px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+body,body.light,body:not(.light){
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+/* hero：方格纸上一张手绘边框的草图页，标题下马克笔划线 */
+.hero-inner{
+  background:var(--sheet);border:2.5px solid var(--ink);
+  border-radius:255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding:52px 60px 46px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;row-gap:18px;
+  box-shadow:6px 7px 0 rgba(47,111,143,.18);
+}
+.hero-badge{grid-column:1/-1;justify-self:start;font-size:22px;color:var(--pencil-ink);letter-spacing:.02em}
+.hero-badge .dot{background:var(--coral);border-radius:60% 40% 55% 45%}
+.hero-title{grid-column:1;font-size:58px;font-weight:800;line-height:1.25}
+.hero-title{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:.16em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.hero-lead{grid-column:2;grid-row:2 / span 3;align-self:center;padding-left:28px;border-left:2px dashed var(--line)}
+.hero-meta{grid-column:1;font-size:20px;color:var(--meta)}
+.hero-actions{grid-column:1;margin-top:4px}
+.hero-btn{background:var(--pencil);color:#fff;border:2px solid var(--ink);border-radius:220px 18px 200px 18px / 18px 200px 18px 220px;box-shadow:3px 4px 0 var(--ink)}
+.hero-btn:hover{background:var(--pencil-ink);color:#fff}
+
+.editorial-inner{background:#FFFDF4;border:2px solid var(--ink);border-radius:18px 225px 18px 255px / 225px 18px 255px 18px;padding:28px 34px;box-shadow:5px 6px 0 rgba(196,80,58,.14)}
+.editorial-badge{font-size:24px;color:var(--coral);border-bottom:3px solid var(--coral);padding:0 4px 2px;margin-top:2px}
+
+.date-pill{background:var(--sheet);color:var(--body);border:1.5px solid var(--ink);border-radius:160px 12px 150px 12px / 12px 150px 12px 160px}
+.date-pill:hover{background:#FFF6CF;color:var(--ink)}
+.date-pill.active{background:var(--marker);color:var(--ink);border-width:2px;font-weight:800}
+.date-pill.future{opacity:.42;pointer-events:none;border-style:dashed}
+.date-nav-arrow{color:var(--ink)}
+
+.toc{background:rgba(243,246,244,.94);border-bottom:2px solid var(--ink)}
+.toc-label{font-size:22px;color:var(--ink)}
+.toc-link{border-radius:120px 10px 110px 10px / 10px 110px 10px 120px}
+.toc-link:hover{background:#FFF6CF;color:var(--ink)}
+.theme-toggle{background:var(--sheet);border:1.5px solid var(--ink);border-radius:50% 46% 52% 48%}
+
+.filter-inner{background:var(--sheet);border:2px solid var(--ink);border-radius:200px 16px 190px 16px / 16px 190px 16px 200px}
+.filter-search::placeholder{color:#52635B}
+
+.section-header{padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.section-title-cn{font-weight:800;background:linear-gradient(transparent 66%, rgba(247,222,122,.85) 66%, rgba(247,222,122,.85) 96%, transparent 96%);padding:0 6px}
+.section-desc{font-size:21px;color:var(--meta);margin-left:auto;text-align:right}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:20px 200px 22px 210px / 200px 22px 210px 20px;box-shadow:5px 6px 0 rgba(47,111,143,.16)}
+.cards>.card:nth-child(even){border-radius:200px 22px 210px 20px / 22px 210px 20px 200px}
+.card-insight{color:var(--ink);background:#F1F6F3;border:1.5px dashed var(--pencil);border-radius:14px 120px 14px 120px / 120px 14px 120px 14px;padding:14px 18px}
+.card-link{color:var(--pencil-ink);text-decoration:underline wavy;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.footer{border-top:2px dashed var(--ink)}
+.footer-text{font-size:19px}
+
+@media (max-width:900px){
+  .hero-badge{white-space:nowrap;font-size:19px}
+  .hero-inner{grid-template-columns:1fr;padding:30px 22px 28px;row-gap:14px}
+  .hero-title{font-size:36px}
+  .hero-lead{grid-column:1;grid-row:auto;padding-left:0;border-left:none;padding-top:14px;border-top:2px dashed var(--line)}
+  .editorial-inner{padding:22px 20px}
+  .section-desc{text-align:left;margin-left:0}
+}
+
+
+/* ===== 2026-12-20 紧凑微调：只调字号与间距，草图本视觉特征不变 ===== */
+:root{--max-w:1280px}
+.hero{padding:24px 32px 0}
+.hero-inner{padding:36px 48px 32px;row-gap:12px}
+.hero-badge{font-size:18px}
+.hero-title{font-size:49px;line-height:1.22}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-meta{font-size:17px}
+.hero-btn{min-height:44px;font-size:15.5px}
+.editorial{margin-top:16px;padding:0 32px}
+.editorial-inner{padding:20px 28px;gap:24px}
+.editorial-badge{font-size:21px}
+.editorial-text{font-size:16.5px;line-height:1.8}
+.date-switcher{margin-top:18px;padding:0 32px}
+.date-pill{height:38px;font-size:15.5px}
+.toc{margin-top:12px}
+.toc-inner{padding:8px 32px}
+.toc-label{font-size:19px}
+.toc-link{font-size:15.5px;padding:7px 12px}
+.filter-bar{padding:18px 32px 6px}
+.filter-search{padding:13px 0;font-size:16px}
+.main{padding:22px 32px 56px}
+.section{margin-bottom:44px}
+.section-header{margin-bottom:16px;padding-bottom:8px}
+.section-title-cn{font-size:28px}
+.section-desc{font-size:18px}
+.cards{gap:18px}
+.card{padding:24px 26px 22px;gap:12px}
+.card-title{font-size:21.5px;line-height:1.42}
+.card-summary{font-size:16px;line-height:1.78}
+.card-insight{font-size:15.5px;line-height:1.72;padding:12px 16px}
+.card-link{font-size:15.5px}
+.cards>.card:last-child:nth-child(odd){column-gap:36px;row-gap:12px}
+.cards>.card:last-child:nth-child(odd) .card-title{font-size:23px}
+.footer{padding:24px 32px 40px}
+.footer-text{font-size:17px}
+@media (max-width:900px){
+  .hero{padding:14px 14px 0}
+  .hero-inner{padding:24px 18px 22px;row-gap:12px}
+  .hero-badge{font-size:17px}
+  .hero-title{font-size:32px;line-height:1.25}
+  .hero-lead{font-size:16.5px;line-height:1.75;padding-top:12px}
+  .hero-meta{font-size:15.5px}
+  .editorial{margin-top:14px}
+  .editorial-inner{padding:18px 18px}
+  .editorial-badge{font-size:20px}
+  .editorial-text{font-size:16px;line-height:1.78}
+  .date-switcher{margin-top:14px}
+  .main{padding-top:18px}
+  .section{margin-bottom:36px}
+  .section-title-cn{font-size:24px}
+  .cards{gap:14px}
+  .card{padding:20px 18px 18px;gap:10px}
+  .card-title,.cards>.card:last-child:nth-child(odd) .card-title{font-size:20px}
+  .card-summary{font-size:15.5px}
+  .card-insight{font-size:15px}
+}
+</style>
+</head>
+<body class="light">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">AI · DESIGN · 设计草图本</div>
+    <h1 class="hero-title">设计师 AIGC 日报</h1>
+    <p class="hero-lead">2027 年 1 月 1 日（周五 · 元旦）· 收录优设网、量子位、极客公园、IT之家智能时代 10 条设计向精选：从 AI 设计改稿与共用设计规范、腾讯个人助手「小元」，到吉利银河 App 的 AI 素材水印、X 推广动效与豆包工作「创作」入口。</p>
+    <div class="hero-meta">2027.1.1 · 共 10 条 · 7 大板块</div>
+    <div class="hero-actions">
+      <a class="hero-btn" href="#sec-practice">开始阅读 ↓</a>
+      <a class="hero-btn" href="https://www.uisdc.com/news" target="_blank" rel="noopener noreferrer">优设AI情报 ↗</a>
+      <button class="hero-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <div class="editorial-badge">今日主编手记</div>
+    <p class="editorial-text">2027 年第一期，重点放在<strong>「AI 产出进入真实项目前后，设计师要检查什么」</strong>。出图前，可以先拆成两三个主页面，让 Figma 和 AI IDE 读取同一套产品与设计规范；上线后，吉利银河 App 被发现的 AI 水印提醒我们，素材本身也要进入验收清单。交互方面，腾讯「小元」把下单等操作留给用户确认，阿里云百炼则在自动修正 Agent 后仍等待业务人员确认。AI 能接手的步骤越多，越需要把这些确认点设计清楚。</p>
+  </div>
+</section>
+
+<nav class="date-switcher" aria-label="日期切换">
+  <div class="date-switcher-inner" id="dateSwitcher"></div>
+</nav>
+
+<nav class="toc" aria-label="板块导航">
+  <div class="toc-inner">
+    <a class="toc-link" href="#sec-practice">AI 实战与教程 (2)</a>
+    <a class="toc-link" href="#sec-bigtech">大厂 AI 场景 (2)</a>
+    <a class="toc-link" href="#sec-cases">案例灵感 (1)</a>
+    <a class="toc-link" href="#sec-agent">Agent 与编程实战 (1)</a>
+    <a class="toc-link" href="#sec-career">职业与观点 (2)</a>
+    <a class="toc-link" href="#sec-basic">设计基础干货 (1)</a>
+    <a class="toc-link" href="#sec-tools">AI 工具与产品 (1)</a>
+    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换深色模式">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input type="search" class="filter-search" id="filterSearch" placeholder="搜索标题 / 来源 / 关键词…" aria-label="搜索" oninput="applyFilter()">
+    <span class="filter-count" id="filterCount"></span>
+  </div>
+</div>
+
+<main class="main">
+  <div class="filter-noresult" id="filterNoResult">未找到匹配的内容 🔍</div>
+
+  <section class="section" id="sec-practice">
+    <div class="section-header">
+      <div class="section-title-cn">AI 实战与教程</div>
+      <p class="section-desc">界面设计分工、设计规范与可控的 AI 出图流程</p>
+    </div>
+    <div class="cards" data-section="practice">
+      <article class="card">
+        <h3 class="card-title">从需求拆分到设计改稿，分享3个提高AI设计质量的技巧！</h3>
+        <p class="card-summary">优设网作者「小高的AI笔记」复盘了用 AI 制作 B 端页面的经历：一次交给 AI 整份需求和全部规范，出图慢且容易跑偏。改为每次先做 2 到 3 个主页面，把长规范拆成设计语言、组件规范和设计原则，只提供常用组件变体；改稿时先说明目的，再说明具体改法。</p>
+        <p class="card-insight">改稿时与其只说「有点挤」，不如补上原因和目标。例如说明产品要做多语言版本、英文标签会变长，再约定标签间距与换行规则，AI 更容易一次改到位。</p>
+        <a class="card-link" href="https://www.uisdc.com/prompt-with-purpose" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">告别抽卡式出图！AI时代的设计师该如何搭建设计系统？</h3>
+        <p class="card-summary">优设网作者史宏爽分享了一套让 Figma 与 AI IDE 共用同一套规范的设计系统：用三份 Markdown 分别记录视觉、图标和布局，并把产品需求整理成七个模块。设计师据此生成可编辑原型，开发读取相同文档生成代码，验证过的方案再写回规范库。</p>
+        <p class="card-insight">这套方法目前还不能保证原型和代码完全一致，关键页面仍需设计师验收。团队可以从一两个高频场景开始，统一设计变量，并建立设计组件与前端组件的对应关系。</p>
+        <a class="card-link" href="https://www.uisdc.com/ai-native-design" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-bigtech">
+    <div class="section-header">
+      <div class="section-title-cn">大厂 AI 场景</div>
+      <p class="section-desc">一线互联网与科技大厂的真实 AI 产品交互落地</p>
+    </div>
+    <div class="cards" data-section="bigtech">
+      <article class="card">
+        <h3 class="card-title">腾讯推出个人 AI 助手「小元」：一句话点外卖、叫车、订餐厅，关键操作需用户确认</h3>
+        <p class="card-summary">IT之家报道，腾讯元宝团队的个人 AI 助手「小元」已上架苹果及多家安卓应用商店，目前仍需邀请码。除订餐、叫车和管理会议外，它支持通话中共享手机屏幕并逐步指导操作，也能代替用户浏览网页、填写表单；下单、拨打电话等操作须经用户确认。</p>
+        <p class="card-insight">个人助手从回答问题转向代办事务后，界面需要区分「可自动执行」和「必须确认」两类操作，并在确认环节清楚展示即将提交的内容。</p>
+        <a class="card-link" href="https://www.ithome.com/1/049/362.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">三星设备体验部门引入办公 AI 智能体「角宿一」：桌面应用与浏览器扩展分工处理重复劳动</h3>
+        <p class="card-summary">IT之家援引韩媒 Etnews 报道，三星电子为设备体验（DX）部门部署了首个办公 AI 智能体「角宿一」（Spica）。桌面应用负责处理电脑本地文件，浏览器扩展支持网页办公，员工用自然语言即可让它完成资料收集和分析等任务。</p>
+        <p class="card-insight">把内部 AI 工具放进员工已有的工作环境，比另建一个独立聊天入口更便于融入日常流程。设计师做竞品调研或访谈资料整理时，也可以借鉴本地文件与网页采集分开处理的方式。</p>
+        <a class="card-link" href="https://www.ithome.com/1/049/099.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-cases">
+    <div class="section-header">
+      <div class="section-title-cn">案例灵感</div>
+      <p class="section-desc">AI 生成素材进入正式产品界面的案例分析</p>
+    </div>
+    <div class="cards" data-section="cases">
+      <article class="card">
+        <h3 class="card-title">眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印</h3>
+        <p class="card-summary">IT之家报道，网友在吉利银河 App 的家用充电桩控制界面发现，白色车辆示意图右下角有一行颜色很浅的「豆包 AI 生成」字样，因而质疑该图直接采用了 AI 生成素材。有网友称更新到最新版本后水印消失，截至发稿吉利方面暂未回应。</p>
+        <p class="card-insight">AI 素材进入正式界面前，应在交付清单中加入素材来源、残留水印、车辆或产品细节核对等检查项，并由团队明确生成内容的标识规范。</p>
+        <a class="card-link" href="https://www.ithome.com/1/050/660.htm" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-agent">
+    <div class="section-header">
+      <div class="section-title-cn">Agent 与编程实战</div>
+      <p class="section-desc">智能体上线后的纠错、维护与持续迭代</p>
+    </div>
+    <div class="cards" data-section="agent">
+      <article class="card">
+        <h3 class="card-title">企业级 Agent 为什么正在批量死亡？阿里云百炼用运行记录自动定位并修正问题</h3>
+        <p class="card-summary">极客公园分析了企业 Agent 上线后被闲置的原因，包括持续运行成本和模型更换后原有提示词、工具配置失效。文章介绍阿里云百炼的 Agent Evolution：采集运行记录和用户反馈，定位反复失败的环节，提出提示词、Skill、记忆或知识库等改进方案，经回归测试并由业务人员确认后生效。</p>
+        <p class="card-insight">设计 AI 工具时，可以把用户的纠错操作留成结构化反馈，并在规则更新前提供「改了什么、影响哪些任务」的确认界面。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/376088" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-career">
+    <div class="section-header">
+      <div class="section-title-cn">职业与观点</div>
+      <p class="section-desc">转型 AI 产品设计的能力自查与审美观点</p>
+    </div>
+    <div class="cards" data-section="career">
+      <article class="card">
+        <h3 class="card-title">设计师如何转型AI产品设计？分享一套实用的能力自查方法！</h3>
+        <p class="card-summary">优设网作者「学交互的狸狸」结合自己从 UI/UX 转向 AI 产品经理的经历，把 AI 产品设计能力分为体验判断、产品判断、模型边界、人机协作和商业判断五层。作者建议把真实错误放进测试原型，观察用户能否发现并只修正出错部分，同时记录未被发现的错误。</p>
+        <p class="card-insight">评估 AI 功能时，不要只统计生成耗时。把核对、等待和返工时间一并计入，并与错误情况放在同一次评审中，才能判断用户是否真正省了事。</p>
+        <a class="card-link" href="https://www.uisdc.com/ai-designer-levels" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+      <article class="card">
+        <h3 class="card-title">马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗</h3>
+        <p class="card-summary">量子位报道，文化学者马未都从唐诗、宋词、元曲谈到当下的 AI 短剧，认为新文艺形式出现时往往伴随鄙视链，但他强调「无论科技怎么革命，文化都是命根子」。文中还提到 AI 作品《一只虾，逃出了中国美术史》，它融合了剪纸、陶瓷、布艺和水墨画等传统元素。</p>
+        <p class="card-insight">生成工具降低了画面制作门槛，作品之间的差异更多来自选题、文化理解和细节考据。使用传统视觉元素时，仍应核实其来源和历史背景。</p>
+        <a class="card-link" href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-basic">
+    <div class="section-header">
+      <div class="section-title-cn">设计基础干货</div>
+      <p class="section-desc">拿掉 AI 依然成立的交互细节、体验设计与产品基本功</p>
+    </div>
+    <div class="cards" data-section="basic">
+      <article class="card">
+        <h3 class="card-title">X 用一个动效，让你提前体验发爆款的快感</h3>
+        <p class="card-summary">优设网「细节猎人」拆解了 X 的付费推广入口：用户查看互动通知时，弹窗展示其刚发布的帖子，点赞数和浏览量从当前真实数据开始快速上涨，演示推广后的效果。文章指出，这个入口选在创作者最有成就感的时刻出现。</p>
+        <p class="card-insight">动态数据比静态数字更容易传达效果。使用这类预测性动效时，应明确区分真实数据与预估数据，避免让用户误以为演示结果就是实际承诺。</p>
+        <a class="card-link" href="https://www.uisdc.com/hunter/0221693644.html" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+
+    <section class="section" id="sec-tools">
+    <div class="section-header">
+      <div class="section-title-cn">AI 工具与产品</div>
+      <p class="section-desc">点选模板批量生成电商与品牌视觉素材</p>
+    </div>
+    <div class="cards" data-section="tools">
+      <article class="card">
+        <h3 class="card-title">豆包工作上线「创作」入口：浏览效果示例，点选即可批量生成商品图</h3>
+        <p class="card-summary">极客公园 12 月 31 日《极客早知道》报道，豆包工作新增面向电商带货、社媒营销和品牌视觉的「创作」入口，集中提供创作模板和效果示例。用户点选即可批量生成图片，并能调整模型、图片比例等参数；「我的作品库」用于集中管理创作画布和设计素材。</p>
+        <p class="card-insight">对不熟悉提示词的用户，先展示效果示例、再让其勾选素材类型，是降低创作门槛的一种方式。素材库同时保留可继续修改的作品，方便后续统一调整品牌视觉。</p>
+        <a class="card-link" href="https://www.geekpark.net/news/376183" target="_blank" rel="noopener noreferrer">查看原文</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-text">设计师 AIGC 日报 · 2027.1.1 · 共 10 条 · 信源：优设网(含优设情报/细节猎人)、量子位、极客公园、IT之家智能时代（站酷 AI 发现页近 72 小时无新增可用文章；极客公园通过 RSS 与公开栏目抓取；小红书本次未获取到可核实的近期笔记）</p>
+</footer>
+<script>
+function getReportDate() {
+  var m = document.title.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  return new Date();
+}
+function shanghaiTodayParts() {
+  var parts = {};
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+  return { y: +parts.year, m: +parts.month, d: +parts.day };
+}
+var reportDate = getReportDate();
+var reportKey = reportDate.getFullYear() + '.' + (reportDate.getMonth() + 1) + '.' + reportDate.getDate();
+var cal = shanghaiTodayParts();
+var calendarKey = cal.y + '.' + cal.m + '.' + cal.d;
+var calendarToday = new Date(cal.y, cal.m - 1, cal.d);
+var container = document.getElementById('dateSwitcher');
+if (container) {
+  var days = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(calendarToday);
+    dt.setDate(calendarToday.getDate() - i);
+    var key = dt.getFullYear() + '.' + (dt.getMonth()+1) + '.' + dt.getDate();
+    days.push({
+      label: (dt.getMonth()+1) + '.' + dt.getDate(),
+      key: key,
+      href: key + '.html',
+      isReport: key === reportKey,
+      isCalendarToday: key === calendarKey,
+      isFuture: dt > calendarToday
+    });
+  }
+  var leftArrow = document.createElement('span');
+  leftArrow.className = 'date-nav-arrow';
+  leftArrow.textContent = '◀';
+  container.appendChild(leftArrow);
+  days.forEach(function(day) {
+    var pill = document.createElement('a');
+    pill.className = 'date-pill';
+    pill.textContent = day.label;
+    if (day.isReport) pill.classList.add('active');
+    if (day.isFuture) pill.classList.add('future');
+    // 今日入口走 index.html（会跳到上海时区当天日报）；其它日期走日期文件
+    pill.href = day.isCalendarToday ? 'index.html' : day.href;
+    container.appendChild(pill);
+  });
+}
+function applyFilter() {
+  var q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    if (!q) { c.style.display = ''; visible++; return; }
+    var text = c.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  var sections = document.querySelectorAll('.section');
+  var nr = document.getElementById('filterNoResult');
+  var anyVisible = 0;
+  sections.forEach(function(sec) {
+    var secCards = sec.querySelectorAll('.card');
+    var hasVisible = false;
+    secCards.forEach(function(c) { if (c.style.display !== 'none') hasVisible = true; });
+    sec.style.display = (hasVisible || !q) ? '' : 'none';
+    if (hasVisible) anyVisible++;
+  });
+  nr.style.display = (!q || anyVisible > 0) ? 'none' : 'block';
+  var fc = document.getElementById('filterCount');
+  fc.textContent = q ? (visible + ' / ' + cards.length) : '';
+}
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light');
+  try { localStorage.setItem('aigc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  syncToggleIcon(isLight);
+}
+function syncToggleIcon(isLight) {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.querySelector('.icon-moon').style.display = isLight ? 'none' : 'block';
+  btn.querySelector('.icon-sun').style.display = isLight ? 'block' : 'none';
+  btn.setAttribute('aria-label', isLight ? '切换深色模式' : '切换浅色模式');
+}
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('aigc-theme'); } catch (e) {}
+  var isLight = true;
+  if (isLight) document.body.classList.add('light');
+  syncToggleIcon(isLight);
+})();
+applyFilter();
+</script>
+</body>
+</html>
